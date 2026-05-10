@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Notes – Complete Guide | Codeware IT Pvt. Ltd. Dehradun</title>
+  <meta name="description" content="Free JavaScript notes from beginner to advanced – variables, functions, arrays, promises, async/await & more. Best JS course in Dehradun by Codeware IT – the #1 web development institute in Dehradun." />
+  <meta name="keywords" content="JavaScript notes, learn JavaScript Dehradun, JavaScript tutorial, web development Dehradun, Codeware IT Dehradun, best web development institute Dehradun, JavaScript interview questions, JS complete notes, codewareit.in" />
+  <meta name="author" content="Codeware IT Pvt. Ltd." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://codewareit.in/javascript-notes" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JavaScript Notes – Codeware IT Dehradun" />
+  <meta property="og:description" content="Complete JavaScript notes by Codeware IT Pvt. Ltd., the best web development institute in Dehradun." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://codewareit.in" />
+
+  <!-- Schema.org for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Codeware IT Pvt. Ltd.",
+    "url": "https://codewareit.in",
+    "description": "Best web development institute in Dehradun offering JavaScript, React, Node.js and more.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dehradun",
+      "addressRegion": "Uttarakhand",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prism.js syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Lora', 'serif'],
+            body: ['Nunito', 'sans-serif'],
+            code: ['DM Mono', 'monospace'],
+          },
+          colors: {
+            brand: { 50:'#fff7ed', 100:'#ffedd5', 200:'#fed7aa', 300:'#fdba74', 400:'#fb923c', 500:'#f97316', 600:'#ea580c', 700:'#c2410c', 800:'#9a3412', 900:'#7c2d12' },
+            ink: { 50:'#f8f7f4', 100:'#f0ede6', 200:'#e2ddd3', 300:'#c9c0b0', 400:'#a99880', 500:'#8b7355', 600:'#6e5a40', 700:'#52422e', 800:'#3a2e20', 900:'#241d13' },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+  /* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
+
+body{
+    font-family:'Nunito',sans-serif;
+    background:#f8fafc;
+    color:#1e293b;
+    line-height:1.8;
+    overflow-x:hidden;
+    transition:0.3s ease;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark body,
+body.dark{
+    background:#0f172a;
+    color:#e2e8f0;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#f1f5f9;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#94a3b8;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#64748b;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+#progress-bar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:0%;
+    height:4px;
+    background:linear-gradient(
+        to right,
+        #3b82f6,
+        #2563eb
+    );
+    z-index:9999;
+}
+
+/* =========================================
+   TOP NAVBAR
+========================================= */
+
+#topnav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:0 24px;
+
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(16px);
+
+    border-bottom:1px solid #e2e8f0;
+
+    z-index:999;
+}
+
+.dark #topnav{
+    background:rgba(15,23,42,.92);
+    border-color:#1e293b;
+}
+
+/* =========================================
+   SEARCH INPUT
+========================================= */
+
+#search-input{
+    width:100%;
+    height:46px;
+
+    padding:0 16px;
+
+    border-radius:14px;
+    border:1px solid #cbd5e1;
+
+    background:#ffffff;
+    color:#1e293b;
+
+    font-size:.95rem;
+    outline:none;
+
+    transition:.25s ease;
+}
+
+#search-input:focus{
+    border-color:#3b82f6;
+    box-shadow:0 0 0 4px rgba(59,130,246,.12);
+}
+
+.dark #search-input{
+    background:#111827;
+    border-color:#334155;
+    color:#f8fafc;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+#sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+
+    width:290px;
+
+    overflow-y:auto;
+
+    background:#ffffff;
+
+    border-right:1px solid #e2e8f0;
+
+    padding:90px 0 30px;
+
+    z-index:100;
+}
+
+.dark #sidebar{
+    background:#111827;
+    border-color:#1f2937;
+}
+
+#sidebar::-webkit-scrollbar{
+    width:5px;
+}
+
+#sidebar::-webkit-scrollbar-thumb{
+    background:#cbd5e1;
+    border-radius:20px;
+}
+
+/* =========================================
+   SIDEBAR CATEGORY
+========================================= */
+
+.sidebar-category{
+    font-size:.72rem;
+    font-weight:800;
+
+    text-transform:uppercase;
+    letter-spacing:.12em;
+
+    color:#3b82f6;
+
+    padding:22px 22px 10px;
+}
+
+/* =========================================
+   SIDEBAR LINKS
+========================================= */
+
+.sidebar-link{
+    display:block;
+
+    margin:5px 12px;
+    padding:12px 16px;
+
+    border-radius:12px;
+
+    color:#475569;
+
+    font-size:.93rem;
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:.25s ease;
+}
+
+.sidebar-link:hover{
+    background:#eff6ff;
+    color:#2563eb;
+    transform:translateX(3px);
+}
+
+.sidebar-link.active{
+    background:#dbeafe;
+    color:#156ff0;
+    font-weight:700;
+}
+
+.dark .sidebar-link{
+    color:#cbd5e1;
+}
+
+.dark .sidebar-link:hover{
+    background:#1e3a8a30;
+    color:#60a5fa;
+}
+
+.dark .sidebar-link.active{
+    background:#1e40af40;
+    color:#93c5fd;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+#main{
+    margin-left:290px;
+    min-height:100vh;
+}
+
+@media(max-width:1024px){
+
+    #main{
+        margin-left:0;
+    }
+
+    #sidebar{
+        transform:translateX(-100%);
+        transition:.3s ease;
+    }
+
+    #sidebar.open{
+        transform:translateX(0);
+    }
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.cat-header{
+    margin-top:70px;
+
+    padding:60px 50px;
+
+    background:linear-gradient(
+        135deg,
+        #eff6ff,
+        #f8fafc
+    );
+
+    border-bottom:1px solid #e2e8f0;
+}
+
+.dark .cat-header{
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #111827
+    );
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.breadcrumb{
+    font-size:.9rem;
+    color:#64748b;
+    margin-bottom:12px;
+}
+
+.breadcrumb span{
+    color:#2563eb;
+    font-weight:700;
+}
+
+/* =========================================
+   TITLES
+========================================= */
+
+.cat-title{
+    font-size:3rem;
+    font-weight:800;
+    line-height:1.2;
+
+    color:#0f172a;
+
+    margin-bottom:14px;
+}
+
+.dark .cat-title{
+    color:#f8fafc;
+}
+
+.section-title{
+    font-size:2.4rem;
+    font-weight:800;
+
+    line-height:1.2;
+
+    margin-bottom:14px;
+
+    color:#0f172a;
+}
+
+.section-title span{
+    color:#2563eb;
+}
+
+.dark .section-title{
+    color:#f8fafc;
+}
+
+.section-subtitle{
+    font-size:1.08rem;
+    color:#64748b;
+
+    margin-bottom:28px;
+}
+
+.dark .section-subtitle{
+    color:#94a3b8;
+}
+
+/* =========================================
+   CONTENT SECTION
+========================================= */
+
+.content-section{
+    max-width:950px;
+
+    padding:60px 50px;
+
+    border-bottom:1px solid #e2e8f0;
+
+    animation:fadeUp .4s ease;
+}
+
+.dark .content-section{
+    border-color:#1e293b;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+p{
+    font-size:1rem;
+    line-height:1.9;
+    color:#334155;
+}
+
+.dark p{
+    color:#cbd5e1;
+}
+
+/* =========================================
+   SUB HEADINGS
+========================================= */
+
+.sub-heading{
+    font-size:1.4rem;
+    font-weight:700;
+
+    margin:32px 0 16px;
+
+    color:#0f172a;
+}
+
+.dark .sub-heading{
+    color:#f8fafc;
+}
+
+/* =========================================
+   NOTE CARDS
+========================================= */
+
+.note-card{
+    position:relative;
+
+    background:#ffffff;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:20px;
+
+    padding:24px;
+
+    margin:24px 0;
+
+    box-shadow:
+        0 2px 10px rgba(15,23,42,.04);
+
+    transition:.3s ease;
+}
+
+.note-card:hover{
+    transform:translateY(-3px);
+}
+
+.note-card::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:5px;
+    height:100%;
+
+    background:#3b82f6;
+
+    border-radius:20px 0 0 20px;
+}
+
+.dark .note-card{
+    background:#111827;
+    border-color:#1f2937;
+}
+
+/* =========================================
+   INFO CARD
+========================================= */
+
+.info-card::before{
+    background:#2563eb;
+}
+
+/* =========================================
+   SUCCESS CARD
+========================================= */
+
+.success-card::before{
+    background:#16a34a;
+}
+
+/* =========================================
+   WARNING CARD
+========================================= */
+
+.warn-card::before{
+    background:#f59e0b;
+}
+
+/* =========================================
+   CODE BLOCK
+========================================= */
+
+.code-wrapper{
+    position:relative;
+    margin:24px 0;
+}
+
+.code-wrapper pre{
+    border-radius:18px !important;
+
+    padding:24px !important;
+
+    border:1px solid #1e293b;
+
+    overflow:auto;
+
+    font-size:.92rem !important;
+}
+
+/* =========================================
+   COPY BUTTON
+========================================= */
+
+.copy-btn{
+    position:absolute;
+
+    top:14px;
+    right:14px;
+
+    border:none;
+
+    background:#2563eb;
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:10px;
+
+    font-size:.75rem;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.copy-btn:hover{
+    background:#1d4ed8;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:24px 0;
+}
+
+th{
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    text-align:left;
+
+    padding:14px;
+
+    border:1px solid #dbeafe;
+
+    font-weight:700;
+}
+
+td{
+    padding:14px;
+
+    border:1px solid #e2e8f0;
+
+    color:#334155;
+}
+
+.dark td{
+    border-color:#334155;
+    color:#cbd5e1;
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:.78rem;
+    font-weight:700;
+}
+
+.badge-intro{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.badge-inter{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.badge-imp{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.badge-warn{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+/* =========================================
+   SUMMARY BOX
+========================================= */
+
+.summary-box{
+    background:#f0fdf4;
+
+    border-left:5px solid #16a34a;
+
+    padding:24px;
+
+    border-radius:16px;
+
+    margin-top:28px;
+}
+
+.dark .summary-box{
+    background:#052e16;
+}
+
+/* =========================================
+   PRACTICE BOX
+========================================= */
+
+.practice-box{
+    background:#eff6ff;
+
+    border:2px dashed #60a5fa;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    margin:28px 0;
+}
+
+.dark .practice-box{
+    background:#0f172a;
+}
+
+/* =========================================
+   KEYWORD HIGHLIGHT
+========================================= */
+
+.kw{
+    background:#dbeafe;
+    color:#1d4ed8;
+
+    padding:2px 8px;
+
+    border-radius:6px;
+
+    font-weight:700;
+}
+
+.dark .kw{
+    background:#1e3a8a50;
+    color:#93c5fd;
+}
+
+/* =========================================
+   Q&A ITEMS
+========================================= */
+
+.qa-item{
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    overflow:hidden;
+    margin:18px 0;
+}
+
+.dark .qa-item{
+    border-color:#334155;
+}
+
+.qa-q{
+    padding:18px 20px;
+
+    background:#ffffff;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.qa-q:hover{
+    background:#f8fafc;
+}
+
+.dark .qa-q{
+    background:#111827;
+}
+
+.qa-a{
+    padding:20px;
+
+    background:#f8fafc;
+
+    line-height:1.8;
+}
+
+.dark .qa-a{
+    background:#0f172a;
+}
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+#back-top{
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    width:52px;
+    height:52px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#2563eb;
+    color:white;
+
+    font-size:1.2rem;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 10px 25px rgba(37,99,235,.25);
+
+    transition:.25s ease;
+
+    z-index:999;
+}
+
+#back-top:hover{
+    transform:translateY(-4px);
+}
+
+/* =========================================
+   FANCY DIVIDER
+========================================= */
+
+.fancy-divider{
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+
+    margin:42px 0;
+}
+
+.fancy-divider::before,
+.fancy-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#cbd5e1;
+}
+
+.fancy-divider span{
+    color:#2563eb;
+    font-size:.82rem;
+    font-weight:800;
+
+    letter-spacing:.1em;
+    text-transform:uppercase;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:768px){
+
+    .cat-header{
+        padding:40px 22px;
+    }
+
+    .content-section{
+        padding:40px 22px;
+    }
+
+    .cat-title{
+        font-size:2rem;
+    }
+
+    .section-title{
+        font-size:1.8rem;
+    }
+
+    .sub-heading{
+        font-size:1.2rem;
+    }
+
+    #topnav{
+        padding:0 14px;
+    }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print{
+
+    #sidebar,
+    #topnav,
+    #back-top,
+    #progress-bar,
+    .copy-btn{
+        display:none !important;
+    }
+
+    #main{
+        margin-left:0;
+    }
+
+    body{
+        background:white;
+        color:black;
+    }
+}
+  </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Top nav -->
+<nav id="topnav">
+  <!-- Hamburger (mobile) -->
+  <button id="menu-btn" class="lg:hidden text-brand-600 dark:text-brand-400 mr-2" aria-label="Toggle sidebar">
+    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+
+  <!-- Logo -->
+  <a href="https://codewareit.in" target="_blank" rel="dofollow" class="flex items-center gap-2 shrink-0">
+     <img src="codewarelogo - Copy.jpg" style="height: 50px;" alt="">
+    <span class="font-black text-brand-600 text-sm hidden sm:block" style="font-family:'Lora',serif;">Codeware IT</span>
+  </a>
+
+  <!-- Search -->
+  <div class="flex-1 max-w-md">
+    <input id="search-input" type="search" placeholder="🔍  Search topics…" aria-label="Search topics" />
+  </div>
+
+  <!-- Dark mode toggle -->
+  <button id="dark-toggle" class="ml-auto p-2 rounded-lg hover:bg-orange-100 dark:hover:bg-orange-900 transition text-xl" aria-label="Toggle dark mode">🌙</button>
+
+  <!-- Print -->
+  <button onclick="window.print()" title="Print" class="p-2 rounded-lg hover:bg-orange-100 dark:hover:bg-orange-900 transition text-sm font-bold text-brand-600 hidden md:flex items-center gap-1">
+    🖨️
+  </button>
+</nav>
+
+<!-- Sidebar -->
+<aside id="sidebar" aria-label="Topics navigation">
+  <div class="px-4 mb-3">
+    <a href="https://codewareit.in" target="_blank" rel="dofollow" class="block text-center">
+      <div class="bg-gradient-to-r from-brand-500 to-brand-600 text-white text-xs font-bold px-3 py-2 rounded-lg mb-1">🏆 Best Web Dev Institute</div>
+      <div class="text-xs text-brand-600 font-bold">Dehradun · codewareit.in</div>
+    </a>
+  </div>
+  <div id="sidebar-nav">
+    <!-- dynamically injected by JS -->
+  </div>
+</aside>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- Main content -->
+<main id="main">
+
+  <!-- Hero banner -->
+  <div class="cat-header mt-[60px]">
+    <div class="breadcrumb">🏠 Home › <span>JavaScript Notes</span></div>
+    <h1 class="cat-title mt-2">📖 JavaScript — Complete Notes</h1>
+    <p class="text-sm text-ink-500 mt-1 font-body">Beginner to Intermediate · By <a href="https://codewareit.in" target="_blank" rel="dofollow" class="text-brand-600 font-bold underline">Codeware IT Pvt. Ltd., Dehradun</a></p>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <span class="badge badge-intro">✔ Beginner Friendly</span>
+      <span class="badge badge-inter">✔ Interview Ready</span>
+      <span class="badge badge-imp">✔ Practice Exercises</span>
+      <span class="badge badge-warn">✔ Real Examples</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1: Introduction to JS
+  ════════════════════════════════════════ -->
+  <section id="intro-js" class="content-section">
+    <p class="breadcrumb">Introduction › <span>What is JavaScript?</span></p>
+    <h2 class="section-title">🚀 What is <span>JavaScript</span>?</h2>
+    <p class="section-subtitle">The language that makes web pages alive</p>
+
+    <p class="mb-3 leading-7">Imagine a website as a house. <strong>HTML</strong> is the walls and structure, <strong>CSS</strong> is the paint and decoration, and <strong>JavaScript</strong> is the electricity — it makes everything work: lights switch on, doors open, appliances run.</p>
+    <p class="mb-3 leading-7"><span class="kw">JavaScript</span> is a <em>programming language</em> that runs inside your browser. It lets you build interactive buttons, validate forms, fetch data from servers, and build entire apps like Google Maps or Gmail.</p>
+
+    <div class="note-card info-card">
+      <p class="font-bold text-blue-700 mb-1">📌 Quick Facts</p>
+      <ul class="list-disc list-inside text-sm space-y-1 leading-6">
+        <li>Created by <strong>Brendan Eich</strong> in 1995 (in just 10 days!)</li>
+        <li>Originally called <strong>Mocha</strong>, then <strong>LiveScript</strong>, then JavaScript</li>
+        <li>Runs on <strong>every modern browser</strong> — no installation needed</li>
+        <li>Used on <strong>98% of websites</strong> globally</li>
+        <li>Now also runs on servers via <strong>Node.js</strong></li>
+      </ul>
+    </div>
+
+    <h3 class="sub-heading">🔤 JS Syntax Basics</h3>
+    <p class="mb-3 leading-7">Syntax means the rules for writing code — like grammar rules in English. JavaScript has simple rules:</p>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// This is a comment — it is not run by the browser
+console.log("Hello, World!"); // Prints output to the console
+
+// Semicolons end statements (optional but good practice)
+let name = "Riya";            // Variable declaration
+let age  = 22;                // Number
+let isStudent = true;         // Boolean (true/false)
+
+// Calling a function
+alert("Welcome to JavaScript!");
+</code></pre></div>
+
+    <h3 class="sub-heading">📎 How to Add JavaScript to HTML</h3>
+    <p class="mb-2 leading-7">There are <strong>3 ways</strong> to add JS to your HTML page:</p>
+    <table>
+      <thead><tr><th>Method</th><th>Where?</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td>Inline</td><td>Inside an HTML tag</td><td>Tiny one-liners (avoid for big projects)</td></tr>
+        <tr><td>Internal</td><td><code>&lt;script&gt;</code> tag in HTML file</td><td>Small pages</td></tr>
+        <tr><td>External</td><td>Separate <code>.js</code> file</td><td>✅ Recommended for all real projects</td></tr>
+      </tbody>
+    </table>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">/* ── External JS (best practice) ──
+   In your HTML: &lt;script src="app.js" defer&gt;&lt;/script&gt;
+   Inside app.js: */
+
+console.log("External JS is loaded!");
+
+// The 'defer' attribute means the script runs AFTER
+// the HTML is fully loaded — preventing errors.
+</code></pre></div>
+
+    <h3 class="sub-heading">💬 JS Comments</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Single-line comment — great for short notes
+
+/*
+  Multi-line comment
+  Use this for longer explanations
+  or to "comment out" blocks of code during debugging
+*/
+
+console.log("Comments are ignored by the browser");
+</code></pre></div>
+
+    <h3 class="sub-heading">📤 JS Output Methods</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// 1. Show in browser console (Developer Tools)
+console.log("Best for debugging!");
+
+// 2. Show a popup alert box
+alert("Hello from JavaScript!");
+
+// 3. Write directly into the HTML page
+document.write("&lt;h2&gt;Hello World&lt;/h2&gt;");
+
+// 4. Change an element's text
+document.getElementById("output").innerText = "Updated!";
+
+// 5. console.error / console.warn
+console.error("Something went wrong");
+console.warn("Be careful here");
+</code></pre></div>
+
+    <h3 class="sub-heading">🎯 JS Events</h3>
+    <p class="mb-3 leading-7">An <span class="kw">event</span> is something that happens on the page — a click, a keypress, a hover. JavaScript can <em>listen</em> for these and respond.</p>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Method 1: Inline (HTML attribute)
+// &lt;button onclick="sayHello()"&gt;Click Me&lt;/button&gt;
+
+function sayHello() {
+  alert("You clicked the button!");
+}
+
+// Method 2: addEventListener (recommended)
+const btn = document.getElementById("myBtn");
+
+btn.addEventListener("click", function() {
+  console.log("Button was clicked!");
+});
+
+// Common Events:
+// click, dblclick, mouseover, mouseout
+// keydown, keyup, keypress
+// submit, change, focus, blur
+// load, resize, scroll
+</code></pre></div>
+
+    <div class="summary-box">
+      <p class="font-bold text-green-800 mb-1">✅ Section Summary</p>
+      <ul class="list-disc list-inside text-sm text-green-900 space-y-1">
+        <li>JavaScript makes websites interactive</li>
+        <li>Always link your JS with <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></li>
+        <li>Use <code>console.log()</code> to debug your code</li>
+        <li>Events let users interact with the page</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2: Variables & Data Types
+  ════════════════════════════════════════ -->
+  <section id="variables" class="content-section">
+    <p class="breadcrumb">Variables › <span>var, let, const</span></p>
+    <h2 class="section-title">📦 JavaScript <span>Variables</span> & Data Types</h2>
+    <p class="section-subtitle">Where your data lives</p>
+
+    <p class="mb-3 leading-7">A <span class="kw">variable</span> is like a labelled box 📦. You put a value inside it and use the label to find it later.</p>
+
+    <h3 class="sub-heading">var, let, const — What's the Difference?</h3>
+    <table>
+      <thead><tr><th>Keyword</th><th>Scope</th><th>Re-declare?</th><th>Re-assign?</th><th>Hoisted?</th></tr></thead>
+      <tbody>
+        <tr><td><code>var</code></td><td>Function</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes (as undefined)</td></tr>
+        <tr><td><code>let</code></td><td>Block</td><td>❌ No</td><td>✅ Yes</td><td>⚠️ TDZ</td></tr>
+        <tr><td><code>const</code></td><td>Block</td><td>❌ No</td><td>❌ No</td><td>⚠️ TDZ</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// ── var (old way — avoid in modern code) ──
+var city = "Dehradun";
+var city = "Delhi"; // OK with var (can redeclare) — confusing!
+
+// ── let (modern, use this for changing values) ──
+let score = 0;
+score = 50;          // ✅ can change
+// let score = 100;  // ❌ cannot redeclare
+
+// ── const (modern, use for values that won't change) ──
+const PI = 3.14159;
+// PI = 3;           // ❌ TypeError: Assignment to constant variable
+
+// Example: student record
+const studentName = "Aarav";
+let studentMarks  = 85;
+
+studentMarks = 90;  // marks can change
+// studentName = "Rahul"; // name stays same (const)
+
+console.log(studentName, studentMarks);
+</code></pre></div>
+
+    <h3 class="sub-heading">📊 JavaScript Data Types</h3>
+    <table>
+      <thead><tr><th>Type</th><th>Example</th><th>typeof result</th></tr></thead>
+      <tbody>
+        <tr><td>String</td><td><code>"Hello"</code></td><td><code>"string"</code></td></tr>
+        <tr><td>Number</td><td><code>42, 3.14</code></td><td><code>"number"</code></td></tr>
+        <tr><td>Boolean</td><td><code>true, false</code></td><td><code>"boolean"</code></td></tr>
+        <tr><td>Undefined</td><td><code>let x;</code></td><td><code>"undefined"</code></td></tr>
+        <tr><td>Null</td><td><code>null</code></td><td><code>"object"</code> ⚠️</td></tr>
+        <tr><td>Object</td><td><code>{name:"Ram"}</code></td><td><code>"object"</code></td></tr>
+        <tr><td>Array</td><td><code>[1,2,3]</code></td><td><code>"object"</code></td></tr>
+        <tr><td>Symbol</td><td><code>Symbol("id")</code></td><td><code>"symbol"</code></td></tr>
+        <tr><td>BigInt</td><td><code>9999n</code></td><td><code>"bigint"</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">🔄 Type Conversion vs Type Coercion</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// ── TYPE CONVERSION (manual, explicit) ──
+let numStr = "42";
+let num    = Number(numStr);   // → 42
+let str    = String(100);       // → "100"
+let bool   = Boolean(0);        // → false
+
+// ── TYPE COERCION (automatic, implicit — can be tricky!) ──
+console.log("5" + 2);    // → "52"  (number becomes string)
+console.log("5" - 2);    // → 3     (string becomes number)
+console.log(true + 1);   // → 2
+console.log(false + "x");// → "falsex"
+
+// Best practice: always convert explicitly to avoid confusion
+let input = "10";
+let total = Number(input) + 5; // → 15 ✅
+</code></pre></div>
+
+    <h3 class="sub-heading">🏗️ Hoisting</h3>
+    <p class="mb-3 leading-7"><span class="kw">Hoisting</span> means JavaScript moves declarations to the top of their scope <em>before</em> running the code. Imagine your teacher knowing your name before class starts because the register was prepared in advance.</p>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// var is hoisted as undefined
+console.log(color); // → undefined (no error!)
+var color = "blue";
+
+// let/const are hoisted but NOT initialized (TDZ = Temporal Dead Zone)
+// console.log(animal); // ❌ ReferenceError
+let animal = "dog";
+
+// Functions are fully hoisted
+greet(); // ✅ Works!
+function greet() {
+  console.log("Hello from hoisted function!");
+}
+</code></pre></div>
+
+    <div class="note-card warn-card">
+      <p class="font-bold text-yellow-800 mb-1">⚠️ Common Mistake</p>
+      <p class="text-sm">Beginners often use <code>var</code> everywhere. Always prefer <code>const</code> by default; use <code>let</code> if you need to reassign. Never use <code>var</code> in modern code.</p>
+    </div>
+
+    <!-- Interview Questions -->
+    <div class="fancy-divider"><span>Interview Questions</span></div>
+    <div class="qa-item">
+      <div class="qa-q">Q1. What is the difference between <code>==</code> and <code>===</code>? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a"><code>==</code> compares values after type coercion (<code>"5" == 5</code> is true). <code>===</code> compares value AND type without coercion (<code>"5" === 5</code> is false). Always use <code>===</code> to avoid bugs.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q2. What is the Temporal Dead Zone (TDZ)? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">The TDZ is the time between when a <code>let</code> or <code>const</code> variable is hoisted and when it is initialized. Accessing it during this period throws a <code>ReferenceError</code>.</div>
+    </div>
+
+    <div class="practice-box">
+      <p class="font-bold text-brand-700 mb-2">💪 Practice Exercise</p>
+      <ol class="list-decimal list-inside text-sm space-y-1 leading-7">
+        <li>Create variables for your name, age, city, and whether you are a student. Use the correct keyword (<code>const</code>/<code>let</code>) for each.</li>
+        <li>Try adding a string and a number. What do you get? Why?</li>
+        <li>Check the type of <code>null</code> using <code>typeof</code>. Are you surprised?</li>
+      </ol>
+    </div>
+
+    <div class="summary-box">
+      <p class="font-bold text-green-800 mb-1">✅ Section Summary</p>
+      <ul class="list-disc list-inside text-sm text-green-900 space-y-1">
+        <li>Use <code>const</code> by default, <code>let</code> to reassign, avoid <code>var</code></li>
+        <li>JavaScript has 8 data types; <code>typeof null</code> is "object" (historical bug)</li>
+        <li>Coercion is automatic; conversion is manual</li>
+        <li>Hoisting moves declarations to top; <code>let</code>/<code>const</code> have TDZ</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3: Operators
+  ════════════════════════════════════════ -->
+  <section id="operators" class="content-section">
+    <p class="breadcrumb">Operators › <span>All JS Operators</span></p>
+    <h2 class="section-title">⚙️ JavaScript <span>Operators</span></h2>
+    <p class="section-subtitle">Tools that perform operations on values</p>
+
+    <h3 class="sub-heading">➕ Arithmetic Operators</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">let a = 10, b = 3;
+
+console.log(a + b);  // 13  — Addition
+console.log(a - b);  // 7   — Subtraction
+console.log(a * b);  // 30  — Multiplication
+console.log(a / b);  // 3.33 — Division
+console.log(a % b);  // 1   — Modulus (remainder)
+console.log(a ** b); // 1000 — Exponentiation (10³)
+console.log(++a);    // 11  — Pre-increment
+console.log(b--);    // 3   — Post-decrement (returns then decrements)
+</code></pre></div>
+
+    <h3 class="sub-heading">📋 Assignment Operators</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">let x = 10;
+x += 5;   // x = x + 5  → 15
+x -= 3;   // x = x - 3  → 12
+x *= 2;   // x = x * 2  → 24
+x /= 4;   // x = x / 4  → 6
+x %= 4;   // x = x % 4  → 2
+x **= 3;  // x = x ** 3 → 8
+x ??= 100;// x = x ?? 100 — assign only if x is null/undefined
+</code></pre></div>
+
+    <h3 class="sub-heading">🔍 Comparison Operators</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">console.log(5 == "5");   // true  (loose — coerces type)
+console.log(5 === "5");  // false (strict — checks type too) ✅ prefer this
+console.log(5 != "5");   // false
+console.log(5 !== "5");  // true  ✅ prefer this
+console.log(10 > 5);     // true
+console.log(10 < 5);     // false
+console.log(10 >= 10);   // true
+console.log(10 <= 9);    // false
+</code></pre></div>
+
+    <h3 class="sub-heading">🧠 Logical Operators</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// && (AND) — both must be true
+console.log(true && true);   // true
+console.log(true && false);  // false
+
+// || (OR) — at least one must be true
+console.log(false || true);  // true
+console.log(false || false); // false
+
+// ! (NOT) — reverses
+console.log(!true);  // false
+
+// Nullish Coalescing (??) — use right side if left is null/undefined
+let user = null;
+let name = user ?? "Guest";  // "Guest"
+
+// Optional Chaining (?.) — safe property access
+let profile = null;
+console.log(profile?.name);  // undefined (no error!)
+</code></pre></div>
+
+    <h3 class="sub-heading">🔀 Ternary Operator</h3>
+    <p class="mb-3 leading-7">The ternary operator is a short <code>if-else</code>. Think of it as: <em>"Is it true? Do this : otherwise do that"</em></p>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Syntax: condition ? valueIfTrue : valueIfFalse
+
+let age = 18;
+let status = age >= 18 ? "Adult" : "Minor";
+console.log(status); // "Adult"
+
+// Real-life: show discount or not
+let isMember = true;
+let price = isMember ? "₹499 (10% OFF)" : "₹549";
+console.log(price);
+
+// Nested ternary (use carefully!)
+let score = 75;
+let grade = score >= 90 ? "A" : score >= 70 ? "B" : "C";
+console.log(grade); // "B"
+</code></pre></div>
+
+    <h3 class="sub-heading">typeof Operator</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">console.log(typeof "Hello");       // "string"
+console.log(typeof 42);            // "number"
+console.log(typeof true);          // "boolean"
+console.log(typeof undefined);     // "undefined"
+console.log(typeof null);          // "object" ← famous JS bug
+console.log(typeof {});            // "object"
+console.log(typeof []);            // "object"
+console.log(typeof function(){}); // "function"
+</code></pre></div>
+
+    <div class="summary-box">
+      <p class="font-bold text-green-800 mb-1">✅ Section Summary</p>
+      <ul class="list-disc list-inside text-sm text-green-900 space-y-1">
+        <li>Always prefer <code>===</code> over <code>==</code> for comparisons</li>
+        <li><code>??</code> is great for default values when something might be null</li>
+        <li>Ternary is a one-line if-else — don't nest too deep</li>
+        <li><code>typeof null === "object"</code> is a known bug, not a feature</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4: Conditional Flow
+  ════════════════════════════════════════ -->
+  <section id="conditionals" class="content-section">
+    <p class="breadcrumb">Conditionals › <span>if-else, switch</span></p>
+    <h2 class="section-title">🔀 Conditional <span>Flow</span></h2>
+    <p class="section-subtitle">Make decisions in your code</p>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// ── if / else if / else ──
+let marks = 78;
+
+if (marks >= 90) {
+  console.log("Grade: A");
+} else if (marks >= 75) {
+  console.log("Grade: B");     // ← this runs
+} else if (marks >= 60) {
+  console.log("Grade: C");
+} else {
+  console.log("Grade: Fail");
+}
+
+// ── Switch Case (multiple fixed values) ──
+let day = "Monday";
+
+switch(day) {
+  case "Monday":
+    console.log("Start of the work week!");
+    break;
+  case "Friday":
+    console.log("Almost weekend!");
+    break;
+  case "Saturday":
+  case "Sunday":
+    console.log("It's the weekend! 🎉");
+    break;
+  default:
+    console.log("Just another weekday");
+}
+
+// ── Short-circuit evaluation (cool trick!) ──
+let isLoggedIn = true;
+isLoggedIn && console.log("Welcome back!"); // prints if true
+
+let username = null;
+let displayName = username || "Anonymous";  // fallback
+console.log(displayName); // "Anonymous"
+</code></pre></div>
+
+    <div class="note-card">
+      <p class="font-bold text-brand-700 mb-1">💡 When to use what?</p>
+      <ul class="list-disc list-inside text-sm space-y-1">
+        <li>Use <code>if/else</code> for range checks (marks &gt; 50, age &lt; 18)</li>
+        <li>Use <code>switch</code> for exact value matching (day names, menu options)</li>
+        <li>Use ternary for simple one-line decisions</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5: Loops
+  ════════════════════════════════════════ -->
+  <section id="loops" class="content-section">
+    <p class="breadcrumb">Loops › <span>for, while, forEach</span></p>
+    <h2 class="section-title">🔁 JavaScript <span>Loops</span></h2>
+    <p class="section-subtitle">Repeat tasks without writing the same code again and again</p>
+
+    <p class="mb-3 leading-7">Imagine you have to print numbers 1 to 100. Writing <code>console.log(1)</code> 100 times would be crazy! Loops do this in 3 lines.</p>
+
+    <h3 class="sub-heading">for loop</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Syntax: for(start; condition; step)
+for (let i = 1; i <= 5; i++) {
+  console.log("Count:", i);
+}
+// 1, 2, 3, 4, 5
+
+// Loop through array
+let fruits = ["🍎 Apple", "🍌 Banana", "🍊 Orange"];
+for (let i = 0; i < fruits.length; i++) {
+  console.log(fruits[i]);
+}
+</code></pre></div>
+
+    <h3 class="sub-heading">while loop</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Runs AS LONG AS condition is true
+let count = 0;
+while (count < 3) {
+  console.log("count is", count);
+  count++;
+}
+// 0, 1, 2
+
+// Real-life: keep asking until correct answer
+let answer;
+let correctAnswer = "Dehradun";
+// (In browser you'd use prompt())
+// while(answer !== correctAnswer) { answer = prompt("Capital of Uttarakhand?"); }
+</code></pre></div>
+
+    <h3 class="sub-heading">do…while loop</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Runs AT LEAST ONCE — checks condition AFTER first run
+let num = 10;
+do {
+  console.log("num:", num);  // prints 10 even though condition fails
+  num++;
+} while (num < 5);
+// Output: num: 10  (runs once)
+</code></pre></div>
+
+    <h3 class="sub-heading">for…of (for arrays/strings)</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">let colors = ["red", "green", "blue"];
+for (let color of colors) {
+  console.log(color);  // red, green, blue
+}
+
+// Works on strings too!
+for (let char of "JS") {
+  console.log(char);   // J, S
+}
+</code></pre></div>
+
+    <h3 class="sub-heading">for…in (for objects)</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">let student = { name: "Aarav", age: 20, city: "Dehradun" };
+
+for (let key in student) {
+  console.log(key, ":", student[key]);
+}
+// name : Aarav
+// age  : 20
+// city : Dehradun
+</code></pre></div>
+
+    <h3 class="sub-heading">break and continue</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// break — exit the loop entirely
+for (let i = 0; i < 10; i++) {
+  if (i === 5) break;
+  console.log(i);  // 0, 1, 2, 3, 4
+}
+
+// continue — skip this iteration and go to next
+for (let i = 0; i < 6; i++) {
+  if (i === 3) continue;
+  console.log(i);  // 0, 1, 2, 4, 5 (3 is skipped)
+}
+</code></pre></div>
+
+    <div class="note-card warn-card">
+      <p class="font-bold text-yellow-800 mb-1">⚠️ Common Mistake: Infinite Loop</p>
+      <p class="text-sm">If you forget to increment your counter (<code>i++</code>), the loop runs forever and crashes your browser tab! Always double-check your loop condition.</p>
+    </div>
+
+    <div class="summary-box">
+      <p class="font-bold text-green-800 mb-1">✅ Section Summary</p>
+      <ul class="list-disc list-inside text-sm text-green-900 space-y-1">
+        <li><code>for</code> — when you know how many times to loop</li>
+        <li><code>while</code> — when condition-based, count unknown</li>
+        <li><code>do-while</code> — when it must run at least once</li>
+        <li><code>for-of</code> — for arrays/strings (values)</li>
+        <li><code>for-in</code> — for object keys</li>
+        <li><code>break</code> stops, <code>continue</code> skips</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 6: Functions
+  ════════════════════════════════════════ -->
+  <section id="functions" class="content-section">
+    <p class="breadcrumb">Functions › <span>All Function Types</span></p>
+    <h2 class="section-title">🎯 JavaScript <span>Functions</span></h2>
+    <p class="section-subtitle">Reusable blocks of code — write once, use many times</p>
+
+    <p class="mb-3 leading-7">A <span class="kw">function</span> is like a recipe. You write the recipe once, and anytime you want that dish, you just "call" it.</p>
+
+    <h3 class="sub-heading">Different Ways to Write Functions</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// 1. Function Declaration (hoisted — can call before definition)
+function greet(name) {
+  return "Hello, " + name + "!";
+}
+console.log(greet("Aarav")); // "Hello, Aarav!"
+
+// 2. Function Expression (not hoisted)
+const add = function(a, b) {
+  return a + b;
+};
+console.log(add(3, 4));  // 7
+
+// 3. Arrow Function (shorter syntax, no own 'this')
+const multiply = (a, b) => a * b;
+console.log(multiply(5, 6)); // 30
+
+// 4. IIFE — Immediately Invoked Function Expression
+(function() {
+  console.log("I run immediately!");
+})();
+
+// 5. Named Arrow (stored in variable)
+const square = n => n * n;
+console.log(square(9)); // 81
+</code></pre></div>
+
+    <h3 class="sub-heading">Default Parameters & Rest Parameters</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Default parameters
+function welcome(name = "Guest", city = "Dehradun") {
+  return `Welcome ${name} from ${city}!`;
+}
+console.log(welcome());              // Welcome Guest from Dehradun!
+console.log(welcome("Priya", "Mumbai")); // Welcome Priya from Mumbai!
+
+// Rest parameters — collect extra arguments into an array
+function sum(...numbers) {
+  return numbers.reduce((total, n) => total + n, 0);
+}
+console.log(sum(1, 2, 3, 4, 5)); // 15
+</code></pre></div>
+
+    <h3 class="sub-heading">Recursion</h3>
+    <p class="mb-3 leading-7"><span class="kw">Recursion</span> = a function calling itself. Like looking in a mirror that reflects another mirror. Perfect for problems that repeat in smaller versions.</p>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Factorial: 5! = 5 × 4 × 3 × 2 × 1 = 120
+function factorial(n) {
+  if (n <= 1) return 1;         // base case — stops the recursion
+  return n * factorial(n - 1);  // recursive call
+}
+console.log(factorial(5)); // 120
+console.log(factorial(0)); // 1
+</code></pre></div>
+
+    <h3 class="sub-heading">Pass by Value vs Pass by Reference</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Primitives are PASS BY VALUE (copy is made)
+function changeNum(n) { n = 100; }
+let x = 5;
+changeNum(x);
+console.log(x); // Still 5 — original not changed
+
+// Objects are PASS BY REFERENCE (same memory location)
+function changeObj(obj) { obj.name = "Priya"; }
+let person = { name: "Aarav" };
+changeObj(person);
+console.log(person.name); // "Priya" — original IS changed!
+</code></pre></div>
+
+    <div class="fancy-divider"><span>Interview Questions</span></div>
+    <div class="qa-item">
+      <div class="qa-q">Q1. What is a closure in JavaScript? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">A closure is when an inner function remembers variables from its outer function even after the outer function has finished running. Example: <code>function counter() { let count = 0; return () => ++count; }</code> — the returned arrow function "closes over" the <code>count</code> variable.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q2. What is the difference between arrow functions and regular functions? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">Arrow functions: (1) have shorter syntax, (2) don't have their own <code>this</code> — they inherit it from the surrounding scope, (3) cannot be used as constructors, (4) don't have <code>arguments</code> object. Regular functions have all of these.</div>
+    </div>
+
+    <div class="practice-box">
+      <p class="font-bold text-brand-700 mb-2">💪 Practice</p>
+      <ol class="list-decimal list-inside text-sm space-y-1 leading-7">
+        <li>Write a function that takes a name and returns a greeting</li>
+        <li>Write an arrow function to find the area of a rectangle</li>
+        <li>Write a recursive function to calculate the nth Fibonacci number</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 7: Arrays
+  ════════════════════════════════════════ -->
+  <section id="arrays" class="content-section">
+    <p class="breadcrumb">Arrays › <span>Methods & Operations</span></p>
+    <h2 class="section-title">📚 JavaScript <span>Arrays</span></h2>
+    <p class="section-subtitle">Store many values in one place</p>
+
+    <p class="mb-3 leading-7">An <span class="kw">array</span> is like a numbered shelf 📚. Each spot (index) holds one item. Arrays start at index <strong>0</strong>.</p>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Create an array
+let fruits = ["Apple", "Banana", "Mango", "Orange"];
+
+// Access elements (0-based index)
+console.log(fruits[0]); // "Apple"
+console.log(fruits[2]); // "Mango"
+console.log(fruits[fruits.length - 1]); // Last item: "Orange"
+
+// ── Essential Array Methods ──
+
+// push / pop (end)
+fruits.push("Grapes");    // Add to end → ["Apple","Banana","Mango","Orange","Grapes"]
+fruits.pop();             // Remove from end → ["Apple","Banana","Mango","Orange"]
+
+// unshift / shift (start)
+fruits.unshift("Kiwi");   // Add to start
+fruits.shift();           // Remove from start
+
+// splice (remove or insert anywhere)
+fruits.splice(1, 1);      // Remove 1 item at index 1
+fruits.splice(1, 0, "Lychee"); // Insert at index 1
+
+// slice (copy a portion — doesn't modify original)
+let some = fruits.slice(1, 3); // Items at index 1 and 2
+
+// indexOf / includes
+console.log(fruits.indexOf("Mango")); // 2 or -1 if not found
+console.log(fruits.includes("Apple")); // true or false
+
+// join (array → string)
+console.log(fruits.join(", ")); // "Apple, Banana, Mango"
+
+// reverse and sort
+let nums = [3, 1, 4, 1, 5, 9];
+nums.sort((a, b) => a - b); // [1, 1, 3, 4, 5, 9]
+nums.reverse();              // [9, 5, 4, 3, 1, 1]
+</code></pre></div>
+
+    <h3 class="sub-heading">Higher-Order Array Methods</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">let numbers = [1, 2, 3, 4, 5, 6];
+
+// map — transform each item, returns NEW array
+let doubled = numbers.map(n => n * 2);
+console.log(doubled); // [2, 4, 6, 8, 10, 12]
+
+// filter — keep items that pass the test, returns NEW array
+let evens = numbers.filter(n => n % 2 === 0);
+console.log(evens); // [2, 4, 6]
+
+// reduce — boil array down to single value
+let total = numbers.reduce((acc, n) => acc + n, 0);
+console.log(total); // 21
+
+// forEach — loop through (doesn't return anything)
+numbers.forEach(n => console.log(n));
+
+// find — first item that passes test
+let firstEven = numbers.find(n => n % 2 === 0); // 2
+
+// every / some
+console.log(numbers.every(n => n > 0));  // true (all positive)
+console.log(numbers.some(n => n > 5));   // true (6 is > 5)
+
+// flat — flatten nested arrays
+let nested = [1, [2, 3], [4, [5]]];
+console.log(nested.flat());    // [1, 2, 3, 4, [5]]
+console.log(nested.flat(2));   // [1, 2, 3, 4, 5]
+
+// Remove duplicates
+let arr = [1, 2, 2, 3, 3, 4];
+let unique = [...new Set(arr)]; // [1, 2, 3, 4]
+</code></pre></div>
+
+    <div class="note-card success-card">
+      <p class="font-bold text-green-800 mb-1">🌟 Pro Tip: Chain array methods!</p>
+      <pre class="text-xs mt-1 bg-transparent"><code class="language-javascript" style="background:transparent">let result = [1,2,3,4,5,6]
+  .filter(n => n % 2 === 0)   // [2, 4, 6]
+  .map(n => n * 10)            // [20, 40, 60]
+  .reduce((a, b) => a + b, 0); // 120
+console.log(result); // 120</code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 8: Objects
+  ════════════════════════════════════════ -->
+  <section id="objects" class="content-section">
+    <p class="breadcrumb">Objects › <span>Creating & Using Objects</span></p>
+    <h2 class="section-title">🗂️ JavaScript <span>Objects</span></h2>
+    <p class="section-subtitle">Key-value pairs — the heart of JavaScript</p>
+
+    <p class="mb-3 leading-7">An <span class="kw">object</span> is like a person's profile card 🪪 — it has properties (name, age, city) and can also have actions (methods).</p>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Object literal (most common way)
+const student = {
+  name: "Aarav Sharma",
+  age: 21,
+  city: "Dehradun",
+  isEnrolled: true,
+  // Method inside object
+  greet() {
+    return `Hi! I am ${this.name} from ${this.city}.`;
+  }
+};
+
+// Access properties
+console.log(student.name);       // dot notation
+console.log(student["city"]);    // bracket notation (for dynamic keys)
+console.log(student.greet());
+
+// Add / Update / Delete
+student.course = "JavaScript";  // add
+student.age = 22;               // update
+delete student.isEnrolled;      // delete
+
+// Check if key exists
+console.log("name" in student);  // true
+console.log(student.hasOwnProperty("city")); // true
+
+// Destructuring (extract values cleanly)
+const { name, age, city = "Unknown" } = student;
+console.log(name, age, city);
+
+// Spread operator (copy / merge objects)
+const extra = { course: "React", year: 2025 };
+const merged = { ...student, ...extra };
+
+// Object.keys / values / entries
+console.log(Object.keys(student));    // ["name", "age", "city", ...]
+console.log(Object.values(student));  // ["Aarav Sharma", 22, "Dehradun", ...]
+console.log(Object.entries(student)); // [["name","Aarav Sharma"], ...]
+
+// Freeze (prevent changes)
+const config = Object.freeze({ API: "https://api.codewareit.in" });
+// config.API = "other"; // silently ignored
+</code></pre></div>
+
+    <div class="fancy-divider"><span>Interview Q&amp;A</span></div>
+    <div class="qa-item">
+      <div class="qa-q">Q1. What does <code>this</code> refer to inside an object method? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">Inside a regular function method, <code>this</code> refers to the object that called the method. In an arrow function inside an object, <code>this</code> refers to the outer scope, NOT the object itself — this is a common gotcha!</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 9: Strings
+  ════════════════════════════════════════ -->
+  <section id="strings" class="content-section">
+    <p class="breadcrumb">Strings › <span>Methods & Template Literals</span></p>
+    <h2 class="section-title">📝 JavaScript <span>Strings</span></h2>
+    <p class="section-subtitle">Working with text in JavaScript</p>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// Template literals (backtick) — the modern way
+let name = "Codeware IT";
+let city = "Dehradun";
+console.log(`${name} is based in ${city}!`);
+// Multi-line strings:
+let html = `
+  &lt;div&gt;
+    &lt;h1&gt;${name}&lt;/h1&gt;
+  &lt;/div&gt;
+`;
+
+// ── Key String Methods ──
+let str = "  Hello, JavaScript!  ";
+
+str.trim()          // "Hello, JavaScript!"  — remove whitespace
+str.toUpperCase()   // "  HELLO, JAVASCRIPT!  "
+str.toLowerCase()   // "  hello, javascript!  "
+str.includes("Java")         // true
+str.startsWith("Hello")      // false (leading spaces)
+str.trim().startsWith("Hello") // true
+str.indexOf("Java")          // 8
+str.replace("JavaScript", "World") // "  Hello, World!  "
+str.split(", ")              // ["  Hello", "JavaScript!  "]
+str.slice(2, 7)              // "Hello"
+str.padStart(25, "*")        // pads to length 25
+str.repeat(2)                // repeats the string twice
+
+// String to number and back
+let numStr = "42.5";
+console.log(Number(numStr));     // 42.5
+console.log(parseInt(numStr));   // 42
+console.log(parseFloat(numStr)); // 42.5
+console.log((3.14159).toFixed(2)); // "3.14"
+
+// camelCase converter
+function toCamelCase(str) {
+  return str.replace(/-./g, x => x[1].toUpperCase());
+}
+console.log(toCamelCase("my-best-course")); // "myBestCourse"
+</code></pre></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 10: Promises & Async
+  ════════════════════════════════════════ -->
+  <section id="promises" class="content-section">
+    <p class="breadcrumb">Async › <span>Promises &amp; Async/Await</span></p>
+    <h2 class="section-title">⏳ Promises &amp; <span>Async/Await</span></h2>
+    <p class="section-subtitle">Handle tasks that take time — like fetching data from a server</p>
+
+    <p class="mb-3 leading-7">Imagine ordering food at a restaurant 🍕. You don't wait at the counter — you sit down and the waiter <em>promises</em> to bring your order. You continue talking; when food arrives, you eat (or if it's wrong, you complain). That's a Promise in JS!</p>
+
+    <h3 class="sub-heading">Understanding Promises</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// A Promise has 3 states:
+// pending → fulfilled (resolve) or rejected (reject)
+
+const orderFood = new Promise((resolve, reject) => {
+  let foodReady = true;  // pretend server check
+  if (foodReady) {
+    resolve("🍕 Pizza is ready!");
+  } else {
+    reject("❌ Sorry, out of stock");
+  }
+});
+
+orderFood
+  .then(msg => console.log("Success:", msg))  // on resolve
+  .catch(err => console.log("Error:", err))    // on reject
+  .finally(() => console.log("Order processed")); // always runs
+
+// Promise.all — wait for ALL to finish
+const p1 = Promise.resolve("Data 1");
+const p2 = Promise.resolve("Data 2");
+const p3 = new Promise(res => setTimeout(() => res("Data 3"), 1000));
+
+Promise.all([p1, p2, p3]).then(values => console.log(values));
+// ["Data 1", "Data 2", "Data 3"] after 1 second
+
+// Promise.race — first one wins
+Promise.race([p1, p3]).then(v => console.log(v)); // "Data 1"
+
+// Promise.any — first SUCCESS wins (ignores rejections)
+// Promise.allSettled — waits for all, never rejects
+</code></pre></div>
+
+    <h3 class="sub-heading">Async/Await — Cleaner Promise Syntax</h3>
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// async/await makes async code look synchronous (easier to read!)
+
+async function fetchUser(id) {
+  try {
+    // Simulate API call (replace with real fetch)
+    const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+    
+    if (!response.ok) throw new Error("User not found!");
+    
+    const user = await response.json();
+    console.log("User:", user.name);
+    return user;
+  } catch (error) {
+    console.error("Something went wrong:", error.message);
+  }
+}
+
+fetchUser(1);
+
+// Parallel async calls (faster!)
+async function getMultipleUsers() {
+  const [user1, user2] = await Promise.all([
+    fetch("https://jsonplaceholder.typicode.com/users/1").then(r => r.json()),
+    fetch("https://jsonplaceholder.typicode.com/users/2").then(r => r.json()),
+  ]);
+  console.log(user1.name, user2.name);
+}
+</code></pre></div>
+
+    <h3 class="sub-heading">Callbacks → Promises → Async/Await</h3>
+    <table>
+      <thead><tr><th>Style</th><th>Readability</th><th>Error Handling</th><th>Modern?</th></tr></thead>
+      <tbody>
+        <tr><td>Callbacks</td><td>Gets messy (callback hell)</td><td>Manual</td><td>Old (avoid deep nesting)</td></tr>
+        <tr><td>Promises</td><td>Chained .then()</td><td>.catch()</td><td>Good</td></tr>
+        <tr><td>Async/Await</td><td>Reads like sync code</td><td>try/catch</td><td>✅ Best</td></tr>
+      </tbody>
+    </table>
+
+    <div class="fancy-divider"><span>Interview Q&amp;A</span></div>
+    <div class="qa-item">
+      <div class="qa-q">Q1. What is the Event Loop? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">The event loop is JavaScript's way of handling async operations. JS is single-threaded, so it can only do one thing at a time. The Call Stack runs synchronous code. When async tasks (setTimeout, fetch) complete, their callbacks go to the Callback Queue. The Event Loop constantly checks — if the Call Stack is empty, it moves the next callback from the queue to the stack.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q2. What is the difference between microtasks and macrotasks? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">Microtasks (Promises, queueMicrotask) run BEFORE the next macrotask (setTimeout, setInterval). This means Promise callbacks always run before setTimeout callbacks, even if setTimeout has 0ms delay.</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 11: JSON
+  ════════════════════════════════════════ -->
+  <section id="json" class="content-section">
+    <p class="breadcrumb">JSON › <span>parse &amp; stringify</span></p>
+    <h2 class="section-title">📋 JavaScript <span>JSON</span></h2>
+    <p class="section-subtitle">The universal language for data transfer</p>
+
+    <p class="mb-3 leading-7"><span class="kw">JSON</span> (JavaScript Object Notation) is a text format for storing and sending data. Think of it as a universal packing format — like a box that any program can open.</p>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// JS Object → JSON string (for sending to server)
+const student = {
+  name: "Priya",
+  age: 20,
+  skills: ["HTML", "CSS", "JavaScript"],
+  address: { city: "Dehradun", state: "Uttarakhand" }
+};
+
+const jsonString = JSON.stringify(student);
+console.log(jsonString);
+// '{"name":"Priya","age":20,"skills":["HTML","CSS","JavaScript"],...}'
+
+// Pretty print (for reading / display)
+const pretty = JSON.stringify(student, null, 2);
+console.log(pretty);
+
+// JSON string → JS Object (for receiving from server)
+const parsed = JSON.parse(jsonString);
+console.log(parsed.name);          // "Priya"
+console.log(parsed.skills[0]);     // "HTML"
+console.log(parsed.address.city);  // "Dehradun"
+
+// Check if a key exists
+console.log("name" in parsed);  // true
+console.log(parsed.hasOwnProperty("age")); // true
+
+// Add element to JSON object
+parsed.course = "React";
+console.log(JSON.stringify(parsed));
+</code></pre></div>
+
+    <div class="note-card warn-card">
+      <p class="font-bold text-yellow-800 mb-1">⚠️ JSON Rules</p>
+      <ul class="list-disc list-inside text-sm space-y-1">
+        <li>Keys MUST be double-quoted strings</li>
+        <li>No functions, undefined, or symbols allowed</li>
+        <li>Use <code>JSON.parse()</code> safely inside try/catch (server data might be malformed)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 12: Fetch API & HTTP
+  ════════════════════════════════════════ -->
+  <section id="fetch-api" class="content-section">
+    <p class="breadcrumb">HTTP › <span>Fetch API</span></p>
+    <h2 class="section-title">🌐 Fetch API &amp; <span>HTTP Methods</span></h2>
+    <p class="section-subtitle">Get and send data from/to servers</p>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// ── GET request (fetching data) ──
+async function getUsers() {
+  try {
+    const res  = await fetch("https://jsonplaceholder.typicode.com/users");
+    const data = await res.json();
+    data.forEach(user => console.log(user.name));
+  } catch (err) {
+    console.error("Fetch failed:", err);
+  }
+}
+getUsers();
+
+// ── POST request (sending data) ──
+async function createPost(postData) {
+  const res = await fetch("https://jsonplaceholder.typicode.com/posts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(postData)
+  });
+  const created = await res.json();
+  console.log("Created:", created);
+}
+createPost({ title: "My First Post", body: "Hello!", userId: 1 });
+
+// ── PUT vs PATCH ──
+// PUT replaces the ENTIRE resource
+// PATCH updates only specified fields
+async function updateUser(id, changes) {
+  const res = await fetch(`https://api.example.com/users/${id}`, {
+    method: "PATCH",        // only update what changed
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes)
+  });
+  return res.json();
+}
+</code></pre></div>
+
+    <table>
+      <thead><tr><th>Method</th><th>Action</th><th>Body?</th></tr></thead>
+      <tbody>
+        <tr><td>GET</td><td>Read data</td><td>❌ No</td></tr>
+        <tr><td>POST</td><td>Create new data</td><td>✅ Yes</td></tr>
+        <tr><td>PUT</td><td>Replace entire resource</td><td>✅ Yes</td></tr>
+        <tr><td>PATCH</td><td>Update partial resource</td><td>✅ Yes</td></tr>
+        <tr><td>DELETE</td><td>Remove data</td><td>Optional</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 13: Local Storage
+  ════════════════════════════════════════ -->
+  <section id="storage" class="content-section">
+    <p class="breadcrumb">Storage › <span>LocalStorage, SessionStorage, Cookies</span></p>
+    <h2 class="section-title">💾 Client-Side <span>Storage</span></h2>
+    <p class="section-subtitle">Save data in the browser without a server</p>
+
+    <table>
+      <thead><tr><th>Feature</th><th>localStorage</th><th>sessionStorage</th><th>Cookies</th></tr></thead>
+      <tbody>
+        <tr><td>Lifetime</td><td>Forever (manual clear)</td><td>Tab closed → gone</td><td>Set expiry</td></tr>
+        <tr><td>Size</td><td>~5MB</td><td>~5MB</td><td>~4KB</td></tr>
+        <tr><td>Sent to server?</td><td>❌ No</td><td>❌ No</td><td>✅ Yes (auto)</td></tr>
+        <tr><td>Accessible via JS?</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">// ── localStorage ──
+localStorage.setItem("username", "Aarav");
+let user = localStorage.getItem("username"); // "Aarav"
+localStorage.removeItem("username");
+localStorage.clear(); // removes everything
+
+// Store objects (must stringify!)
+const prefs = { theme: "dark", lang: "en" };
+localStorage.setItem("prefs", JSON.stringify(prefs));
+const saved = JSON.parse(localStorage.getItem("prefs"));
+console.log(saved.theme); // "dark"
+
+// ── sessionStorage ── (same API, dies with tab)
+sessionStorage.setItem("token", "abc123");
+let tok = sessionStorage.getItem("token");
+
+// ── JWT (JSON Web Token) ──
+// Structure: header.payload.signature
+// Used for authentication — store in memory or httpOnly cookie
+// NEVER store JWT in localStorage if it's super sensitive (XSS risk)
+</code></pre></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 14: Event Loop
+  ════════════════════════════════════════ -->
+  <section id="event-loop" class="content-section">
+    <p class="breadcrumb">Advanced › <span>Event Loop</span></p>
+    <h2 class="section-title">🔄 The JavaScript <span>Event Loop</span></h2>
+    <p class="section-subtitle">How JavaScript handles async operations under the hood</p>
+
+    <div class="note-card info-card">
+      <p class="font-bold text-blue-700 mb-2">🎭 The Cast of Characters</p>
+      <ul class="list-disc list-inside text-sm space-y-1">
+        <li><strong>Call Stack</strong> — where your code runs (LIFO: Last In, First Out)</li>
+        <li><strong>Web APIs</strong> — browser features (setTimeout, fetch, DOM events)</li>
+        <li><strong>Callback Queue (Macrotask)</strong> — setTimeout, setInterval callbacks wait here</li>
+        <li><strong>Microtask Queue</strong> — Promise callbacks, queueMicrotask (higher priority!)</li>
+        <li><strong>Event Loop</strong> — the manager: moves tasks from queue to stack when stack is empty</li>
+      </ul>
+    </div>
+
+    <div class="code-wrapper"><button class="copy-btn">COPY</button>
+<pre><code class="language-javascript">console.log("1 — Start");              // Call Stack (sync)
+
+setTimeout(() => {
+  console.log("2 — setTimeout");       // Macrotask Queue
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("3 — Promise");          // Microtask Queue (higher priority!)
+});
+
+console.log("4 — End");               // Call Stack (sync)
+
+// OUTPUT ORDER:
+// 1 — Start
+// 4 — End
+// 3 — Promise    ← microtask runs BEFORE macrotask
+// 2 — setTimeout ← macrotask runs last
+
+// Why? Event Loop checks Microtask Queue first
+// before moving to the next Macrotask!
+</code></pre></div>
+
+    <div class="summary-box">
+      <p class="font-bold text-green-800 mb-1">✅ Key Takeaway</p>
+      <p class="text-sm text-green-900">Execution order: <strong>Synchronous → Microtasks (Promises) → Macrotasks (setTimeout)</strong>. This is one of the most common JS interview topics!</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 15: Interview Questions
+  ════════════════════════════════════════ -->
+  <section id="interview-q1" class="content-section">
+    <p class="breadcrumb">Interview Prep › <span>Set 1 — Fundamentals</span></p>
+    <h2 class="section-title">🎓 Interview Questions <span>Set 1</span></h2>
+    <p class="section-subtitle">Top JS interview questions — Fresher to Mid-Level</p>
+
+    <div class="qa-item">
+      <div class="qa-q">Q1. What is JavaScript? Is it compiled or interpreted? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">JavaScript is a lightweight, interpreted (JIT-compiled in modern engines), single-threaded scripting language. It's primarily used for building interactive web pages but now also powers servers (Node.js), mobile apps (React Native), and desktop apps (Electron).</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q2. What is a closure? Give an example. <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">A closure is a function that remembers its outer variables even when called outside the parent scope.<br><br><code>function makeCounter() { let count = 0; return () => ++count; }</code><br><code>const c = makeCounter(); c(); // 1, c(); // 2</code></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q3. What is the difference between null and undefined? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a"><code>undefined</code> means a variable has been declared but not assigned any value. <code>null</code> is an intentional empty value — the developer explicitly set it to "nothing". <code>typeof null === "object"</code> is a historical bug.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q4. Explain prototype and prototype chain. <span class="qa-chevron">▼</span></div>
+      <div class="qa-a">Every JS object has an internal link to another object called its <em>prototype</em>. When you access a property, JS looks on the object first; if not found, it looks up the prototype chain until it reaches <code>null</code>. This is JavaScript's inheritance mechanism.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q5. What is debounce vs throttle? <span class="qa-chevron">▼</span></div>
+      <div class="qa-a"><strong>Debounce</strong>: delays the function until the user stops triggering it (e.g., search input — wait until user stops typing). <strong>Throttle</strong>: limits the function to run at most once per interval (e.g., scroll event — run max once every 100ms).</div>
+    </div>
+
+    <div class="practice-box">
+      <p class="font-bold text-brand-700 mb-2">🎯 Interview Practice Tasks</p>
+      <ol class="list-decimal list-inside text-sm space-y-1 leading-7">
+        <li>Write a deep clone function without using <code>JSON.parse/stringify</code></li>
+        <li>Implement <code>Array.prototype.map</code> from scratch</li>
+        <li>Explain what <code>this</code> refers to in 5 different scenarios</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 16: Practice Quiz
+  ════════════════════════════════════════ -->
+  <section id="quiz-1" class="content-section">
+    <p class="breadcrumb">Practice › <span>Quiz 1 — Basics</span></p>
+    <h2 class="section-title">✏️ Practice <span>Quiz 1</span></h2>
+    <p class="section-subtitle">Test your knowledge — Beginner Level</p>
+
+    <div id="quiz-container">
+      <!-- injected by JS -->
+    </div>
+    <button id="quiz-submit" class="mt-4 bg-brand-500 text-white font-bold px-6 py-2 rounded-lg hover:bg-brand-600 transition">Check Answers</button>
+    <div id="quiz-result" class="mt-4 font-bold text-lg hidden"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+
+</main>
+
+<!-- ══════════════════════════════════
+     JavaScript Functionality
+════════════════════════════════════ -->
+<script>
+/* ─── Sidebar navigation data ─── */
+const NAV = [
+  { cat: "🟡 Introduction", links: [
+    { id:"intro-js",    label:"What is JavaScript?" },
+    { id:"intro-js",    label:"JS Syntax" },
+    { id:"intro-js",    label:"JS Comments & Output" },
+    { id:"intro-js",    label:"JS Events" },
+  ]},
+  { cat: "📦 Variables & Data Types", links: [
+    { id:"variables",   label:"var, let, const" },
+    { id:"variables",   label:"Data Types" },
+    { id:"variables",   label:"Type Conversion & Coercion" },
+    { id:"variables",   label:"Hoisting" },
+  ]},
+  { cat: "⚙️ Operators", links: [
+    { id:"operators",   label:"Arithmetic Operators" },
+    { id:"operators",   label:"Assignment Operators" },
+    { id:"operators",   label:"Comparison Operators" },
+    { id:"operators",   label:"Logical & Ternary" },
+    { id:"operators",   label:"typeof Operator" },
+  ]},
+  { cat: "🔀 Conditional Flow", links: [
+    { id:"conditionals",label:"if / else if / else" },
+    { id:"conditionals",label:"Switch Case" },
+  ]},
+  { cat: "🔁 Loops", links: [
+    { id:"loops",       label:"for Loop" },
+    { id:"loops",       label:"while / do-while" },
+    { id:"loops",       label:"for-of / for-in" },
+    { id:"loops",       label:"break & continue" },
+  ]},
+  { cat: "🎯 Functions", links: [
+    { id:"functions",   label:"Function Types" },
+    { id:"functions",   label:"Arrow Functions" },
+    { id:"functions",   label:"Rest & Default Params" },
+    { id:"functions",   label:"Recursion" },
+    { id:"functions",   label:"Pass by Value/Reference" },
+  ]},
+  { cat: "📝 Strings", links: [
+    { id:"strings",     label:"String Methods" },
+    { id:"strings",     label:"Template Literals" },
+  ]},
+  { cat: "📚 Arrays", links: [
+    { id:"arrays",      label:"Array Basics" },
+    { id:"arrays",      label:"map / filter / reduce" },
+    { id:"arrays",      label:"forEach / find / some" },
+    { id:"arrays",      label:"Remove Duplicates" },
+  ]},
+  { cat: "🗂️ Objects", links: [
+    { id:"objects",     label:"Object Basics" },
+    { id:"objects",     label:"Destructuring & Spread" },
+    { id:"objects",     label:"Object Methods" },
+  ]},
+  { cat: "📋 JSON", links: [
+    { id:"json",        label:"JSON.stringify / parse" },
+    { id:"json",        label:"Working with JSON" },
+  ]},
+  { cat: "⏳ Promises & Async", links: [
+    { id:"promises",    label:"Promises" },
+    { id:"promises",    label:"Async / Await" },
+    { id:"promises",    label:"Callbacks vs Promises" },
+  ]},
+  { cat: "🌐 Fetch & HTTP", links: [
+    { id:"fetch-api",   label:"Fetch API" },
+    { id:"fetch-api",   label:"GET / POST / PUT / PATCH" },
+  ]},
+  { cat: "💾 Storage", links: [
+    { id:"storage",     label:"localStorage" },
+    { id:"storage",     label:"sessionStorage" },
+    { id:"storage",     label:"Cookies vs Storage" },
+  ]},
+  { cat: "🔄 Event Loop", links: [
+    { id:"event-loop",  label:"Call Stack & Web APIs" },
+    { id:"event-loop",  label:"Microtask vs Macrotask" },
+  ]},
+  { cat: "🎓 Interview Prep", links: [
+    { id:"interview-q1",label:"Interview Set 1" },
+  ]},
+  { cat: "✏️ Practice Quiz", links: [
+    { id:"quiz-1",      label:"Quiz 1 — Basics" },
+  ]},
+];
+
+/* Build sidebar */
+const nav = document.getElementById("sidebar-nav");
+NAV.forEach(group => {
+  const cat = document.createElement("div");
+  cat.className = "sidebar-category";
+  cat.textContent = group.cat;
+  nav.appendChild(cat);
+  group.links.forEach(link => {
+    const a = document.createElement("a");
+    a.className = "sidebar-link";
+    a.href = "#" + link.id;
+    a.textContent = link.label;
+    a.dataset.target = link.id;
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      document.getElementById(link.id)?.scrollIntoView({ behavior: "smooth" });
+      if (window.innerWidth < 1024) document.getElementById("sidebar").classList.remove("open");
+    });
+    nav.appendChild(a);
+  });
+});
+
+/* Active link on scroll */
+const sections = document.querySelectorAll(".content-section");
+const allLinks = document.querySelectorAll(".sidebar-link");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      allLinks.forEach(l => l.classList.toggle("active", l.dataset.target === entry.target.id));
+      // auto-scroll sidebar
+      const activeLink = document.querySelector(`.sidebar-link.active`);
+      if (activeLink) activeLink.scrollIntoView({ block: "nearest" });
+    }
+  });
+}, { rootMargin: "-60px 0px -60% 0px" });
+sections.forEach(s => observer.observe(s));
+
+/* Scroll progress bar */
+window.addEventListener("scroll", () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById("progress-bar").style.width = pct + "%";
+  document.getElementById("back-top").classList.toggle("visible", window.scrollY > 300);
+});
+
+/* Dark mode toggle */
+const darkBtn = document.getElementById("dark-toggle");
+const html = document.documentElement;
+darkBtn.addEventListener("click", () => {
+  html.classList.toggle("dark");
+  darkBtn.textContent = html.classList.contains("dark") ? "☀️" : "🌙";
+});
+
+/* Mobile menu toggle */
+document.getElementById("menu-btn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+/* Copy code buttons */
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const code = btn.parentElement.querySelector("code")?.innerText || "";
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = "COPIED!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = "COPY"; btn.classList.remove("copied"); }, 1800);
+    });
+  });
+});
+
+/* FAQ accordion */
+document.querySelectorAll(".qa-q").forEach(q => {
+  q.addEventListener("click", () => {
+    const item = q.parentElement;
+    item.classList.toggle("open");
+  });
+});
+
+/* Search filter */
+document.getElementById("search-input").addEventListener("input", function() {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll(".sidebar-link").forEach(link => {
+    const match = link.textContent.toLowerCase().includes(val);
+    link.style.display = match ? "block" : "none";
+  });
+  document.querySelectorAll(".sidebar-category").forEach(cat => {
+    cat.style.display = "block"; // always show categories
+  });
+});
+
+/* ── Quiz ── */
+const QUIZ = [
+  { q:"What does <code>typeof null</code> return?", opts:["null","undefined","object","boolean"], ans:2 },
+  { q:"Which keyword creates a block-scoped variable?", opts:["var","let","function","global"], ans:1 },
+  { q:"What is the output of <code>\"5\" + 3</code>?", opts:["8","53","\"53\"","Error"], ans:2 },
+  { q:"Which method removes the LAST element from an array?", opts:["shift()","splice()","pop()","remove()"], ans:2 },
+  { q:"<code>===</code> checks…", opts:["Only value","Only type","Value AND type","Neither"], ans:2 },
+];
+
+const qContainer = document.getElementById("quiz-container");
+QUIZ.forEach((q, qi) => {
+  const div = document.createElement("div");
+  div.className = "note-card mb-3";
+  div.innerHTML = `<p class="font-bold text-sm mb-3">Q${qi+1}. ${q.q}</p>
+  <div class="grid grid-cols-2 gap-2">
+    ${q.opts.map((opt, oi) => `
+      <label class="flex items-center gap-2 cursor-pointer text-sm p-2 rounded-lg border border-ink-200 dark:border-ink-700 hover:border-brand-400 transition">
+        <input type="radio" name="q${qi}" value="${oi}" class="accent-brand-500"> ${opt}
+      </label>`).join("")}
+  </div>`;
+  qContainer.appendChild(div);
+});
+
+document.getElementById("quiz-submit").addEventListener("click", () => {
+  let score = 0;
+  QUIZ.forEach((q, qi) => {
+    const chosen = document.querySelector(`input[name="q${qi}"]:checked`);
+    if (chosen && parseInt(chosen.value) === q.ans) score++;
+  });
+  const result = document.getElementById("quiz-result");
+  result.classList.remove("hidden");
+  result.textContent = `You scored ${score}/${QUIZ.length} — ${score === QUIZ.length ? "🎉 Perfect!" : score >= 3 ? "👍 Good job!" : "📖 Keep studying!"}`;
+  result.style.color = score === QUIZ.length ? "#16a34a" : score >= 3 ? "#f97316" : "#dc2626";
+});
+</script>
+</body>
+</html>

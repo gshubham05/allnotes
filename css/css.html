@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete CSS Notes | Learn CSS from Scratch | Codeware Institute Dehradun</title>
+<meta name="description" content="Master CSS from beginner to advanced with Codeware IT Pvt. Ltd. Dehradun. Best programming institute for C, C++, Java, Python, PHP in Dehradun. Free CSS notes, examples, and interview questions.">
+<meta name="keywords" content="CSS notes, learn CSS, CSS tutorial, best programming institute Dehradun, Codeware Institute, Java Python C C++ PHP Dehradun, CSS for beginners, CSS examples, web development Dehradun">
+<meta name="author" content="Codeware IT Pvt. Ltd. Dehradun">
+<link rel="canonical" href="https://codewareit.in">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Complete CSS Notes | Codeware Institute Dehradun">
+<meta property="og:description" content="Learn CSS from beginner to advanced with real examples, tips, and interview questions. Best programming training in Dehradun.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codewareit.in">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --white: #ffffff;
+  --bg: #f6f8ff;
+  --bg2: #eef2ff;
+  --blue: #3b82f6;
+  --blue-dark: #2563eb;
+  --blue-light: #dbeafe;
+  --cyan: #06b6d4;
+  --cyan-light: #cffafe;
+  --lavender: #8b5cf6;
+  --lavender-light: #ede9fe;
+  --mint: #10b981;
+  --mint-light: #d1fae5;
+  --rose: #f43f5e;
+  --rose-light: #ffe4e6;
+  --amber: #f59e0b;
+  --amber-light: #fef3c7;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(59,130,246,0.08);
+  --shadow-lg: 0 8px 40px rgba(59,130,246,0.13);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --sidebar-w: 280px;
+  --header-h: 64px;
+  --font: 'Sora', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Lora', serif;
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme="dark"] {
+  --white: #1e2030;
+  --bg: #14161f;
+  --bg2: #1a1d2e;
+  --blue-light: #1e3a5f;
+  --cyan-light: #0e3540;
+  --lavender-light: #2d1f4f;
+  --mint-light: #0d2e20;
+  --rose-light: #3b1220;
+  --amber-light: #3b2800;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-light: #64748b;
+  --border: #2d3247;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--lavender));
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================================
+   HEADER / TOPBAR
+   ============================================================ */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  transition: background var(--transition);
+}
+
+[data-theme="dark"] .topbar {
+  background: rgba(30,32,48,0.9);
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--blue), var(--lavender));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #fff; font-size: 15px;
+  font-family: var(--mono);
+}
+
+.logo-text { font-size: 17px; font-weight: 700; color: var(--text); }
+.logo-text span { color: var(--blue); }
+
+.topbar-search {
+  flex: 1;
+  max-width: 380px;
+  margin-left: auto;
+  position: relative;
+}
+
+.topbar-search input {
+  width: 100%;
+  padding: 8px 16px 8px 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  background: var(--bg);
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: all var(--transition);
+}
+
+.topbar-search input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+#search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 2000;
+  display: none;
+}
+
+.search-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.search-item:hover { background: var(--blue-light); }
+.search-item:last-child { border-bottom: none; }
+
+.topbar-actions { display: flex; align-items: center; gap: 10px; margin-left: 12px; }
+
+.btn-theme {
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+
+.btn-theme:hover { border-color: var(--blue); color: var(--blue); }
+
+.menu-toggle {
+  display: none;
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+
+/* ============================================================
+   LAYOUT: SIDEBAR + MAIN
+   ============================================================ */
+.layout {
+  display: flex;
+  padding-top: var(--header-h);
+  min-height: 100vh;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 20px 0 40px;
+  z-index: 900;
+  transition: transform var(--transition), background var(--transition);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.sidebar-cat {
+  padding: 6px 20px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 14px;
+}
+
+.sidebar-cat:first-child { margin-top: 0; }
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 20px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 0;
+  transition: all var(--transition);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.sidebar-link::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.sidebar-link:hover {
+  color: var(--blue);
+  background: var(--blue-light);
+  border-left-color: var(--blue);
+}
+
+.sidebar-link:hover::before { background: var(--blue); }
+
+.sidebar-link.active {
+  color: var(--blue);
+  background: var(--blue-light);
+  border-left-color: var(--blue);
+  font-weight: 600;
+}
+
+.sidebar-link.active::before { background: var(--blue); transform: scale(1.4); }
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 80px;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 40%, #f3e8ff 100%);
+  padding: 80px 60px 70px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  min-height: 480px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 200px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(6,182,212,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content { flex: 1; position: relative; z-index: 1; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--white);
+  border: 1.5px solid var(--blue-light);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.hero-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+.hero h1 {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--blue), var(--lavender));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 100px;
+  font-family: var(--font);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(59,130,246,0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(59,130,246,0.45);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  flex-shrink: 0;
+  width: 380px;
+  position: relative;
+  z-index: 1;
+}
+
+.css-illustration {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.css-illustration .code-line {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.8;
+  margin-bottom: 2px;
+}
+
+.c-selector { color: #06b6d4; }
+.c-brace { color: #8b5cf6; }
+.c-prop { color: #3b82f6; }
+.c-val { color: #10b981; }
+.c-colon { color: var(--text-muted); }
+.c-str { color: #f59e0b; }
+.c-comment { color: var(--text-light); font-style: italic; }
+
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.stat {
+  text-align: center;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  flex: 1;
+}
+
+.stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   SECTION STRUCTURE
+   ============================================================ */
+.content-area { padding: 0 60px; }
+
+.section-block {
+  margin: 60px 0;
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.section-banner {
+  background: linear-gradient(135deg, var(--blue-light), var(--cyan-light));
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(59,130,246,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-banner::after {
+  content: '';
+  position: absolute;
+  right: -20px; top: -20px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(59,130,246,0.12), transparent);
+  border-radius: 50%;
+}
+
+.section-banner.green { background: linear-gradient(135deg, var(--mint-light), var(--cyan-light)); border-color: rgba(16,185,129,0.15); }
+.section-banner.purple { background: linear-gradient(135deg, var(--lavender-light), var(--blue-light)); border-color: rgba(139,92,246,0.15); }
+.section-banner.amber { background: linear-gradient(135deg, var(--amber-light), #fef9c3); border-color: rgba(245,158,11,0.15); }
+.section-banner.rose { background: linear-gradient(135deg, var(--rose-light), #fce7f3); border-color: rgba(244,63,94,0.15); }
+
+.banner-icon-wrap {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.banner-text { z-index: 1; }
+
+.banner-text h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.banner-text p {
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   TOPIC CARDS
+   ============================================================ */
+.topic-block {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.topic-block:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.topic-header.open { border-bottom-color: var(--border); }
+
+.topic-header-left { display: flex; align-items: center; gap: 14px; }
+
+.topic-num {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.topic-title { font-size: 16.5px; font-weight: 700; color: var(--text); }
+.topic-subtitle { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+.toggle-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.toggle-btn.open { background: var(--blue); border-color: var(--blue); color: #fff; transform: rotate(180deg); }
+
+.topic-body {
+  padding: 24px;
+  display: none;
+}
+
+.topic-body.open { display: block; }
+
+/* ============================================================
+   CONTENT ELEMENTS
+   ============================================================ */
+.def-box {
+  background: var(--blue-light);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.def-box.green { background: var(--mint-light); border-color: var(--mint); }
+.def-box.purple { background: var(--lavender-light); border-color: var(--lavender); }
+.def-box.amber { background: var(--amber-light); border-color: var(--amber); }
+.def-box.rose { background: var(--rose-light); border-color: var(--rose); }
+
+.def-box strong { color: var(--blue); }
+.def-box.green strong { color: var(--mint); }
+.def-box.purple strong { color: var(--lavender); }
+.def-box.amber strong { color: var(--amber); }
+
+.prose { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin: 14px 0; }
+.prose strong { color: var(--text); font-weight: 600; }
+
+h3.sub-head {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h3.sub-head::before {
+  content: '';
+  width: 4px; height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(var(--blue), var(--lavender));
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   CODE BLOCKS
+   ============================================================ */
+.code-block {
+  position: relative;
+  margin: 16px 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #1e2030;
+  border-bottom: 1px solid #2d3247;
+}
+
+.code-dots { display: flex; gap: 6px; }
+.code-dots span {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+}
+.code-dots span:nth-child(1) { background: #ff5f57; }
+.code-dots span:nth-child(2) { background: #febc2e; }
+.code-dots span:nth-child(3) { background: #28c840; }
+
+.code-lang {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: #64748b;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.copy-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #94a3b8;
+  font-size: 12px;
+  font-family: var(--font);
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.copy-btn:hover { background: rgba(59,130,246,0.3); color: #fff; border-color: var(--blue); }
+.copy-btn.copied { background: rgba(16,185,129,0.3); color: #6ee7b7; border-color: var(--mint); }
+
+pre {
+  background: #0f1117;
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  overflow-x: auto;
+  color: #e2e8f0;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Syntax highlight colors */
+.kw { color: #c084fc; } /* keyword */
+.sel { color: #67e8f9; } /* selector */
+.prop { color: #93c5fd; } /* property */
+.val { color: #86efac; } /* value */
+.str { color: #fde68a; } /* string */
+.num { color: #fda4af; } /* number */
+.com { color: #6b7280; font-style: italic; } /* comment */
+.tag { color: #f9a8d4; } /* html tag */
+.attr { color: #93c5fd; } /* attribute */
+.unit { color: #fca5a5; } /* unit */
+.fn { color: #a5b4fc; } /* function */
+.punc { color: #94a3b8; } /* punctuation */
+
+/* ============================================================
+   EXAMPLE CARDS
+   ============================================================ */
+.example-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 26px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.example-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============================================================
+   OUTPUT PREVIEW
+   ============================================================ */
+.output-box {
+  background: #f8fafc;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin: 8px 0 20px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  position: relative;
+}
+
+[data-theme="dark"] .output-box { background: #1a1d2e; }
+
+.output-box::before {
+  content: 'Output Preview';
+  position: absolute;
+  top: -10px; left: 12px;
+  background: var(--white);
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .output-box::before { background: var(--bg2); }
+
+/* ============================================================
+   TIP & ALERT BOXES
+   ============================================================ */
+.tip-box, .warn-box, .note-box {
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 18px 0;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tip-box { background: var(--mint-light); border: 1px solid rgba(16,185,129,0.2); }
+.warn-box { background: var(--amber-light); border: 1px solid rgba(245,158,11,0.2); }
+.note-box { background: var(--blue-light); border: 1px solid rgba(59,130,246,0.2); }
+
+.tip-box .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.tip-box strong { color: var(--mint); display: block; margin-bottom: 4px; }
+.warn-box strong { color: var(--amber); display: block; margin-bottom: 4px; }
+.note-box strong { color: var(--blue); display: block; margin-bottom: 4px; }
+
+/* ============================================================
+   INTERVIEW QUESTIONS
+   ============================================================ */
+.interview-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 12px 0;
+  transition: all var(--transition);
+}
+
+.interview-card:hover { border-color: var(--blue); box-shadow: 0 2px 12px rgba(59,130,246,0.1); }
+
+.iq-q {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  gap: 10px;
+}
+
+.iq-q::before {
+  content: 'Q.';
+  color: var(--blue);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.iq-a {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding-left: 24px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   TRY IT YOURSELF
+   ============================================================ */
+.try-it {
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  border: 1.5px solid rgba(16,185,129,0.25);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+
+[data-theme="dark"] .try-it { background: linear-gradient(135deg, #0d2e20, #0a2218); }
+
+.try-it-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.try-it ul {
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+/* ============================================================
+   PROPERTY TABLE
+   ============================================================ */
+.prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.prop-table th {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  font-weight: 700;
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.prop-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.prop-table tr:last-child td { border-bottom: none; }
+.prop-table tr:hover td { background: var(--bg); }
+
+.prop-table code {
+  background: var(--bg2);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--lavender);
+}
+
+/* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+#scroll-top {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--blue), var(--lavender));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.35);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  opacity: 0;
+  transform: translateY(10px);
+  z-index: 800;
+}
+
+#scroll-top.visible { opacity: 1; transform: translateY(0); }
+#scroll-top:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(59,130,246,0.45); }
+
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 50px 0;
+}
+
+/* ============================================================
+   CHEAT SHEET SECTION
+   ============================================================ */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.cheat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.cheat-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+.cheat-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cheat-card p {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   FAQ SECTION
+   ============================================================ */
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin: 12px 0;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.faq-item:hover { border-color: var(--blue); }
+
+.faq-q {
+  padding: 16px 20px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.faq-icon { font-size: 18px; color: var(--text-muted); transition: transform var(--transition); flex-shrink: 0; }
+.faq-a { padding: 0 20px 16px; font-size: 14.5px; color: var(--text-muted); line-height: 1.7; display: none; }
+.faq-a.open { display: block; }
+.faq-icon.open { transform: rotate(45deg); color: var(--blue); }
+
+/* ============================================================
+   PRACTICE SECTION
+   ============================================================ */
+.practice-card {
+  background: linear-gradient(135deg, var(--lavender-light), var(--blue-light));
+  border: 1px solid rgba(139,92,246,0.15);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 16px 0;
+}
+
+.practice-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lavender);
+  margin-bottom: 12px;
+}
+
+.practice-card ol {
+  padding-left: 20px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 2;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #0f1117;
+  color: #94a3b8;
+  padding: 60px;
+  margin-left: var(--sidebar-w);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0 16px;
+  max-width: 280px;
+}
+
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: #64748b;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color var(--transition);
+}
+
+.footer-col a:hover { color: var(--blue); }
+
+.footer-bottom {
+  border-top: 1px solid #1e2030;
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom a { color: var(--blue); text-decoration: none; }
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hero { padding: 60px 40px 50px; }
+  .hero h1 { font-size: 40px; }
+  .content-area { padding: 0 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+
+  .sidebar {
+    transform: translateX(-280px);
+    width: 280px;
+    z-index: 1100;
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .menu-toggle { display: flex; }
+
+  .main { margin-left: 0; }
+
+  .hero {
+    flex-direction: column;
+    padding: 40px 24px 36px;
+    min-height: auto;
+    gap: 36px;
+  }
+
+  .hero h1 { font-size: 32px; }
+  .hero-visual { width: 100%; }
+  .hero-stats { gap: 12px; }
+
+  .content-area { padding: 0 20px; }
+
+  .section-banner { flex-direction: column; text-align: center; }
+
+  footer {
+    margin-left: 0;
+    padding: 40px 24px;
+  }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .topbar-search { display: none; }
+  #search-results { display: none !important; }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1050;
+  }
+
+  .sidebar-overlay.open { display: block; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 26px; }
+  .hero-btns { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .cheat-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   EXTRA: LIVE DEMO PREVIEW
+   ============================================================ */
+.live-demo {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.live-demo-head {
+  background: var(--bg2);
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.live-demo-head::before {
+  content: '▶';
+  color: var(--mint);
+  font-size: 10px;
+}
+
+.live-demo-body {
+  padding: 20px;
+  background: var(--white);
+  min-height: 80px;
+}
+
+/* ============================================================
+   BADGE TAGS
+   ============================================================ */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 3px;
+}
+
+.tag-pill.blue { background: var(--blue-light); color: var(--blue-dark); }
+.tag-pill.green { background: var(--mint-light); color: var(--mint); }
+.tag-pill.purple { background: var(--lavender-light); color: var(--lavender); }
+.tag-pill.amber { background: var(--amber-light); color: #92400e; }
+
+/* Smooth open animation */
+.topic-body {
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.highlight { background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 1px 4px; border-radius: 4px; color: #92400e; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ============================================================
+     TOPBAR
+     ============================================================ -->
+<header class="topbar">
+  <a href="https://codewareit.in" class="topbar-logo" target="_blank" rel="noopener">
+    <img src="codewarelogo - Copy.jpg" height="50" alt="">
+    <span class="logo-text">CSS<span>Notes</span></span>
+  </a>
+
+  <div class="topbar-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search topics… (e.g. Flexbox, Colors)" autocomplete="off">
+    <div id="search-results"></div>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="btn-theme" id="theme-toggle" title="Toggle dark mode">🌙</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-cat">CSS Basics</div>
+  <a class="sidebar-link" href="#intro">Introduction to CSS</a>
+  <a class="sidebar-link" href="#syntax">CSS Syntax</a>
+  <a class="sidebar-link" href="#selectors">CSS Selectors</a>
+  <a class="sidebar-link" href="#combinators">Combinators</a>
+  <a class="sidebar-link" href="#comments">Comments</a>
+
+  <div class="sidebar-cat">Styling & Properties</div>
+  <a class="sidebar-link" href="#colors">Colors</a>
+  <a class="sidebar-link" href="#background">Background</a>
+  <a class="sidebar-link" href="#borders">Borders</a>
+  <a class="sidebar-link" href="#margins">Margins</a>
+  <a class="sidebar-link" href="#padding">Padding</a>
+  <a class="sidebar-link" href="#overflow">Overflow</a>
+  <a class="sidebar-link" href="#height-width">Height & Width</a>
+
+  <div class="sidebar-cat">Text & Fonts</div>
+  <a class="sidebar-link" href="#text-formatting">Text Formatting</a>
+  <a class="sidebar-link" href="#fonts">Fonts</a>
+  <a class="sidebar-link" href="#text-align">Text Align</a>
+  <a class="sidebar-link" href="#text-decoration">Text Decoration</a>
+
+  <div class="sidebar-cat">Layouts & Design</div>
+  <a class="sidebar-link" href="#box-model">Box Model</a>
+  <a class="sidebar-link" href="#display">Display Property</a>
+  <a class="sidebar-link" href="#float-clear">Float and Clear</a>
+  <a class="sidebar-link" href="#position">Position Property</a>
+  <a class="sidebar-link" href="#z-index">Z-Index</a>
+
+  <div class="sidebar-cat">Modern Layouts</div>
+  <a class="sidebar-link" href="#flexbox">Flexbox</a>
+  <a class="sidebar-link" href="#align-items">Align Items</a>
+  <a class="sidebar-link" href="#align-content">Align Content</a>
+  <a class="sidebar-link" href="#grid">Grid Layout</a>
+  <a class="sidebar-link" href="#grid-template">Grid Template Columns</a>
+  <a class="sidebar-link" href="#grid-gap">Grid Gap</a>
+
+  <div class="sidebar-cat">Effects & Advanced</div>
+  <a class="sidebar-link" href="#transitions">Transitions</a>
+  <a class="sidebar-link" href="#transform">Transform</a>
+  <a class="sidebar-link" href="#animations">Animations</a>
+  <a class="sidebar-link" href="#box-shadow">Box Shadow</a>
+  <a class="sidebar-link" href="#text-shadow">Text Shadow</a>
+  <a class="sidebar-link" href="#specificity">Specificity</a>
+  <a class="sidebar-link" href="#variables">CSS Variables</a>
+  <a class="sidebar-link" href="#pseudo-classes">Pseudo Classes</a>
+  <a class="sidebar-link" href="#pseudo-elements">Pseudo Elements</a>
+
+  <div class="sidebar-cat">Resources</div>
+  <a class="sidebar-link" href="#cheatsheet">CSS Cheat Sheet</a>
+  <a class="sidebar-link" href="#interview">Interview Prep</a>
+  <a class="sidebar-link" href="#practice">Practice Exercises</a>
+  <a class="sidebar-link" href="#faq">FAQ</a>
+</aside>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🎓 Free Learning Resource by Codeware Institute</div>
+      <h1>Complete <span class="gradient-text">CSS Notes</span><br>for Everyone</h1>
+      <p>From absolute beginner to confident developer — learn CSS step by step with real examples, beautiful visuals, and human-written explanations. No jargon, just clarity.</p>
+      <div class="hero-btns">
+        <a href="#intro" class="btn btn-primary">🚀 Start Learning</a>
+        <a href="https://codewareit.in/courses/java-python-programming-dehradun" class="btn btn-outline" target="_blank" rel="noopener">📚 Enroll at Codeware</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="css-illustration">
+        <div class="code-line"><span class="c-comment">/* Welcome to CSS! */</span></div>
+        <div class="code-line"><span class="c-selector">body</span> <span class="c-brace">{</span></div>
+        <div class="code-line">&nbsp;&nbsp;<span class="c-prop">font-family</span><span class="c-colon">:</span> <span class="c-str">'Sora'</span><span class="c-colon">;</span></div>
+        <div class="code-line">&nbsp;&nbsp;<span class="c-prop">color</span><span class="c-colon">:</span> <span class="c-val">#2563eb</span><span class="c-colon">;</span></div>
+        <div class="code-line"><span class="c-brace">}</span></div>
+        <div class="code-line">&nbsp;</div>
+        <div class="code-line"><span class="c-selector">.hero-card</span> <span class="c-brace">{</span></div>
+        <div class="code-line">&nbsp;&nbsp;<span class="c-prop">background</span><span class="c-colon">:</span> <span class="c-val">linear-gradient</span><span class="c-colon">(</span></div>
+        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">#3b82f6</span><span class="c-colon">,</span> <span class="c-str">#8b5cf6</span></div>
+        <div class="code-line">&nbsp;&nbsp;<span class="c-colon">);</span></div>
+        <div class="code-line">&nbsp;&nbsp;<span class="c-prop">border-radius</span><span class="c-colon">:</span> <span class="c-val">16px</span><span class="c-colon">;</span></div>
+        <div class="code-line"><span class="c-brace">}</span></div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Topics</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Examples</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">Always</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-area">
+
+    <!-- ========================================
+         SECTION 1: CSS BASICS
+         ======================================== -->
+    <div class="section-divider"></div>
+
+    <div id="intro" class="section-block">
+      <div class="section-banner">
+        <div class="banner-icon-wrap">🎨</div>
+        <div class="banner-text">
+          <h2>CSS Basics</h2>
+          <p>Learn the foundation — what CSS is, how it works, and how to write your very first styles.</p>
+        </div>
+      </div>
+
+      <!-- INTRO TOPIC -->
+      <div class="topic-block">
+        <div class="topic-header open" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">01</div>
+            <div>
+              <div class="topic-title">Introduction to CSS</div>
+              <div class="topic-subtitle">What is CSS and why do we need it?</div>
+            </div>
+          </div>
+          <div class="toggle-btn open">▼</div>
+        </div>
+        <div class="topic-body open">
+          <div class="def-box">
+            <strong>Definition:</strong> CSS stands for <strong>Cascading Style Sheets</strong>. It is a language used to describe how HTML elements should look on the screen — their colors, sizes, spacing, fonts, and layout.
+          </div>
+
+          <p class="prose">Think of a house — HTML is the <strong>bricks and structure</strong>, but CSS is the <strong>paint, furniture, and decoration</strong> that makes it beautiful. Without CSS, every webpage would just be plain black text on a white background.</p>
+
+          <h3 class="sub-head">Why Learn CSS?</h3>
+          <p class="prose">CSS gives you the power to make webpages look exactly how you want. Every website you've ever visited — from Google to Instagram — uses CSS to control its appearance. Learning CSS is the first step toward becoming a web developer.</p>
+
+          <div class="note-box">
+            <div class="tip-icon">💡</div>
+            <div><strong>Remember this!</strong> CSS does NOT change the content of a webpage — that's HTML's job. CSS only changes how that content looks.</div>
+          </div>
+
+          <h3 class="sub-head">3 Ways to Add CSS</h3>
+
+          <div class="example-label">Method 1 — Inline CSS</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-lang">HTML</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="com">&lt;!-- Style applied directly on the element --&gt;</span>
+<span class="tag">&lt;h1</span> <span class="attr">style</span>=<span class="str">"color: blue; font-size: 32px;"</span><span class="tag">&gt;</span>Hello World<span class="tag">&lt;/h1&gt;</span></pre>
+          </div>
+          <div class="output-box">Displays "Hello World" in blue color, size 32px.</div>
+
+          <div class="example-label">Method 2 — Internal CSS (Inside &lt;style&gt; tag)</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-lang">HTML</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="sel">h1</span> <span class="punc">{</span>
+      <span class="prop">color</span><span class="punc">:</span> <span class="val">blue</span><span class="punc">;</span>
+      <span class="prop">font-size</span><span class="punc">:</span> <span class="num">32</span><span class="unit">px</span><span class="punc">;</span>
+    <span class="punc">}</span>
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Hello World<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;/body&gt;</span></pre>
+          </div>
+          <div class="output-box">Same result — "Hello World" in blue, 32px. But now the style is reusable for all &lt;h1&gt; tags on the page.</div>
+
+          <div class="example-label">Method 3 — External CSS (Recommended ✅)</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-lang">HTML (index.html)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span class="attr">href</span>=<span class="str">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-lang">CSS (style.css)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="sel">h1</span> <span class="punc">{</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">blue</span><span class="punc">;</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="num">32</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Best practice! Keeps HTML and CSS separate. One CSS file can style hundreds of HTML pages.</div>
+
+          <div class="example-label">Example 4 — Multiple Elements Styled</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-lang">CSS</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="sel">h1</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">navy</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">p</span>  <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">gray</span><span class="punc">;</span> <span class="prop">font-size</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">a</span>  <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">tomato</span><span class="punc">;</span> <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Headings are navy blue, paragraphs are gray at 16px, and links are tomato red.</div>
+
+          <div class="example-label">Example 5 — CSS Resets (Real-world Technique)</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-lang">CSS</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="com">/* Removes browser default margins and padding */</span>
+<span class="sel">*</span> <span class="punc">{</span>
+  <span class="prop">margin</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span>
+  <span class="prop">box-sizing</span><span class="punc">:</span> <span class="val">border-box</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Every element now starts with zero margin and padding — a clean slate for your styles. Used by almost every professional developer.</div>
+
+          <div class="tip-box">
+            <div class="tip-icon">✅</div>
+            <div><strong>Beginner Tip:</strong> Always use <strong>External CSS</strong>. It keeps your code organized, is easier to maintain, and lets you reuse styles across pages. Professional developers almost never use inline styles.</div>
+          </div>
+
+          <div class="warn-box">
+            <div class="tip-icon">⚠️</div>
+            <div><strong>Common Mistake:</strong> Forgetting the semicolon <code>;</code> at the end of each CSS property. Missing semicolons are one of the top reasons CSS doesn't work!</div>
+          </div>
+
+          <h3 class="sub-head">Interview Questions</h3>
+          <div class="interview-card">
+            <div class="iq-q">What does CSS stand for and what is its purpose?</div>
+            <div class="iq-a">CSS stands for Cascading Style Sheets. It is used to style and visually format HTML elements — controlling colors, fonts, spacing, layout, and animations.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What are the three ways to apply CSS to an HTML document?</div>
+            <div class="iq-a">Inline CSS (style attribute), Internal CSS (&lt;style&gt; in &lt;head&gt;), and External CSS (separate .css file linked with &lt;link&gt;). External CSS is the recommended approach.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">Why is External CSS preferred over Inline CSS?</div>
+            <div class="iq-a">External CSS separates content from presentation, is reusable across multiple pages, easier to maintain, and keeps HTML clean and readable.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYNTAX TOPIC -->
+      <div id="syntax" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">02</div>
+            <div>
+              <div class="topic-title">CSS Syntax</div>
+              <div class="topic-subtitle">The grammar rules of CSS</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> CSS Syntax is the set of rules that define how you write CSS code. A CSS rule has two parts: a <strong>selector</strong> (who to style) and a <strong>declaration block</strong> (what to apply).
+          </div>
+
+          <div class="live-demo">
+            <div class="live-demo-head">CSS Rule Structure</div>
+            <div class="live-demo-body" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 2.2;">
+              <span style="color:#06b6d4; font-weight:700;">selector</span> <span style="color:#8b5cf6;">{</span><br>
+              &nbsp;&nbsp;<span style="color:#3b82f6; font-weight:600;">property</span><span style="color:#64748b;">:</span> <span style="color:#10b981;">value</span><span style="color:#64748b;">;</span><br>
+              &nbsp;&nbsp;<span style="color:#3b82f6; font-weight:600;">property</span><span style="color:#64748b;">:</span> <span style="color:#10b981;">value</span><span style="color:#64748b;">;</span><br>
+              <span style="color:#8b5cf6;">}</span>
+            </div>
+          </div>
+
+          <p class="prose">Think of it like a sentence: <strong>"Hey, all paragraphs — make your text size 16px and color gray."</strong> The selector is "all paragraphs", the property is "text size and color", and the values are "16px" and "gray".</p>
+
+          <div class="example-label">Example 1 — Basic Rule</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">p</span> <span class="punc">{</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">darkblue</span><span class="punc">;</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">All &lt;p&gt; elements will have dark blue text at 16px size.</div>
+
+          <div class="example-label">Example 2 — Multiple Selectors</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">h1, h2, h3</span> <span class="punc">{</span>
+  <span class="prop">font-family</span><span class="punc">:</span> <span class="str">'Arial'</span><span class="punc">,</span> <span class="val">sans-serif</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">#333333</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">All heading tags (h1, h2, h3) get the same font and dark gray color at once.</div>
+
+          <div class="example-label">Example 3 — Class Selector</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.highlight</span> <span class="punc">{</span>
+  <span class="prop">background-color</span><span class="punc">:</span> <span class="val">yellow</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">4</span><span class="unit">px</span> <span class="num">8</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">4</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Any element with class="highlight" gets a yellow background with padding — like a text highlighter.</div>
+
+          <div class="example-label">Example 4 — ID Selector</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">#main-title</span> <span class="punc">{</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="num">48</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">text-align</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">#1a1a2e</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">The element with id="main-title" gets a large centered heading style. IDs are unique — use them for one specific element.</div>
+
+          <div class="example-label">Example 5 — Comments in Syntax</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="com">/* This is a CSS comment — ignored by the browser */</span>
+
+<span class="sel">body</span> <span class="punc">{</span>
+  <span class="prop">background-color</span><span class="punc">:</span> <span class="val">#f0f4ff</span><span class="punc">;</span> <span class="com">/* Light blue background */</span>
+  <span class="prop">margin</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span>             <span class="com">/* Remove default margin */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Comments help you and your team understand the code. The browser ignores everything inside /* ... */.</div>
+
+          <div class="tip-box">
+            <div class="tip-icon">💡</div>
+            <div><strong>Remember:</strong> Every property-value pair ends with a semicolon <code>;</code>. The declaration block is always wrapped in curly braces <code>{ }</code>. These two rules are the most important in CSS syntax.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELECTORS TOPIC -->
+      <div id="selectors" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">03</div>
+            <div>
+              <div class="topic-title">CSS Selectors</div>
+              <div class="topic-subtitle">Targeting HTML elements precisely</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> A CSS Selector is a pattern used to select and target HTML elements you want to style. Think of selectors as a way of saying "style THIS specific element or group of elements".
+          </div>
+          <p class="prose">Selectors are like addresses. Just like a postal address tells the postman exactly where to deliver a letter, a selector tells CSS exactly which element to apply the style to.</p>
+
+          <table class="prop-table">
+            <tr><th>Selector</th><th>Example</th><th>What it targets</th></tr>
+            <tr><td>Universal</td><td><code>*</code></td><td>Every element on the page</td></tr>
+            <tr><td>Element/Type</td><td><code>p</code></td><td>All &lt;p&gt; elements</td></tr>
+            <tr><td>Class</td><td><code>.card</code></td><td>Elements with class="card"</td></tr>
+            <tr><td>ID</td><td><code>#header</code></td><td>Element with id="header"</td></tr>
+            <tr><td>Attribute</td><td><code>[type="text"]</code></td><td>Input with type="text"</td></tr>
+            <tr><td>Descendant</td><td><code>div p</code></td><td>All &lt;p&gt; inside a &lt;div&gt;</td></tr>
+            <tr><td>Group</td><td><code>h1, h2</code></td><td>Both h1 and h2 elements</td></tr>
+          </table>
+
+          <div class="example-label">Example 1 — Universal Selector</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">*</span> <span class="punc">{</span>
+  <span class="prop">box-sizing</span><span class="punc">:</span> <span class="val">border-box</span><span class="punc">;</span>
+  <span class="prop">margin</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Applies to every element on the page — the asterisk (*) is the wildcard of CSS.</div>
+
+          <div class="example-label">Example 2 — Class Selector</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.btn-primary</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">white</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">12</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">8</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Creates a reusable blue button style. Any element using class="btn-primary" will look like a button.</div>
+
+          <div class="example-label">Example 3 — ID Selector (Unique Elements)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">#navbar</span> <span class="punc">{</span>
+  <span class="prop">position</span><span class="punc">:</span> <span class="val">sticky</span><span class="punc">;</span>
+  <span class="prop">top</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="val">white</span><span class="punc">;</span>
+  <span class="prop">z-index</span><span class="punc">:</span> <span class="num">100</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">The element with id="navbar" becomes a sticky navigation that stays at the top while scrolling.</div>
+
+          <div class="example-label">Example 4 — Attribute Selector</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">input[type="email"]</span> <span class="punc">{</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">10</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">6</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Only the email input field gets the blue border style — not text inputs or password inputs.</div>
+
+          <div class="example-label">Example 5 — Descendant Selector</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">article p</span> <span class="punc">{</span>
+  <span class="prop">line-height</span><span class="punc">:</span> <span class="num">1.8</span><span class="punc">;</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">#444</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Only paragraphs INSIDE an &lt;article&gt; element get this style. Paragraphs outside of articles are not affected.</div>
+
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between a class selector and an ID selector?</div>
+            <div class="iq-a">A class selector (.) can be applied to multiple elements on the same page. An ID selector (#) should only be applied to one unique element per page. IDs also have higher CSS specificity than classes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMBINATORS -->
+      <div id="combinators" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">04</div>
+            <div>
+              <div class="topic-title">CSS Combinators</div>
+              <div class="topic-subtitle">Relating elements to each other</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> Combinators are symbols in CSS that define the <strong>relationship</strong> between selectors. They let you target elements based on their position relative to other elements in the HTML structure.
+          </div>
+
+          <table class="prop-table">
+            <tr><th>Combinator</th><th>Symbol</th><th>Example</th><th>Meaning</th></tr>
+            <tr><td>Descendant</td><td>space</td><td><code>div p</code></td><td>Any &lt;p&gt; inside a &lt;div&gt;</td></tr>
+            <tr><td>Child</td><td>&gt;</td><td><code>div &gt; p</code></td><td>Direct child &lt;p&gt; of &lt;div&gt;</td></tr>
+            <tr><td>Adjacent Sibling</td><td>+</td><td><code>h1 + p</code></td><td>First &lt;p&gt; immediately after h1</td></tr>
+            <tr><td>General Sibling</td><td>~</td><td><code>h1 ~ p</code></td><td>All &lt;p&gt; after an h1 (same parent)</td></tr>
+          </table>
+
+          <div class="example-label">Example 1 — Descendant Combinator (space)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">nav a</span> <span class="punc">{</span>
+  <span class="prop">text-decoration</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">All links inside the nav element — no matter how deeply nested — get no underline and blue color.</div>
+
+          <div class="example-label">Example 2 — Child Combinator (&gt;)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">ul &gt; li</span> <span class="punc">{</span>
+  <span class="prop">list-style</span><span class="punc">:</span> <span class="val">square</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">navy</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Only direct list items of the ul get square bullets. Nested lists inside those items are not affected.</div>
+
+          <div class="example-label">Example 3 — Adjacent Sibling (+)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">h2 + p</span> <span class="punc">{</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="num">18</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">font-weight</span><span class="punc">:</span> <span class="val">500</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">#555</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">The very first paragraph immediately after any h2 heading becomes slightly larger — a common design pattern for lead text.</div>
+
+          <div class="example-label">Example 4 — General Sibling (~)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">h2 ~ p</span> <span class="punc">{</span>
+  <span class="prop">margin-left</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">All paragraphs that come after an h2 (at the same level) get left indentation.</div>
+
+          <div class="example-label">Example 5 — Combining Combinators</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card &gt; .card-body p</span> <span class="punc">{</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="num">14</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">line-height</span><span class="punc">:</span> <span class="num">1.6</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Targets paragraphs inside .card-body, which must be a direct child of .card. Very precise targeting!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         SECTION 2: STYLING & PROPERTIES
+         ======================================== -->
+    <div id="colors" class="section-block">
+      <div class="section-banner green">
+        <div class="banner-icon-wrap">🎨</div>
+        <div class="banner-text">
+          <h2>Styling &amp; Properties</h2>
+          <p>Colors, backgrounds, borders, and spacing — the building blocks of visual design.</p>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">05</div>
+            <div>
+              <div class="topic-title">CSS Colors</div>
+              <div class="topic-subtitle">Named, HEX, RGB, HSL, and more</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box green">
+            <strong>Definition:</strong> CSS Colors let you set the color of text, backgrounds, borders, and other elements using various color formats including named colors, HEX codes, RGB, RGBA, and HSL.
+          </div>
+
+          <p class="prose">Colors are fundamental to design. CSS gives you incredible flexibility — you can use a human-readable name like <span class="highlight">tomato</span>, a precise HEX code like <span class="highlight">#3b82f6</span>, or even a transparent color with RGBA.</p>
+
+          <div class="example-label">Example 1 — Named Colors</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">h1</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">tomato</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">p</span>  <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">steelblue</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">div</span><span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">lightyellow</span><span class="punc">;</span> <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">CSS has 140+ named colors. Easy to remember but less precise. Good for quick prototyping.</div>
+
+          <div class="example-label">Example 2 — HEX Colors (Most Common)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.primary</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span> <span class="punc">}</span>  <span class="com">/* Blue */</span>
+<span class="sel">.success</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">#10b981</span><span class="punc">;</span> <span class="punc">}</span>  <span class="com">/* Green */</span>
+<span class="sel">.danger</span>  <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">#ef4444</span><span class="punc">;</span> <span class="punc">}</span>  <span class="com">/* Red */</span>
+<span class="sel">.dark</span>    <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">#1f2937</span><span class="punc">;</span> <span class="punc">}</span>  <span class="com">/* Near black */</span></pre>
+          </div>
+          <div class="output-box">HEX codes are 6-digit combinations of Red, Green, Blue (each 00–FF). The most widely used format in professional design.</div>
+
+          <div class="example-label">Example 3 — RGB and RGBA</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.solid</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">rgb</span><span class="punc">(</span><span class="num">59</span><span class="punc">,</span> <span class="num">130</span><span class="punc">,</span> <span class="num">246</span><span class="punc">);</span>  <span class="com">/* Solid blue */</span>
+<span class="punc">}</span>
+<span class="sel">.overlay</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">rgba</span><span class="punc">(</span><span class="num">59</span><span class="punc">,</span> <span class="num">130</span><span class="punc">,</span> <span class="num">246</span><span class="punc">,</span> <span class="num">0.3</span><span class="punc">);</span> <span class="com">/* 30% transparent blue */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">RGB uses 0–255 values. RGBA adds a 4th value (alpha: 0=invisible, 1=fully visible) — perfect for overlays and glass effects.</div>
+
+          <div class="example-label">Example 4 — HSL Colors</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.hsl-demo</span> <span class="punc">{</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="fn">hsl</span><span class="punc">(</span><span class="num">220</span><span class="punc">,</span> <span class="num">90%</span><span class="punc">,</span> <span class="num">56%</span><span class="punc">);</span>  <span class="com">/* Hue Saturation Lightness */</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">hsl</span><span class="punc">(</span><span class="num">220</span><span class="punc">,</span> <span class="num">90%</span><span class="punc">,</span> <span class="num">95%</span><span class="punc">);</span> <span class="com">/* Very light version */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">HSL is the most intuitive — Hue (0-360°, like a color wheel), Saturation (% vivid), Lightness (% bright). Easy to create color variations.</div>
+
+          <div class="example-label">Example 5 — CSS Gradients</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.gradient-btn</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">linear-gradient</span><span class="punc">(</span><span class="num">135</span><span class="unit">deg</span><span class="punc">,</span> <span class="val">#3b82f6</span><span class="punc">,</span> <span class="val">#8b5cf6</span><span class="punc">);</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">white</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">14</span><span class="unit">px</span> <span class="num">28</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">8</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="live-demo">
+            <div class="live-demo-head">Live Preview</div>
+            <div class="live-demo-body">
+              <button style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; padding: 14px 28px; border-radius: 8px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;">Beautiful Gradient Button ✨</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <div class="tip-icon">🎨</div>
+            <div><strong>Pro Tip:</strong> Use tools like <strong>coolors.co</strong> or <strong>paletton.com</strong> to pick beautiful color palettes. Always check color contrast for accessibility — text should have at least 4.5:1 contrast ratio against its background.</div>
+          </div>
+
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between RGB and RGBA in CSS?</div>
+            <div class="iq-a">RGB defines a color using Red, Green, and Blue values (0-255 each). RGBA adds a fourth value — the Alpha channel (0 to 1) — which controls transparency. 0 is fully transparent, 1 is fully opaque.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACKGROUND -->
+      <div id="background" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">06</div>
+            <div>
+              <div class="topic-title">CSS Background</div>
+              <div class="topic-subtitle">Colors, images, gradients, and more</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box green">
+            <strong>Definition:</strong> The CSS <code>background</code> property controls what appears behind your content. You can set a solid color, an image, a gradient, or even multiple layered backgrounds.
+          </div>
+
+          <div class="example-label">Example 1 — Background Color</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">body</span> <span class="punc">{</span>
+  <span class="prop">background-color</span><span class="punc">:</span> <span class="val">#f0f4ff</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 2 — Background Image</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.hero</span> <span class="punc">{</span>
+  <span class="prop">background-image</span><span class="punc">:</span> <span class="fn">url</span><span class="punc">(</span><span class="str">'hero.jpg'</span><span class="punc">);</span>
+  <span class="prop">background-size</span><span class="punc">:</span> <span class="val">cover</span><span class="punc">;</span>
+  <span class="prop">background-position</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span>
+  <span class="prop">background-repeat</span><span class="punc">:</span> <span class="val">no-repeat</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">The image covers the full element, is centered, and doesn't repeat. This is the standard way to add hero/banner images.</div>
+
+          <div class="example-label">Example 3 — Gradient Background</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.banner</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">linear-gradient</span><span class="punc">(</span><span class="num">to right</span><span class="punc">,</span> <span class="val">#e0f2fe</span><span class="punc">,</span> <span class="val">#ede9fe</span><span class="punc">);</span>
+  <span class="prop">min-height</span><span class="punc">:</span> <span class="num">200</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 4 — Background Shorthand</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="val">#fff</span> <span class="fn">url</span><span class="punc">(</span><span class="str">'pattern.png'</span><span class="punc">)</span> <span class="val">no-repeat center / cover</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Shorthand combines color, image, repeat, position, and size in one line.</div>
+
+          <div class="example-label">Example 5 — Multiple Backgrounds</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.layered</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span>
+    <span class="fn">linear-gradient</span><span class="punc">(</span><span class="fn">rgba</span><span class="punc">(</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0.4</span><span class="punc">),</span> <span class="fn">rgba</span><span class="punc">(</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0.1</span><span class="punc">)),</span>
+    <span class="fn">url</span><span class="punc">(</span><span class="str">'photo.jpg'</span><span class="punc">)</span> <span class="val">center / cover</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">A semi-transparent dark overlay is placed ON TOP of the background image — creating the classic "hero image with text" effect you see on most websites.</div>
+        </div>
+      </div>
+
+      <!-- BORDERS -->
+      <div id="borders" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">07</div>
+            <div>
+              <div class="topic-title">CSS Borders</div>
+              <div class="topic-subtitle">Outlines, styles, radius, and shadows</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> CSS borders draw a line around an element. You can control the <strong>width</strong>, <strong>style</strong> (solid, dashed, dotted…), <strong>color</strong>, and <strong>radius</strong> (rounded corners).
+          </div>
+
+          <div class="example-label">Example 1 — Basic Border</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.box</span> <span class="punc">{</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 2 — Border Styles</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.solid</span>  <span class="punc">{</span> <span class="prop">border</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span>  <span class="val">navy</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.dashed</span> <span class="punc">{</span> <span class="prop">border</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">dashed</span> <span class="val">red</span><span class="punc">;</span>  <span class="punc">}</span>
+<span class="sel">.dotted</span> <span class="punc">{</span> <span class="prop">border</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">dotted</span> <span class="val">green</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.double</span> <span class="punc">{</span> <span class="prop">border</span><span class="punc">:</span> <span class="num">4</span><span class="unit">px</span> <span class="val">double</span> <span class="val">purple</span><span class="punc">;</span> <span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 3 — Border Radius (Rounded Corners)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card</span>    <span class="punc">{</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">12</span><span class="unit">px</span><span class="punc">;</span>  <span class="punc">}</span> <span class="com">/* Rounded card */</span>
+<span class="sel">.pill</span>    <span class="punc">{</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">100</span><span class="unit">px</span><span class="punc">;</span> <span class="punc">}</span> <span class="com">/* Pill shape */</span>
+<span class="sel">.circle</span>  <span class="punc">{</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">50%</span><span class="punc">;</span>    <span class="punc">}</span> <span class="com">/* Perfect circle */</span></pre>
+          </div>
+          <div class="live-demo">
+            <div class="live-demo-head">Live Preview</div>
+            <div class="live-demo-body" style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+              <div style="width:80px;height:80px;background:#dbeafe;border:2px solid #3b82f6;border-radius:12px;"></div>
+              <div style="width:80px;height:36px;background:#ede9fe;border:2px solid #8b5cf6;border-radius:100px;"></div>
+              <div style="width:80px;height:80px;background:#d1fae5;border:2px solid #10b981;border-radius:50%;"></div>
+            </div>
+          </div>
+
+          <div class="example-label">Example 4 — Individual Sides</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.left-accent</span> <span class="punc">{</span>
+  <span class="prop">border-left</span><span class="punc">:</span> <span class="num">4</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">padding-left</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">A left-only border — the classic "blockquote" or "info box" styling used across the web.</div>
+
+          <div class="example-label">Example 5 — Gradient Border (Advanced)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.gradient-border</span> <span class="punc">{</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">solid transparent</span><span class="punc">;</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">linear-gradient</span><span class="punc">(</span><span class="val">white</span><span class="punc">,</span> <span class="val">white</span><span class="punc">)</span> <span class="val">padding-box</span><span class="punc">,</span>
+              <span class="fn">linear-gradient</span><span class="punc">(</span><span class="num">135</span><span class="unit">deg</span><span class="punc">,</span> <span class="val">#3b82f6</span><span class="punc">,</span> <span class="val">#8b5cf6</span><span class="punc">)</span> <span class="val">border-box</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">12</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Creates a beautiful gradient border effect — popular in modern UI design.</div>
+        </div>
+      </div>
+
+      <!-- MARGINS & PADDING -->
+      <div id="margins" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">08</div>
+            <div>
+              <div class="topic-title">Margins &amp; Padding</div>
+              <div class="topic-subtitle">Controlling space inside and outside elements</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Margin:</strong> Space <em>outside</em> the element's border (between elements). <br>
+            <strong>Padding:</strong> Space <em>inside</em> the element's border (between border and content).
+          </div>
+
+          <div class="live-demo">
+            <div class="live-demo-head">Box Model Visual</div>
+            <div class="live-demo-body" style="display:flex; justify-content:center; padding:20px;">
+              <div style="background:#fde68a;padding:20px;border-radius:8px;font-size:12px;font-weight:700;color:#92400e;text-align:center;">
+                <div style="background:#a7f3d0;padding:20px;border-radius:4px;color:#065f46;">
+                  <div style="background:#93c5fd;padding:20px;border-radius:4px;color:#1e3a8a;">
+                    CONTENT
+                  </div>
+                  ← PADDING →
+                </div>
+                ← MARGIN →
+              </div>
+            </div>
+          </div>
+
+          <div class="example-label">Example 1 — Basic Margin and Padding</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card</span> <span class="punc">{</span>
+  <span class="prop">margin</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>    <span class="com">/* 20px on all 4 sides */</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>   <span class="com">/* 24px inner space */</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 2 — Shorthand (Top Right Bottom Left)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.box</span> <span class="punc">{</span>
+  <span class="prop">margin</span><span class="punc">:</span>  <span class="num">10</span><span class="unit">px</span> <span class="num">20</span><span class="unit">px</span> <span class="num">10</span><span class="unit">px</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>  <span class="com">/* T R B L */</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">12</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>               <span class="com">/* Top/Bottom Left/Right */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Two-value shorthand: first value = top &amp; bottom, second = left &amp; right. The memory trick: "TRouBLe" (Top Right Bottom Left).</div>
+
+          <div class="example-label">Example 3 — Auto Margin (Centering)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.container</span> <span class="punc">{</span>
+  <span class="prop">max-width</span><span class="punc">:</span> <span class="num">1200</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">margin</span><span class="punc">:</span> <span class="num">0</span> <span class="val">auto</span><span class="punc">;</span>  <span class="com">/* Centers the element horizontally */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">margin: 0 auto is the classic way to center block elements. Works when the element has a defined width.</div>
+
+          <div class="example-label">Example 4 — Individual Side Control</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.section-title</span> <span class="punc">{</span>
+  <span class="prop">margin-top</span><span class="punc">:</span> <span class="num">48</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">margin-bottom</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">padding-left</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 5 — Negative Margins (Advanced)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.overlap-card</span> <span class="punc">{</span>
+  <span class="prop">margin-top</span><span class="punc">:</span> <span class="num">-40</span><span class="unit">px</span><span class="punc">;</span>  <span class="com">/* Pulls element UP, overlapping the element above */</span>
+  <span class="prop">position</span><span class="punc">:</span> <span class="val">relative</span><span class="punc">;</span>
+  <span class="prop">z-index</span><span class="punc">:</span> <span class="num">1</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Negative margin pulls the element into the element above it — used for overlapping effects like cards lifting over hero sections.</div>
+
+          <div class="warn-box">
+            <div class="tip-icon">⚠️</div>
+            <div><strong>Margin Collapse:</strong> When two block elements are stacked vertically, their top/bottom margins don't add up — the larger one "wins". This is called margin collapse and confuses many beginners! Padding never collapses.</div>
+          </div>
+
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between margin and padding?</div>
+            <div class="iq-a">Margin creates space OUTSIDE the element's border, pushing away neighboring elements. Padding creates space INSIDE the element's border, between the border and the content. Margin is transparent, while padding inherits the element's background color.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         BOX MODEL
+         ======================================== -->
+    <div id="box-model" class="section-block">
+      <div class="section-banner purple">
+        <div class="banner-icon-wrap">📦</div>
+        <div class="banner-text">
+          <h2>Layouts &amp; Design</h2>
+          <p>Understand how elements are positioned and arranged on the page.</p>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">09</div>
+            <div>
+              <div class="topic-title">The CSS Box Model</div>
+              <div class="topic-subtitle">The foundation of all CSS layout</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box purple">
+            <strong>Definition:</strong> Every HTML element is a rectangular box. The CSS Box Model describes this box — it has four layers: <strong>Content → Padding → Border → Margin</strong> from inside to outside.
+          </div>
+
+          <p class="prose">Understanding the box model is the single most important concept in CSS layout. Once you truly get this, everything else clicks. Every element — buttons, images, paragraphs — all follow this same model.</p>
+
+          <div class="example-label">Example 1 — Visualizing the Box Model</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.demo-box</span> <span class="punc">{</span>
+  <span class="prop">width</span><span class="punc">:</span>   <span class="num">200</span><span class="unit">px</span><span class="punc">;</span>   <span class="com">/* Content area width */</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>   <span class="com">/* Adds 20px inside on all sides */</span>
+  <span class="prop">border</span><span class="punc">:</span>  <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">blue</span><span class="punc">;</span>
+  <span class="prop">margin</span><span class="punc">:</span>  <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>   <span class="com">/* Space outside */</span>
+<span class="punc">}</span>
+<span class="com">/* Total width = 200 + 20+20 (padding) + 2+2 (border) = 244px */</span></pre>
+          </div>
+          <div class="output-box">Without box-sizing: border-box, the actual rendered width is 244px, not 200px. This surprises most beginners.</div>
+
+          <div class="example-label">Example 2 — box-sizing: border-box (The Fix)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">*</span> <span class="punc">{</span>
+  <span class="prop">box-sizing</span><span class="punc">:</span> <span class="val">border-box</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.demo-box</span> <span class="punc">{</span>
+  <span class="prop">width</span><span class="punc">:</span>   <span class="num">200</span><span class="unit">px</span><span class="punc">;</span>   <span class="com">/* Total width stays 200px! */</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border</span><span class="punc">:</span>  <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">blue</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">With border-box, padding and border are INCLUDED in the width. The element stays exactly 200px wide. This is the default in all modern projects.</div>
+
+          <div class="example-label">Example 3 — content-box vs border-box Comparison</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.content-box</span> <span class="punc">{</span>
+  <span class="prop">box-sizing</span><span class="punc">:</span> <span class="val">content-box</span><span class="punc">;</span>  <span class="com">/* Default — padding adds to size */</span>
+  <span class="prop">width</span><span class="punc">:</span> <span class="num">300</span><span class="unit">px</span><span class="punc">;</span> <span class="prop">padding</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>  <span class="com">/* Renders at 340px total */</span>
+<span class="punc">}</span>
+<span class="sel">.border-box</span> <span class="punc">{</span>
+  <span class="prop">box-sizing</span><span class="punc">:</span> <span class="val">border-box</span><span class="punc">;</span>   <span class="com">/* Padding included in width */</span>
+  <span class="prop">width</span><span class="punc">:</span> <span class="num">300</span><span class="unit">px</span><span class="punc">;</span> <span class="prop">padding</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>  <span class="com">/* Stays 300px total */</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="tip-box">
+            <div class="tip-icon">💡</div>
+            <div><strong>Industry Standard:</strong> Every professional developer starts their CSS with <code>* { box-sizing: border-box; }</code>. This makes layout predictable and prevents the most common sizing bugs.</div>
+          </div>
+
+          <div class="example-label">Example 4 — Using DevTools to Inspect Box Model</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="com">/* Right-click any element in your browser → Inspect
+   In Chrome DevTools, go to "Computed" tab
+   You'll see the box model diagram with exact measurements */</span>
+
+<span class="sel">.inspect-me</span> <span class="punc">{</span>
+  <span class="prop">width</span><span class="punc">:</span> <span class="num">400</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">32</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">margin</span><span class="punc">:</span> <span class="num">24</span><span class="unit">px</span> <span class="val">auto</span><span class="punc">;</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#ccc</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 5 — Real Card Layout Using Box Model</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.product-card</span> <span class="punc">{</span>
+  <span class="prop">box-sizing</span><span class="punc">:</span> <span class="val">border-box</span><span class="punc">;</span>
+  <span class="prop">width</span><span class="punc">:</span>         <span class="num">280</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span>       <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">margin</span><span class="punc">:</span>        <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border</span><span class="punc">:</span>        <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#e2e8f0</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">background</span><span class="punc">:</span>    <span class="val">white</span><span class="punc">;</span>
+  <span class="prop">box-shadow</span><span class="punc">:</span>    <span class="num">0</span> <span class="num">4</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span> <span class="fn">rgba</span><span class="punc">(</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0.08</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">A production-ready card component using the box model correctly. Width is 280px total, with 24px of breathing room on all sides.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         FLEXBOX
+         ======================================== -->
+    <div id="flexbox" class="section-block">
+      <div class="section-banner">
+        <div class="banner-icon-wrap">⚡</div>
+        <div class="banner-text">
+          <h2>Modern Layout Systems</h2>
+          <p>Flexbox and Grid — the two superpowers of modern CSS layout.</p>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">10</div>
+            <div>
+              <div class="topic-title">CSS Flexbox</div>
+              <div class="topic-subtitle">One-dimensional layout made simple</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> Flexbox (Flexible Box Layout) is a CSS layout method that arranges elements in a row or column, distributing space and aligning items flexibly. It's the most popular layout tool in modern web development.
+          </div>
+
+          <p class="prose">Before Flexbox, centering an element vertically was notoriously difficult. With Flexbox, it's just three properties. Think of Flexbox like a shelf — you decide if items go left-to-right (row) or top-to-bottom (column), and Flexbox handles the spacing.</p>
+
+          <table class="prop-table">
+            <tr><th>Property</th><th>Value Examples</th><th>Effect</th></tr>
+            <tr><td><code>display: flex</code></td><td>flex</td><td>Activates Flexbox on container</td></tr>
+            <tr><td><code>flex-direction</code></td><td>row | column</td><td>Main axis direction</td></tr>
+            <tr><td><code>justify-content</code></td><td>center | space-between | flex-start</td><td>Alignment on main axis</td></tr>
+            <tr><td><code>align-items</code></td><td>center | flex-start | stretch</td><td>Alignment on cross axis</td></tr>
+            <tr><td><code>flex-wrap</code></td><td>wrap | nowrap</td><td>Allow items to wrap</td></tr>
+            <tr><td><code>gap</code></td><td>16px | 1rem</td><td>Space between flex items</td></tr>
+          </table>
+
+          <div class="example-label">Example 1 — Centering Everything</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.center-everything</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span>
+  <span class="prop">justify-content</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span>  <span class="com">/* Horizontal center */</span>
+  <span class="prop">align-items</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span>      <span class="com">/* Vertical center */</span>
+  <span class="prop">height</span><span class="punc">:</span> <span class="num">100</span><span class="unit">vh</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="live-demo">
+            <div class="live-demo-head">Live Preview</div>
+            <div class="live-demo-body" style="display:flex; justify-content:center; align-items:center; height:100px; background:#f0f4ff; border-radius:8px;">
+              <div style="background:#3b82f6; color:white; padding:12px 24px; border-radius:8px; font-weight:600;">I'm perfectly centered!</div>
+            </div>
+          </div>
+
+          <div class="example-label">Example 2 — Navigation Bar Layout</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.navbar</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span>
+  <span class="prop">justify-content</span><span class="punc">:</span> <span class="val">space-between</span><span class="punc">;</span>  <span class="com">/* Logo left, links right */</span>
+  <span class="prop">align-items</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span> <span class="num">32</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.nav-links</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">list-style</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Logo pushes to left, navigation links push to right — exactly like every real website navbar.</div>
+
+          <div class="example-label">Example 3 — Card Grid with Wrap</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card-grid</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span>
+  <span class="prop">flex-wrap</span><span class="punc">:</span> <span class="val">wrap</span><span class="punc">;</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.card</span> <span class="punc">{</span>
+  <span class="prop">flex</span><span class="punc">:</span> <span class="num">1</span> <span class="num">1</span> <span class="num">300</span><span class="unit">px</span><span class="punc">;</span>  <span class="com">/* Grow, shrink, min-width 300px */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Cards automatically wrap to next line. On wide screens: 3 per row. On mobile: 1 per row. Responsive layout with zero media queries!</div>
+
+          <div class="example-label">Example 4 — Column Layout</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.sidebar-layout</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.sidebar</span> <span class="punc">{</span> <span class="prop">width</span><span class="punc">:</span> <span class="num">260</span><span class="unit">px</span><span class="punc">;</span> <span class="prop">flex-shrink</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.content</span> <span class="punc">{</span> <span class="prop">flex</span><span class="punc">:</span> <span class="num">1</span><span class="punc">;</span> <span class="punc">}</span>  <span class="com">/* Takes remaining space */</span></pre>
+          </div>
+          <div class="output-box">Classic sidebar + content layout. Sidebar is fixed at 260px; content fills all remaining space. flex: 1 is magic.</div>
+
+          <div class="example-label">Example 5 — Flex Direction Column</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.form-group</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span>
+  <span class="prop">flex-direction</span><span class="punc">:</span> <span class="val">column</span><span class="punc">;</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">8</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.form-group label</span> <span class="punc">{</span> <span class="prop">font-weight</span><span class="punc">:</span> <span class="val">600</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.form-group input</span> <span class="punc">{</span> <span class="prop">padding</span><span class="punc">:</span> <span class="num">10</span><span class="unit">px</span><span class="punc">;</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">6</span><span class="unit">px</span><span class="punc">;</span> <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Label appears above the input field with 8px gap between them — the standard form group pattern used everywhere.</div>
+
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between justify-content and align-items in Flexbox?</div>
+            <div class="iq-a">justify-content aligns items along the MAIN axis (horizontal in row direction). align-items aligns items along the CROSS axis (vertical in row direction). When flex-direction is column, the axes swap.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What does flex: 1 mean?</div>
+            <div class="iq-a">flex: 1 is shorthand for flex-grow: 1, flex-shrink: 1, flex-basis: 0%. It tells the element to grow and take up all available space in the flex container.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID -->
+      <div id="grid" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">11</div>
+            <div>
+              <div class="topic-title">CSS Grid Layout</div>
+              <div class="topic-subtitle">Two-dimensional layout system</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> CSS Grid is a two-dimensional layout system that lets you create complex layouts using rows AND columns simultaneously. While Flexbox works in one direction, Grid works in both — like a table, but far more powerful.
+          </div>
+
+          <div class="example-label">Example 1 — Basic Grid</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.grid</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">grid</span><span class="punc">;</span>
+  <span class="prop">grid-template-columns</span><span class="punc">:</span> <span class="num">1</span><span class="unit">fr</span> <span class="num">1</span><span class="unit">fr</span> <span class="num">1</span><span class="unit">fr</span><span class="punc">;</span>  <span class="com">/* 3 equal columns */</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="live-demo">
+            <div class="live-demo-head">Live Preview — 3-Column Grid</div>
+            <div class="live-demo-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+              <div style="background:#dbeafe;padding:16px;border-radius:8px;text-align:center;font-weight:600;color:#1e3a8a;">Item 1</div>
+              <div style="background:#d1fae5;padding:16px;border-radius:8px;text-align:center;font-weight:600;color:#065f46;">Item 2</div>
+              <div style="background:#ede9fe;padding:16px;border-radius:8px;text-align:center;font-weight:600;color:#4c1d95;">Item 3</div>
+            </div>
+          </div>
+
+          <div class="example-label">Example 2 — repeat() and fr unit</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.product-grid</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">grid</span><span class="punc">;</span>
+  <span class="prop">grid-template-columns</span><span class="punc">:</span> <span class="fn">repeat</span><span class="punc">(</span><span class="num">4</span><span class="punc">,</span> <span class="num">1</span><span class="unit">fr</span><span class="punc">);</span>  <span class="com">/* 4 equal columns */</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">fr = "fractional unit". 1fr means "one fraction of available space". repeat(4, 1fr) creates 4 equal columns without writing 1fr four times.</div>
+
+          <div class="example-label">Example 3 — Responsive Grid with auto-fill</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.auto-grid</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">grid</span><span class="punc">;</span>
+  <span class="prop">grid-template-columns</span><span class="punc">:</span> <span class="fn">repeat</span><span class="punc">(</span><span class="val">auto-fill</span><span class="punc">,</span> <span class="fn">minmax</span><span class="punc">(</span><span class="num">280</span><span class="unit">px</span><span class="punc">,</span> <span class="num">1</span><span class="unit">fr</span><span class="punc">));</span>
+  <span class="prop">gap</span><span class="punc">:</span> <span class="num">20</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">The BEST responsive grid pattern. Creates as many columns as fit, each at least 280px wide. On mobile: 1 column. On tablet: 2. On desktop: 3 or 4. Zero media queries needed!</div>
+
+          <div class="example-label">Example 4 — Grid Areas (Layout Template)</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.page</span> <span class="punc">{</span>
+  <span class="prop">display</span><span class="punc">:</span> <span class="val">grid</span><span class="punc">;</span>
+  <span class="prop">grid-template-areas</span><span class="punc">:</span>
+    <span class="str">"header header"</span>
+    <span class="str">"sidebar main"</span>
+    <span class="str">"footer footer"</span><span class="punc">;</span>
+  <span class="prop">grid-template-columns</span><span class="punc">:</span> <span class="num">260</span><span class="unit">px</span> <span class="num">1</span><span class="unit">fr</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.header</span>  <span class="punc">{</span> <span class="prop">grid-area</span><span class="punc">:</span> <span class="val">header</span><span class="punc">;</span>  <span class="punc">}</span>
+<span class="sel">.sidebar</span> <span class="punc">{</span> <span class="prop">grid-area</span><span class="punc">:</span> <span class="val">sidebar</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.main</span>    <span class="punc">{</span> <span class="prop">grid-area</span><span class="punc">:</span> <span class="val">main</span><span class="punc">;</span>    <span class="punc">}</span>
+<span class="sel">.footer</span>  <span class="punc">{</span> <span class="prop">grid-area</span><span class="punc">:</span> <span class="val">footer</span><span class="punc">;</span>  <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Named grid areas create a visual template of your entire page layout — header spans full width, sidebar + content in middle, footer spans full width.</div>
+
+          <div class="example-label">Example 5 — Spanning Columns</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.featured-card</span> <span class="punc">{</span>
+  <span class="prop">grid-column</span><span class="punc">:</span> <span class="val">span</span> <span class="num">2</span><span class="punc">;</span>  <span class="com">/* Takes 2 columns of space */</span>
+  <span class="prop">grid-row</span><span class="punc">:</span>    <span class="val">span</span> <span class="num">2</span><span class="punc">;</span>  <span class="com">/* Takes 2 rows of space */</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Creates magazine-style layouts where one card is larger (featured) and others are smaller. Used by news sites, portfolios, and dashboards.</div>
+
+          <div class="interview-card">
+            <div class="iq-q">When should you use Flexbox vs CSS Grid?</div>
+            <div class="iq-a">Use Flexbox for ONE-dimensional layouts (row OR column) — like navbars, card rows, button groups. Use Grid for TWO-dimensional layouts (rows AND columns) — like page layouts, image galleries, dashboards. They complement each other perfectly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         ANIMATIONS SECTION
+         ======================================== -->
+    <div id="transitions" class="section-block">
+      <div class="section-banner rose">
+        <div class="banner-icon-wrap">✨</div>
+        <div class="banner-text">
+          <h2>Effects, Animations &amp; Advanced CSS</h2>
+          <p>Make your pages come alive with smooth animations, transforms, and shadows.</p>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">12</div>
+            <div>
+              <div class="topic-title">CSS Transitions</div>
+              <div class="topic-subtitle">Smooth, animated property changes</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box rose">
+            <strong>Definition:</strong> CSS Transitions allow elements to smoothly change from one style to another over a specified duration. Without transitions, changes are instant. With transitions, they animate gracefully.
+          </div>
+
+          <div class="example-label">Example 1 — Basic Hover Transition</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.button</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="val">white</span><span class="punc">;</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="num">12</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">transition</span><span class="punc">:</span> <span class="val">background</span> <span class="num">0.3</span><span class="unit">s</span> <span class="val">ease</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.button:hover</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="val">#1d4ed8</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="live-demo">
+            <div class="live-demo-head">Hover over the button</div>
+            <div class="live-demo-body">
+              <button style="background:#3b82f6;color:white;padding:12px 24px;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.3s ease;font-family:inherit;" onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#3b82f6';this.style.transform='translateY(0)'">Hover Me!</button>
+            </div>
+          </div>
+
+          <div class="example-label">Example 2 — Multiple Properties</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card</span> <span class="punc">{</span>
+  <span class="prop">transform</span><span class="punc">:</span> <span class="fn">translateY</span><span class="punc">(</span><span class="num">0</span><span class="punc">);</span>
+  <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span>
+  <span class="prop">transition</span><span class="punc">:</span> <span class="val">transform</span> <span class="num">0.3</span><span class="unit">s</span> <span class="val">ease</span><span class="punc">,</span>
+              <span class="val">box-shadow</span> <span class="num">0.3</span><span class="unit">s</span> <span class="val">ease</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.card:hover</span> <span class="punc">{</span>
+  <span class="prop">transform</span><span class="punc">:</span> <span class="fn">translateY</span><span class="punc">(</span><span class="num">-6</span><span class="unit">px</span><span class="punc">);</span>
+  <span class="prop">box-shadow</span><span class="punc">:</span> <span class="num">0</span> <span class="num">12</span><span class="unit">px</span> <span class="num">32</span><span class="unit">px</span> <span class="fn">rgba</span><span class="punc">(</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0</span><span class="punc">,</span><span class="num">0.15</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Card lifts up 6px and gains a shadow on hover — the most popular card interaction on the modern web.</div>
+
+          <div class="example-label">Example 3 — Timing Functions</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.ease</span>        <span class="punc">{</span> <span class="prop">transition</span><span class="punc">:</span> <span class="val">all 0.3s ease</span><span class="punc">;</span>        <span class="punc">}</span> <span class="com">/* Slow start, slow end */</span>
+<span class="sel">.linear</span>      <span class="punc">{</span> <span class="prop">transition</span><span class="punc">:</span> <span class="val">all 0.3s linear</span><span class="punc">;</span>      <span class="punc">}</span> <span class="com">/* Same speed throughout */</span>
+<span class="sel">.ease-in</span>     <span class="punc">{</span> <span class="prop">transition</span><span class="punc">:</span> <span class="val">all 0.3s ease-in</span><span class="punc">;</span>     <span class="punc">}</span> <span class="com">/* Slow start */</span>
+<span class="sel">.ease-out</span>    <span class="punc">{</span> <span class="prop">transition</span><span class="punc">:</span> <span class="val">all 0.3s ease-out</span><span class="punc">;</span>    <span class="punc">}</span> <span class="com">/* Slow end */</span>
+<span class="sel">.custom-ease</span> <span class="punc">{</span> <span class="prop">transition</span><span class="punc">:</span> <span class="val">all 0.3s cubic-bezier(0.4,0,0.2,1)</span><span class="punc">;</span> <span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 4 — Input Focus Transition</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">input</span> <span class="punc">{</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="num">1.5</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#e2e8f0</span><span class="punc">;</span>
+  <span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span>
+  <span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color 0.2s ease</span><span class="punc">,</span> <span class="val">box-shadow 0.2s ease</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">input:focus</span> <span class="punc">{</span>
+  <span class="prop">border-color</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">box-shadow</span><span class="punc">:</span> <span class="num">0</span> <span class="num">0</span> <span class="num">0</span> <span class="num">3</span><span class="unit">px</span> <span class="fn">rgba</span><span class="punc">(</span><span class="num">59</span><span class="punc">,</span><span class="num">130</span><span class="punc">,</span><span class="num">246</span><span class="punc">,</span><span class="num">0.2</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 5 — Transition Delay</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.menu-item:nth-child(1)</span> <span class="punc">{</span> <span class="prop">transition-delay</span><span class="punc">:</span> <span class="num">0</span><span class="unit">s</span><span class="punc">;</span>    <span class="punc">}</span>
+<span class="sel">.menu-item:nth-child(2)</span> <span class="punc">{</span> <span class="prop">transition-delay</span><span class="punc">:</span> <span class="num">0.1</span><span class="unit">s</span><span class="punc">;</span>  <span class="punc">}</span>
+<span class="sel">.menu-item:nth-child(3)</span> <span class="punc">{</span> <span class="prop">transition-delay</span><span class="punc">:</span> <span class="num">0.2</span><span class="unit">s</span><span class="punc">;</span>  <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Items appear one by one with staggered delays — creating a cascading animation effect popular in dropdown menus and page load animations.</div>
+        </div>
+      </div>
+
+      <!-- ANIMATIONS -->
+      <div id="animations" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">13</div>
+            <div>
+              <div class="topic-title">CSS Animations</div>
+              <div class="topic-subtitle">Keyframe animations for full control</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box rose">
+            <strong>Definition:</strong> CSS Animations use <code>@keyframes</code> to define animation steps. Unlike transitions (which need a trigger like hover), animations can play automatically, loop, and have multiple steps.
+          </div>
+
+          <div class="example-label">Example 1 — Fade In Animation</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="kw">@keyframes</span> fadeIn <span class="punc">{</span>
+  <span class="val">from</span> <span class="punc">{</span> <span class="prop">opacity</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span> <span class="punc">}</span>
+  <span class="val">to</span>   <span class="punc">{</span> <span class="prop">opacity</span><span class="punc">:</span> <span class="num">1</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="punc">}</span>
+
+<span class="sel">.page-title</span> <span class="punc">{</span>
+  <span class="prop">animation</span><span class="punc">:</span> <span class="val">fadeIn</span> <span class="num">0.8</span><span class="unit">s</span> <span class="val">ease forwards</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">The element fades in from invisible to visible over 0.8 seconds. "forwards" means it stays visible after the animation ends.</div>
+
+          <div class="example-label">Example 2 — Slide Up Animation</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="kw">@keyframes</span> slideUp <span class="punc">{</span>
+  <span class="val">from</span> <span class="punc">{</span>
+    <span class="prop">opacity</span><span class="punc">:</span> <span class="num">0</span><span class="punc">;</span>
+    <span class="prop">transform</span><span class="punc">:</span> <span class="fn">translateY</span><span class="punc">(</span><span class="num">30</span><span class="unit">px</span><span class="punc">);</span>
+  <span class="punc">}</span>
+  <span class="val">to</span> <span class="punc">{</span>
+    <span class="prop">opacity</span><span class="punc">:</span> <span class="num">1</span><span class="punc">;</span>
+    <span class="prop">transform</span><span class="punc">:</span> <span class="fn">translateY</span><span class="punc">(</span><span class="num">0</span><span class="punc">);</span>
+  <span class="punc">}</span>
+<span class="punc">}</span>
+
+<span class="sel">.hero-content</span> <span class="punc">{</span>
+  <span class="prop">animation</span><span class="punc">:</span> <span class="val">slideUp</span> <span class="num">0.6</span><span class="unit">s</span> <span class="val">ease-out</span> <span class="num">0.2</span><span class="unit">s</span> <span class="val">both</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 3 — Infinite Pulse/Spin</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="kw">@keyframes</span> spin <span class="punc">{</span>
+  <span class="val">to</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="fn">rotate</span><span class="punc">(</span><span class="num">360</span><span class="unit">deg</span><span class="punc">);</span> <span class="punc">}</span>
+<span class="punc">}</span>
+
+<span class="sel">.spinner</span> <span class="punc">{</span>
+  <span class="prop">width</span><span class="punc">:</span> <span class="num">40</span><span class="unit">px</span><span class="punc">;</span> <span class="prop">height</span><span class="punc">:</span> <span class="num">40</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">border</span><span class="punc">:</span> <span class="num">4</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#e2e8f0</span><span class="punc">;</span>
+  <span class="prop">border-top-color</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="num">50%</span><span class="punc">;</span>
+  <span class="prop">animation</span><span class="punc">:</span> <span class="val">spin</span> <span class="num">0.8</span><span class="unit">s</span> <span class="val">linear infinite</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="live-demo">
+            <div class="live-demo-head">Live Loading Spinner</div>
+            <div class="live-demo-body" style="display:flex; justify-content:center; align-items:center; padding:20px;">
+              <div style="width:40px;height:40px;border:4px solid #e2e8f0;border-top-color:#3b82f6;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+            </div>
+          </div>
+
+          <div class="example-label">Example 4 — Bounce Animation</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="kw">@keyframes</span> bounce <span class="punc">{</span>
+  <span class="num">0%, 100%</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="fn">translateY</span><span class="punc">(</span><span class="num">0</span><span class="punc">);</span> <span class="punc">}</span>
+  <span class="num">50%</span>      <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="fn">translateY</span><span class="punc">(</span><span class="num">-20</span><span class="unit">px</span><span class="punc">);</span> <span class="punc">}</span>
+<span class="punc">}</span>
+
+<span class="sel">.bounce-icon</span> <span class="punc">{</span>
+  <span class="prop">animation</span><span class="punc">:</span> <span class="val">bounce</span> <span class="num">1.5</span><span class="unit">s</span> <span class="val">ease-in-out infinite</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 5 — Gradient Animation</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="kw">@keyframes</span> gradientShift <span class="punc">{</span>
+  <span class="num">0%</span>   <span class="punc">{</span> <span class="prop">background-position</span><span class="punc">:</span> <span class="val">0% 50%</span><span class="punc">;</span>   <span class="punc">}</span>
+  <span class="num">50%</span>  <span class="punc">{</span> <span class="prop">background-position</span><span class="punc">:</span> <span class="val">100% 50%</span><span class="punc">;</span> <span class="punc">}</span>
+  <span class="num">100%</span> <span class="punc">{</span> <span class="prop">background-position</span><span class="punc">:</span> <span class="val">0% 50%</span><span class="punc">;</span>   <span class="punc">}</span>
+<span class="punc">}</span>
+
+<span class="sel">.animated-gradient</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">linear-gradient</span><span class="punc">(</span><span class="num">270</span><span class="unit">deg</span><span class="punc">,</span> <span class="val">#3b82f6</span><span class="punc">,</span> <span class="val">#8b5cf6</span><span class="punc">,</span> <span class="val">#06b6d4</span><span class="punc">);</span>
+  <span class="prop">background-size</span><span class="punc">:</span> <span class="val">300% 300%</span><span class="punc">;</span>
+  <span class="prop">animation</span><span class="punc">:</span> <span class="val">gradientShift</span> <span class="num">6</span><span class="unit">s</span> <span class="val">ease infinite</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">A slowly shifting gradient background that flows between blue, purple, and cyan. Used on hero sections and premium product pages.</div>
+        </div>
+      </div>
+
+      <!-- CSS VARIABLES -->
+      <div id="variables" class="topic-block" style="scroll-margin-top: calc(var(--header-h) + 20px);">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">14</div>
+            <div>
+              <div class="topic-title">CSS Variables (Custom Properties)</div>
+              <div class="topic-subtitle">Reusable values across your stylesheet</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box purple">
+            <strong>Definition:</strong> CSS Variables (also called Custom Properties) let you store values with a name and reuse them throughout your CSS. If you change the variable value, it updates everywhere automatically.
+          </div>
+
+          <p class="prose">Imagine you have a brand color <span class="highlight">#3b82f6</span> used in 50 places across your CSS. If you need to change it, you'd have to update 50 places. With a CSS variable, you update it once and it changes everywhere. Brilliant!</p>
+
+          <div class="example-label">Example 1 — Defining and Using Variables</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="com">/* Define variables in :root (global scope) */</span>
+<span class="sel">:root</span> <span class="punc">{</span>
+  <span class="prop">--primary-color</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">--secondary-color</span><span class="punc">:</span> <span class="val">#8b5cf6</span><span class="punc">;</span>
+  <span class="prop">--font-size-base</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">--border-radius</span><span class="punc">:</span> <span class="num">12</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="com">/* Use variables with var() function */</span>
+<span class="sel">.btn</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--primary-color</span><span class="punc">);</span>
+  <span class="prop">border-radius</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--border-radius</span><span class="punc">);</span>
+  <span class="prop">font-size</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--font-size-base</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 2 — Dark Mode with Variables</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">:root</span> <span class="punc">{</span>
+  <span class="prop">--bg</span><span class="punc">:</span> <span class="val">#ffffff</span><span class="punc">;</span>
+  <span class="prop">--text</span><span class="punc">:</span> <span class="val">#1f2937</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">[data-theme="dark"]</span> <span class="punc">{</span>
+  <span class="prop">--bg</span><span class="punc">:</span> <span class="val">#1f2937</span><span class="punc">;</span>
+  <span class="prop">--text</span><span class="punc">:</span> <span class="val">#f9fafb</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">body</span> <span class="punc">{</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--bg</span><span class="punc">);</span>
+  <span class="prop">color</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--text</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">By changing data-theme="dark" attribute (via JavaScript), ALL colors update instantly — this is how modern dark mode works!</div>
+
+          <div class="example-label">Example 3 — Fallback Values</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.card</span> <span class="punc">{</span>
+  <span class="com">/* If --card-bg doesn't exist, uses #ffffff as fallback */</span>
+  <span class="prop">background</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--card-bg</span><span class="punc">,</span> <span class="val">#ffffff</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 4 — Spacing Scale</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">:root</span> <span class="punc">{</span>
+  <span class="prop">--space-1</span><span class="punc">:</span> <span class="num">4</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">--space-2</span><span class="punc">:</span> <span class="num">8</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">--space-4</span><span class="punc">:</span> <span class="num">16</span><span class="unit">px</span><span class="punc">;</span>
+  <span class="prop">--space-8</span><span class="punc">:</span> <span class="num">32</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">.card</span> <span class="punc">{</span>
+  <span class="prop">padding</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--space-4</span><span class="punc">);</span>
+  <span class="prop">margin-bottom</span><span class="punc">:</span> <span class="fn">var</span><span class="punc">(</span><span class="prop">--space-8</span><span class="punc">);</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 5 — Dynamic Variables with JavaScript</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="com">// Change CSS variable from JavaScript!</span>
+<span class="kw">const</span> root = document.documentElement;
+root.style.setProperty(<span class="str">'--primary-color'</span>, <span class="str">'#ef4444'</span>);
+<span class="com">// Now ALL elements using --primary-color turn red!</span></pre>
+          </div>
+          <div class="output-box">CSS variables are accessible from JavaScript, enabling dynamic theming, user preferences, and interactive design systems at runtime.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         PSEUDO CLASSES
+         ======================================== -->
+    <div id="pseudo-classes" class="section-block">
+      <div class="topic-block">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num">15</div>
+            <div>
+              <div class="topic-title">CSS Pseudo Classes</div>
+              <div class="topic-subtitle">Styling based on element state</div>
+            </div>
+          </div>
+          <div class="toggle-btn">▼</div>
+        </div>
+        <div class="topic-body">
+          <div class="def-box">
+            <strong>Definition:</strong> A pseudo-class is a keyword added to a selector that specifies a special <strong>state</strong> of the element. For example, <code>:hover</code> applies when the user hovers over an element.
+          </div>
+
+          <table class="prop-table">
+            <tr><th>Pseudo-class</th><th>When it applies</th></tr>
+            <tr><td><code>:hover</code></td><td>Mouse is over the element</td></tr>
+            <tr><td><code>:focus</code></td><td>Element is focused (clicked or tabbed to)</td></tr>
+            <tr><td><code>:active</code></td><td>Element is being clicked right now</td></tr>
+            <tr><td><code>:visited</code></td><td>Link has been visited</td></tr>
+            <tr><td><code>:first-child</code></td><td>First child of its parent</td></tr>
+            <tr><td><code>:last-child</code></td><td>Last child of its parent</td></tr>
+            <tr><td><code>:nth-child(n)</code></td><td>nth child of its parent</td></tr>
+            <tr><td><code>:not(selector)</code></td><td>Elements that don't match selector</td></tr>
+            <tr><td><code>:checked</code></td><td>Checked checkbox or radio</td></tr>
+            <tr><td><code>:disabled</code></td><td>Disabled form element</td></tr>
+          </table>
+
+          <div class="example-label">Example 1 — :hover and :active</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">.btn</span>        <span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">#3b82f6</span><span class="punc">;</span> <span class="prop">transform</span><span class="punc">:</span> <span class="fn">scale</span><span class="punc">(</span><span class="num">1</span><span class="punc">);</span>    <span class="punc">}</span>
+<span class="sel">.btn:hover</span>  <span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">#2563eb</span><span class="punc">;</span> <span class="prop">transform</span><span class="punc">:</span> <span class="fn">scale</span><span class="punc">(</span><span class="num">1.03</span><span class="punc">);</span> <span class="punc">}</span>
+<span class="sel">.btn:active</span> <span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">#1d4ed8</span><span class="punc">;</span> <span class="prop">transform</span><span class="punc">:</span> <span class="fn">scale</span><span class="punc">(</span><span class="num">0.97</span><span class="punc">);</span> <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Button grows slightly on hover, shrinks slightly when pressed — gives a satisfying tactile feel on click.</div>
+
+          <div class="example-label">Example 2 — :nth-child for Zebra Striping</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">tr:nth-child(even)</span> <span class="punc">{</span>
+  <span class="prop">background-color</span><span class="punc">:</span> <span class="val">#f1f5f9</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">tr:nth-child(odd)</span> <span class="punc">{</span>
+  <span class="prop">background-color</span><span class="punc">:</span> <span class="val">white</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Alternating row colors in a table — the classic "zebra striping" pattern that makes data tables much easier to read.</div>
+
+          <div class="example-label">Example 3 — :focus for Accessibility</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">a:focus, button:focus, input:focus</span> <span class="punc">{</span>
+  <span class="prop">outline</span><span class="punc">:</span> <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#3b82f6</span><span class="punc">;</span>
+  <span class="prop">outline-offset</span><span class="punc">:</span> <span class="num">3</span><span class="unit">px</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+
+          <div class="example-label">Example 4 — :first-child and :last-child</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">li:first-child</span> <span class="punc">{</span> <span class="prop">border-top</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">li:last-child</span>  <span class="punc">{</span> <span class="prop">border-bottom</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">Remove the border from the first and last item in a list — preventing double borders at the top and bottom edges.</div>
+
+          <div class="example-label">Example 5 — :not() Pseudo Class</div>
+          <div class="code-block">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><span class="sel">button:not(.disabled)</span> <span class="punc">{</span>
+  <span class="prop">cursor</span><span class="punc">:</span> <span class="val">pointer</span><span class="punc">;</span>
+<span class="punc">}</span>
+
+<span class="sel">li:not(:last-child)</span> <span class="punc">{</span>
+  <span class="prop">border-bottom</span><span class="punc">:</span> <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#e2e8f0</span><span class="punc">;</span>
+<span class="punc">}</span></pre>
+          </div>
+          <div class="output-box">First: all buttons EXCEPT .disabled get a pointer cursor. Second: all list items EXCEPT the last one get a bottom border — elegant solution!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         CHEAT SHEET
+         ======================================== -->
+    <div id="cheatsheet" class="section-block">
+      <div class="section-banner amber">
+        <div class="banner-icon-wrap">📋</div>
+        <div class="banner-text">
+          <h2>CSS Cheat Sheet</h2>
+          <p>Quick reference for the most commonly used CSS properties.</p>
+        </div>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h4>Text Properties</h4>
+          <p>color: red;<br>font-size: 16px;<br>font-weight: bold;<br>line-height: 1.6;<br>text-align: center;<br>text-decoration: none;<br>letter-spacing: 0.05em;</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Box Model</h4>
+          <p>width: 200px;<br>height: 100px;<br>padding: 16px;<br>margin: 0 auto;<br>border: 1px solid #ccc;<br>border-radius: 8px;<br>box-sizing: border-box;</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Flexbox</h4>
+          <p>display: flex;<br>flex-direction: row;<br>justify-content: center;<br>align-items: center;<br>flex-wrap: wrap;<br>gap: 16px;<br>flex: 1;</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Grid</h4>
+          <p>display: grid;<br>grid-template-columns: repeat(3, 1fr);<br>grid-template-rows: auto;<br>gap: 20px;<br>grid-column: span 2;<br>grid-area: header;</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Positioning</h4>
+          <p>position: static;<br>position: relative;<br>position: absolute;<br>position: fixed;<br>position: sticky;<br>top: 0; left: 0;<br>z-index: 100;</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Backgrounds</h4>
+          <p>background-color: #fff;<br>background-image: url('');<br>background-size: cover;<br>background-position: center;<br>background-repeat: no-repeat;<br>background: linear-gradient(...);</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Animations</h4>
+          <p>transition: all 0.3s ease;<br>animation: name 1s ease;<br>@keyframes name {}<br>transform: translateY(-4px);<br>animation-delay: 0.2s;<br>animation-iteration-count: infinite;</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Pseudo Classes</h4>
+          <p>:hover  :focus  :active<br>:first-child  :last-child<br>:nth-child(n)  :not()<br>:checked  :disabled<br>:visited  :placeholder<br>::before  ::after</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         INTERVIEW PREP
+         ======================================== -->
+    <div id="interview" class="section-block">
+      <div class="section-banner purple">
+        <div class="banner-icon-wrap">🎯</div>
+        <div class="banner-text">
+          <h2>CSS Interview Preparation</h2>
+          <p>Most-asked CSS interview questions — from fresher to senior level.</p>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-header open" onclick="toggleTopic(this)">
+          <div class="topic-header-left">
+            <div class="topic-num" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)">IQ</div>
+            <div>
+              <div class="topic-title">Top CSS Interview Questions</div>
+              <div class="topic-subtitle">Commonly asked in web development interviews</div>
+            </div>
+          </div>
+          <div class="toggle-btn open">▼</div>
+        </div>
+        <div class="topic-body open">
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between display: none and visibility: hidden?</div>
+            <div class="iq-a"><code>display: none</code> removes the element from the page — it takes up no space. <code>visibility: hidden</code> hides the element visually but it still occupies its space in the layout.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is the CSS specificity and how is it calculated?</div>
+            <div class="iq-a">Specificity determines which CSS rule is applied when multiple rules target the same element. It's calculated as: Inline styles (1,0,0,0) &gt; ID selectors (0,1,0,0) &gt; Class/attribute/pseudo-class (0,0,1,0) &gt; Element selectors (0,0,0,1). Higher specificity wins.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between position: relative, absolute, fixed, and sticky?</div>
+            <div class="iq-a"><strong>relative:</strong> Positioned relative to its normal position. <strong>absolute:</strong> Positioned relative to nearest positioned ancestor, removed from flow. <strong>fixed:</strong> Stays in the same viewport position even while scrolling. <strong>sticky:</strong> Behaves like relative until you scroll to a threshold, then acts like fixed.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is the CSS Box Model?</div>
+            <div class="iq-a">Every element is a rectangular box with four layers from inside out: Content (actual text/image), Padding (space between content and border), Border (the edge line), and Margin (space outside the border between elements).</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between em and rem units?</div>
+            <div class="iq-a"><code>em</code> is relative to the font-size of the parent element — it compounds when nested. <code>rem</code> is relative to the root element's (html) font-size — it's always consistent. Use rem for font sizes and spacing in modern projects.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">How do you center a div both horizontally and vertically?</div>
+            <div class="iq-a">Modern way: set the parent to <code>display: flex; justify-content: center; align-items: center;</code>. Alternative: use CSS Grid with <code>display: grid; place-items: center;</code>. Old way: <code>position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);</code></div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is the z-index property and how does it work?</div>
+            <div class="iq-a">z-index controls the stacking order of positioned elements. Higher z-index = appears on top. It only works on elements with a position other than static (relative, absolute, fixed, or sticky). Elements without z-index are stacked in document order.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is the difference between Flexbox and CSS Grid?</div>
+            <div class="iq-a">Flexbox is one-dimensional — it arranges items in a row OR column. CSS Grid is two-dimensional — it arranges items in rows AND columns simultaneously. Use Flexbox for components (nav, card rows), Grid for page layouts.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What is a CSS preprocessor? Have you used one?</div>
+            <div class="iq-a">CSS preprocessors like SASS and LESS extend CSS with features like variables, nesting, mixins, and functions. They compile to regular CSS. SASS is most popular — it lets you write cleaner, more maintainable stylesheets for large projects.</div>
+          </div>
+          <div class="interview-card">
+            <div class="iq-q">What are CSS Custom Properties (variables) and when should you use them?</div>
+            <div class="iq-a">CSS Custom Properties (--variable-name) store reusable values defined once and used many times. Use them for theme colors, spacing scales, and anything that needs to be consistent or dynamically changeable (like dark mode).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         PRACTICE EXERCISES
+         ======================================== -->
+    <div id="practice" class="section-block">
+      <div class="section-banner green">
+        <div class="banner-icon-wrap">💪</div>
+        <div class="banner-text">
+          <h2>Practice Exercises</h2>
+          <p>Hands-on projects to solidify your CSS knowledge. Build as you learn!</p>
+        </div>
+      </div>
+
+      <div class="practice-card">
+        <h4>🟢 Beginner Level Projects</h4>
+        <ol>
+          <li>Style a basic webpage: heading, paragraph, links, and a button using colors and fonts.</li>
+          <li>Create a centered card with an image, title, description, and a styled button using the Box Model.</li>
+          <li>Build a simple navigation bar using Flexbox with a logo and menu links.</li>
+          <li>Create a colored table with zebra striping using :nth-child.</li>
+          <li>Style a contact form with labels, inputs, and a submit button — all styled with focus states.</li>
+        </ol>
+      </div>
+
+      <div class="practice-card" style="background:linear-gradient(135deg,#dbeafe,#e0f2fe);border-color:rgba(59,130,246,0.2);">
+        <h4 style="color:#1e40af;">🔵 Intermediate Level Projects</h4>
+        <ol>
+          <li>Build a responsive card grid that works on mobile and desktop using CSS Grid.</li>
+          <li>Create an animated hero section with a slide-up entrance animation.</li>
+          <li>Build a full page layout with header, sidebar, main content, and footer using Grid Areas.</li>
+          <li>Implement a dark/light mode toggle using CSS Variables and JavaScript.</li>
+          <li>Create a CSS-only dropdown navigation menu using :hover and :focus states.</li>
+        </ol>
+      </div>
+
+      <div class="practice-card" style="background:linear-gradient(135deg,#fde8ff,#f0e8ff);border-color:rgba(139,92,246,0.2);">
+        <h4 style="color:#6d28d9;">🔴 Advanced Level Projects</h4>
+        <ol>
+          <li>Build a full landing page for a fictional product — responsive, animated, with a gradient hero.</li>
+          <li>Create a CSS animation sequence — loading screen → content reveal with staggered animations.</li>
+          <li>Build a glassmorphism card component with backdrop-filter blur effects.</li>
+          <li>Create a complete design system with CSS variables for colors, spacing, and typography.</li>
+          <li>Implement a CSS-only image carousel/slider using radio buttons and :checked pseudo-class.</li>
+        </ol>
+      </div>
+
+      <div class="try-it">
+        <div class="try-it-head">🚀 Try It Yourself — Daily Challenge</div>
+        <ul>
+          <li>Open VSCode or any code editor and create <code>index.html</code> + <code>style.css</code></li>
+          <li>Pick any project from the list above and start building</li>
+          <li>Use browser DevTools (F12) to inspect and debug your styles in real time</li>
+          <li>Share your project with others and ask for feedback — that's how real developers grow!</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========================================
+         FAQ
+         ======================================== -->
+    <div id="faq" class="section-block">
+      <div class="section-banner">
+        <div class="banner-icon-wrap">❓</div>
+        <div class="banner-text">
+          <h2>Frequently Asked Questions</h2>
+          <p>Common questions from beginner CSS learners — answered clearly.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How long does it take to learn CSS? <span class="faq-icon">+</span></div>
+        <div class="faq-a">With consistent daily practice (1-2 hours), you can learn the basics of CSS in 2-4 weeks. Building real projects alongside learning accelerates this significantly. Becoming fluent in advanced CSS layout (Flexbox, Grid, animations) takes 2-3 months of practice.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Should I learn CSS before JavaScript? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes! The recommended order is HTML → CSS → JavaScript. You need to understand what you're styling (HTML) and how to style it (CSS) before adding behavior (JavaScript). Learning them in order builds a strong foundation and makes each step easier.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do I need to learn CSS if I use a framework like Bootstrap or Tailwind? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Absolutely yes! CSS frameworks use CSS under the hood. Without understanding core CSS, you'll struggle to customize anything, debug layout issues, or build anything outside the framework's components. Core CSS knowledge makes you a much better framework user.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the best way to become good at CSS? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Build real projects — don't just read about CSS. Clone websites you admire. Use browser DevTools to inspect CSS on your favorite sites. Participate in challenges like Frontend Mentor or CSS Battle. Study how others solve layout problems. Practice daily, even for 30 minutes.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is CSS hard to learn? <span class="faq-icon">+</span></div>
+        <div class="faq-a">CSS is easy to start but takes time to master. The basics (colors, fonts, margins) are beginner-friendly. The tricky parts are layouts (understanding Flexbox and Grid), specificity, and the cascade. Most developers find CSS intuitive once the Box Model and positioning click in their mind.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Where can I practice CSS for free? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Great free resources include: CSS Battle (cssbattle.dev), Frontend Mentor (frontendmentor.io), Codepen (codepen.io), FreeCodeCamp, and Codeware Institute Dehradun's courses. For hands-on training with mentors, visit <a href="https://codewareit.in" target="_blank" rel="noopener">codewareit.in</a>.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">My CSS is not working — what should I check first? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Common causes: (1) Missing semicolons, (2) Misspelled property names, (3) CSS file not linked correctly in HTML, (4) Specificity conflict — another rule is overriding yours, (5) Typo in class/ID name. Open browser DevTools (F12) → Elements tab → look for crossed-out styles to find what's being overridden.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is CSS enough for a web developer job? <span class="faq-icon">+</span></div>
+        <div class="faq-a">CSS alone is not enough — you need HTML, CSS, and JavaScript as a frontend developer. Many jobs also require a framework (React, Vue) and basic knowledge of responsive design. At <a href="https://codewareit.in/courses/java-python-programming-dehradun" target="_blank" rel="noopener">Codeware Institute Dehradun</a>, we teach complete full-stack development including C, C++, Java, Python, and PHP.</div>
+      </div>
+    </div>
+
+    <!-- SEO FOOTER CONTENT -->
+    <div style="background:var(--bg2);border-radius:var(--radius);padding:32px;margin:40px 0;border:1px solid var(--border);">
+      <h3 style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:14px;">📍 Learn CSS &amp; More at Codeware Institute, Dehradun</h3>
+      <p style="font-size:14.5px;color:var(--text-muted);line-height:1.8;margin-bottom:14px;">
+        These CSS notes are brought to you by <strong><a href="https://codewareit.in" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;">Codeware IT Pvt. Ltd.</a></strong> — the best programming institute in Dehradun. We offer expert-led courses in <strong>C, C++, C#, Java, Python, PHP</strong>, and complete web development. Whether you're a complete beginner or looking to upgrade your skills, our courses are designed to get you job-ready fast.
+      </p>
+      <p style="font-size:14.5px;color:var(--text-muted);line-height:1.8;">
+        Join hundreds of students who've started their tech careers with <strong><a href="https://codewareit.in" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;">CodewareIT</a></strong>. 
+        Explore our <a href="https://codewareit.in/courses/java-python-programming-dehradun" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:600;">Java &amp; Python Programming Course in Dehradun</a> — hands-on, industry-focused, and taught by working developers.
+      </p>
+      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://codewareit.in" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:13.5px;padding:10px 20px;">🌐 Visit Codeware IT</a>
+        <a href="https://codewareit.in/courses/java-python-programming-dehradun" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:13.5px;padding:10px 20px;">📚 View Courses</a>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px;font-family:monospace;">CW</div>
+        <span style="font-size:18px;font-weight:700;color:#e2e8f0;">Codeware <span style="color:#3b82f6;">Institute</span></span>
+      </div>
+      <p>Best programming training institute in Dehradun. Learn C, C++, C#, Java, Python, PHP, and Web Development with expert mentors. Build real projects. Get job-ready.</p>
+      <p style="margin-top:8px;"><strong style="color:#e2e8f0;">📍</strong> Dehradun, Uttarakhand, India</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>CSS Topics</h4>
+      <a href="#intro">Introduction to CSS</a>
+      <a href="#selectors">CSS Selectors</a>
+      <a href="#flexbox">Flexbox Layout</a>
+      <a href="#grid">CSS Grid</a>
+      <a href="#animations">CSS Animations</a>
+      <a href="#variables">CSS Variables</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#cheatsheet">CSS Cheat Sheet</a>
+      <a href="#interview">Interview Prep</a>
+      <a href="#practice">Practice Projects</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Codeware IT</h4>
+      <a href="https://codewareit.in" target="_blank" rel="noopener">Main Website</a>
+      <a href="https://codewareit.in/courses/java-python-programming-dehradun" target="_blank" rel="noopener">Java &amp; Python Course</a>
+      <a href="https://codewareit.in" target="_blank" rel="noopener">C/C++ Programming</a>
+      <a href="https://codewareit.in" target="_blank" rel="noopener">Web Development</a>
+      <a href="https://codewareit.in" target="_blank" rel="noopener">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <a href="https://codewareit.in" target="_blank" rel="noopener">Codeware IT Pvt. Ltd.</a> — Best Programming Institute in Dehradun. All rights reserved.</p>
+    <p style="font-size:12px;color:#4b5563;">Free CSS Notes for Everyone | <a href="https://codewareit.in" target="_blank" rel="noopener">CodewareIT</a> | <a href="https://codewareit.in" target="_blank" rel="noopener">Codeware Institute Dehradun</a></p>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scroll-top" onclick="scrollToTop()" title="Back to top">↑</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ---- Progress Bar ----
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  progressBar.style.width = progress + '%';
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scroll-top');
+  if (scrollTop > 400) {
+    scrollBtn.classList.add('visible');
+  } else {
+    scrollBtn.classList.remove('visible');
+  }
+
+  // Active sidebar link
+  updateActiveSidebarLink();
+});
+
+// ---- Scroll to Top ----
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---- Toggle Topic (Expand/Collapse) ----
+function toggleTopic(header) {
+  const body = header.nextElementSibling;
+  const btn = header.querySelector('.toggle-btn');
+  const isOpen = body.classList.contains('open');
+
+  if (isOpen) {
+    body.classList.remove('open');
+    body.style.display = 'none';
+    btn.classList.remove('open');
+    header.classList.remove('open');
+  } else {
+    body.classList.add('open');
+    body.style.display = 'block';
+    btn.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+// ---- FAQ Toggle ----
+function toggleFaq(qEl) {
+  const answer = qEl.nextElementSibling;
+  const icon = qEl.querySelector('.faq-icon');
+  const isOpen = answer.classList.contains('open');
+
+  if (isOpen) {
+    answer.classList.remove('open');
+    icon.classList.remove('open');
+    icon.textContent = '+';
+  } else {
+    answer.classList.add('open');
+    icon.classList.add('open');
+    icon.textContent = '×';
+  }
+}
+
+// ---- Dark Mode ----
+const themeToggle = document.getElementById('theme-toggle');
+let isDark = false;
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// Load saved theme
+if (localStorage.getItem('theme') === 'dark') {
+  isDark = true;
+  document.documentElement.setAttribute('data-theme', 'dark');
+  themeToggle.textContent = '☀️';
+}
+
+// ---- Mobile Sidebar ----
+const menuToggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+
+menuToggle.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+});
+
+overlay.addEventListener('click', () => {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+});
+
+// Close sidebar on link click (mobile)
+document.querySelectorAll('.sidebar-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const href = link.getAttribute('href');
+    const target = document.querySelector(href);
+    if (target) {
+      const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+    }
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+  });
+});
+
+// ---- Active Sidebar Highlight ----
+function updateActiveSidebarLink() {
+  const sections = document.querySelectorAll('[id]');
+  const links = document.querySelectorAll('.sidebar-link');
+  let current = '';
+
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if (sectionTop <= 100) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// ---- Search ----
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+
+const allTopics = [
+  { name: 'Introduction to CSS', id: 'intro' },
+  { name: 'CSS Syntax', id: 'syntax' },
+  { name: 'CSS Selectors', id: 'selectors' },
+  { name: 'Combinators', id: 'combinators' },
+  { name: 'CSS Colors', id: 'colors' },
+  { name: 'CSS Background', id: 'background' },
+  { name: 'CSS Borders', id: 'borders' },
+  { name: 'Margins & Padding', id: 'margins' },
+  { name: 'Padding', id: 'padding' },
+  { name: 'Overflow', id: 'overflow' },
+  { name: 'Height & Width', id: 'height-width' },
+  { name: 'Text Formatting', id: 'text-formatting' },
+  { name: 'Fonts', id: 'fonts' },
+  { name: 'Text Align', id: 'text-align' },
+  { name: 'Text Decoration', id: 'text-decoration' },
+  { name: 'Box Model', id: 'box-model' },
+  { name: 'Display Property', id: 'display' },
+  { name: 'Float and Clear', id: 'float-clear' },
+  { name: 'Position Property', id: 'position' },
+  { name: 'Z-Index', id: 'z-index' },
+  { name: 'Flexbox', id: 'flexbox' },
+  { name: 'Align Items', id: 'align-items' },
+  { name: 'Align Content', id: 'align-content' },
+  { name: 'CSS Grid Layout', id: 'grid' },
+  { name: 'Grid Template Columns', id: 'grid-template' },
+  { name: 'Grid Gap', id: 'grid-gap' },
+  { name: 'CSS Transitions', id: 'transitions' },
+  { name: 'Transform Property', id: 'transform' },
+  { name: 'CSS Animations', id: 'animations' },
+  { name: 'Box Shadow', id: 'box-shadow' },
+  { name: 'Text Shadow', id: 'text-shadow' },
+  { name: 'Specificity', id: 'specificity' },
+  { name: 'CSS Variables', id: 'variables' },
+  { name: 'Pseudo Classes', id: 'pseudo-classes' },
+  { name: 'Pseudo Elements', id: 'pseudo-elements' },
+  { name: 'CSS Cheat Sheet', id: 'cheatsheet' },
+  { name: 'Interview Prep', id: 'interview' },
+  { name: 'Practice Exercises', id: 'practice' },
+  { name: 'FAQ', id: 'faq' },
+];
+
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.trim().toLowerCase();
+  if (query.length < 2) {
+    searchResults.style.display = 'none';
+    return;
+  }
+
+  const matches = allTopics.filter(t => t.name.toLowerCase().includes(query));
+  if (matches.length === 0) {
+    searchResults.innerHTML = '<div class="search-item" style="color:var(--text-muted);">No topics found</div>';
+  } else {
+    searchResults.innerHTML = matches.slice(0, 8).map(t =>
+      `<div class="search-item" onclick="goToTopic('${t.id}')">📌 ${t.name}</div>`
+    ).join('');
+  }
+  searchResults.style.display = 'block';
+});
+
+function goToTopic(id) {
+  const target = document.getElementById(id);
+  if (target) {
+    const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+
+    // Auto-open the topic
+    const header = target.querySelector('.topic-header');
+    const body = target.querySelector('.topic-body');
+    if (header && body && !body.classList.contains('open')) {
+      toggleTopic(header);
+    }
+  }
+  searchResults.style.display = 'none';
+  searchInput.value = '';
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.topbar-search')) {
+    searchResults.style.display = 'none';
+  }
+});
+
+// ---- Copy Code ----
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+  });
+}
+
+// ---- Spinner CSS injection ----
+const style = document.createElement('style');
+style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+document.head.appendChild(style);
+
+// Initial active link
+updateActiveSidebarLink();
+</script>
+
+</body>
+</html>

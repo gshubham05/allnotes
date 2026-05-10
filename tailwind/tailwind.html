@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TailwindMaster – Learn Tailwind CSS & React | Codeware IT</title>
+<meta name="description" content="Master Tailwind CSS and React with Codeware IT's premium learning platform. Beginner to advanced tutorials with examples, code snippets, and practice questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" id="hljs-theme">
+<style>
+  :root {
+    --accent: #2563eb;
+    --accent2: #0ea5e9;
+    --bg: #f8faff;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #f1f5f9;
+    --nav-h: 64px;
+  }
+  .dark {
+    --bg: #0d1117;
+    --sidebar-bg: #161b22;
+    --card-bg: #1c2333;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); transition: background .3s, color .3s; }
+  code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Scroll progress */
+  #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #2563eb, #0ea5e9); z-index: 9999; transition: width .1s; }
+
+  /* Navbar */
+  #navbar { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); background: rgba(248,250,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 900; display: flex; align-items: center; padding: 0 1.5rem; gap: 1rem; }
+  .dark #navbar { background: rgba(13,17,23,.92); }
+
+  /* Sidebar */
+  #sidebar { position: fixed; top: var(--nav-h); left: 0; width: 280px; height: calc(100vh - var(--nav-h)); overflow-y: auto; background: var(--sidebar-bg); border-right: 1px solid var(--border); padding: 1.5rem 1rem; z-index: 800; transition: transform .3s; }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Main */
+  #main { margin-left: 280px; margin-top: var(--nav-h); min-height: calc(100vh - var(--nav-h)); padding: 2.5rem 3rem 4rem; max-width: 900px; }
+
+  /* Nav items */
+  .nav-cat { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); padding: .75rem .5rem .35rem; margin-top: .75rem; }
+  .nav-item { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-radius: 8px; font-size: .82rem; font-weight: 500; cursor: pointer; color: var(--text-muted); transition: all .15s; border: none; background: none; width: 100%; text-align: left; }
+  .nav-item:hover { background: #eff6ff; color: var(--accent); }
+  .dark .nav-item:hover { background: #1d2d44; color: #60a5fa; }
+  .nav-item.active { background: #eff6ff; color: var(--accent); font-weight: 600; }
+  .dark .nav-item.active { background: #1d2d44; color: #60a5fa; }
+  .nav-item .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; flex-shrink: 0; }
+  .nav-item.active .dot { opacity: 1; }
+
+  /* Topic sections */
+  .topic-section { margin-bottom: 4rem; scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+  .topic-badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: .25rem .7rem; border-radius: 20px; background: #eff6ff; color: var(--accent); margin-bottom: 1rem; }
+  .dark .topic-badge { background: #1d2d44; color: #60a5fa; }
+  h1.page-title { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: .5rem; color: var(--text); }
+  h2.section-title { font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text); display: flex; align-items: center; gap: .5rem; }
+  h3.sub-title { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 .75rem; color: var(--text); }
+  p.lead { font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1rem; }
+  p.body-text { font-size: .93rem; line-height: 1.85; color: var(--text-muted); margin-bottom: .75rem; }
+
+  /* Cards */
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin: 1.25rem 0; transition: box-shadow .2s; }
+  .card:hover { box-shadow: 0 4px 24px rgba(37,99,235,.08); }
+  .card-accent { border-left: 3px solid var(--accent); }
+  .info-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  .dark .info-card { background: #1d2d44; border-color: #1e3a5f; }
+  .warn-card { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  .dark .warn-card { background: #2d2000; border-color: #78350f; }
+  .success-card { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  .dark .success-card { background: #052e16; border-color: #166534; }
+
+  /* Code blocks */
+  .code-wrap { position: relative; margin: 1.25rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .code-header { display: flex; align-items: center; justify-content: space-between; padding: .6rem 1rem; background: #f1f5f9; border-bottom: 1px solid var(--border); font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+  .dark .code-header { background: #161b22; }
+  .code-wrap pre { margin: 0; border-radius: 0; border: none; }
+  .code-wrap pre code { font-size: .82rem; line-height: 1.75; }
+  .copy-btn { display: flex; align-items: center; gap: .35rem; padding: .25rem .6rem; border-radius: 6px; background: white; border: 1px solid var(--border); cursor: pointer; font-size: .72rem; font-weight: 600; color: var(--text-muted); transition: all .15s; font-family: 'Sora', sans-serif; }
+  .copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .dark .copy-btn { background: #30363d; }
+
+  /* Tags/pills */
+  .tag { display: inline-block; padding: .15rem .55rem; border-radius: 6px; font-size: .72rem; font-weight: 600; background: #f1f5f9; color: var(--text-muted); margin: .15rem; font-family: 'JetBrains Mono', monospace; }
+  .dark .tag { background: #21262d; }
+  .tag-blue { background: #eff6ff; color: #2563eb; }
+  .tag-green { background: #f0fdf4; color: #16a34a; }
+  .tag-orange { background: #fff7ed; color: #ea580c; }
+
+  /* Keyword highlight */
+  .kw { color: #2563eb; font-weight: 600; }
+  .dark .kw { color: #60a5fa; }
+
+  /* Divider */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  /* Quiz */
+  .quiz-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin: .75rem 0; }
+  .quiz-q { font-weight: 600; font-size: .9rem; margin-bottom: .75rem; }
+  .quiz-opt { display: flex; align-items: center; gap: .6rem; padding: .5rem .75rem; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font-size: .85rem; margin: .35rem 0; transition: all .15s; }
+  .quiz-opt:hover { border-color: var(--accent); background: #eff6ff; }
+  .quiz-opt.correct { background: #f0fdf4; border-color: #16a34a; color: #15803d; }
+  .quiz-opt.wrong { background: #fef2f2; border-color: #dc2626; color: #dc2626; }
+
+  /* Back to top */
+  #back-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 4px 16px rgba(37,99,235,.3); opacity: 0; transform: translateY(10px); transition: all .25s; z-index: 999; }
+  #back-top.show { opacity: 1; transform: translateY(0); }
+
+  /* Mobile */
+  #sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 799; }
+  #menu-btn { display: none; }
+
+  /* Step boxes */
+  .step-box { display: flex; gap: 1rem; margin: 1rem 0; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0; margin-top: .1rem; }
+  .step-content { flex: 1; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin: 1rem 0; }
+  .data-table th { background: #eff6ff; padding: .6rem 1rem; text-align: left; font-weight: 600; border: 1px solid var(--border); font-size: .8rem; }
+  .dark .data-table th { background: #1d2d44; }
+  .data-table td { padding: .55rem 1rem; border: 1px solid var(--border); }
+  .data-table tr:nth-child(even) td { background: #f8faff; }
+  .dark .data-table tr:nth-child(even) td { background: #161b22; }
+
+  /* Cheat sheet grid */
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; margin: 1rem 0; }
+  .cheat-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: .75rem; transition: all .15s; }
+  .cheat-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .cheat-class { font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 600; color: var(--accent); }
+  .cheat-desc { font-size: .72rem; color: var(--text-muted); margin-top: .2rem; }
+
+  /* Progress badge */
+  .progress-wrap { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+
+  /* Collapsible */
+  details summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; padding: .9rem 1rem; font-weight: 600; font-size: .9rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; transition: background .15s; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary { border-radius: 10px 10px 0 0; border-bottom-color: transparent; background: #eff6ff; color: var(--accent); }
+  .dark details[open] summary { background: #1d2d44; color: #60a5fa; }
+  details .details-body { border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; padding: 1.25rem; background: var(--card-bg); }
+
+  /* Hero gradient */
+  .hero-grad { background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 50%, #f0fdf4 100%); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem; border: 1px solid #bfdbfe; }
+  .dark .hero-grad { background: linear-gradient(135deg, #1d2d44 0%, #0f2133 50%, #052e16 100%); border-color: #1e3a5f; }
+
+  /* Flex preview */
+  .preview-box { border: 2px dashed var(--border); border-radius: 12px; padding: 1rem; background: #f8faff; overflow-x: auto; margin: 1rem 0; }
+  .dark .preview-box { background: #161b22; }
+
+  /* Roadmap */
+  .roadmap-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; position: relative; }
+  .roadmap-line { position: absolute; left: 15px; top: 30px; bottom: -1.5rem; width: 2px; background: linear-gradient(180deg, var(--accent), transparent); }
+  .roadmap-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-size: .8rem; flex-shrink: 0; z-index: 1; }
+
+  @media(max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #sidebar-overlay.show { display: block; }
+    #menu-btn { display: flex; }
+    #main { margin-left: 0; padding: 1.5rem 1.25rem 3rem; }
+  }
+
+  /* Print */
+  @media print {
+    #sidebar, #navbar, #back-top, #scroll-progress { display: none !important; }
+    #main { margin: 0; padding: 1rem; }
+  }
+
+  /* Animated gradient text */
+  .grad-text { background: linear-gradient(135deg, #2563eb, #0ea5e9, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* Search highlight */
+  mark { background: #fef08a; border-radius: 2px; padding: 0 2px; }
+  .dark mark { background: #854d0e; color: #fef9c3; }
+
+  /* Smooth scrollbar */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body class="light">
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <button id="menu-btn" onclick="toggleSidebar()" style="width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:var(--card-bg);cursor:pointer;display:none;align-items:center;justify-content:center;flex-shrink:0;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0 ;">
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,#2563eb,#0ea5e9);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+      <a href="https://www.codewareit.in">  <img src="codewarelogo - Copy.jpg" style="height: 50px !important;width: 50px !important;max-width: fit-content;" alt=""></a>
+    </div>
+    <span style="font-weight:800;font-size:1rem;margin-left: 5px;color:var(--text);">TailwindMaster</span>
+    <span style="display:none;font-size:.7rem;font-weight:600;background:#eff6ff;color:#2563eb;padding:.1rem .4rem;border-radius:4px;" id="by-codeware">by Codeware IT</span>
+  </div>
+
+  <!-- Search -->
+  <div style="flex:1;max-width:380px;position:relative;">
+    <input type="search" id="search-input" placeholder="🔍  Search topics, concepts..." onkeyup="doSearch(this.value)"
+      style="width:100%;padding:.5rem 1rem .5rem 2.5rem;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--text);font-family:'Sora',sans-serif;font-size:.83rem;outline:none;transition:border .2s;">
+    <svg style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);opacity:.4;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <div id="search-results" style="display:none;position:absolute;top:calc(100%+.5rem);left:0;right:0;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;max-height:280px;overflow-y:auto;z-index:999;box-shadow:0 8px 30px rgba(0,0,0,.12);"></div>
+  </div>
+
+  <div style="margin-left:auto;display:flex;align-items:center;gap:.75rem;">
+    <!-- Progress indicator -->
+    <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--text-muted);">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span id="read-progress">0%</span>
+    </div>
+    <!-- Dark mode -->
+    <button onclick="toggleDark()" style="width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:var(--card-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;" title="Toggle dark mode">
+      <span id="theme-icon">🌙</span>
+    </button>
+    <!-- Print -->
+    <button onclick="window.print()" style="display:flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--card-bg);cursor:pointer;font-size:.75rem;font-weight:600;color:var(--text-muted);font-family:'Sora',sans-serif;" title="Print / Save PDF">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      PDF
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div style="margin-bottom:1rem;">
+    <div style="font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:.35rem;">Your Progress</div>
+    <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;">
+      <div id="sidebar-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#0ea5e9);border-radius:3px;transition:width .5s;"></div>
+    </div>
+    <div style="font-size:.7rem;color:var(--text-muted);margin-top:.3rem;" id="sidebar-progress-txt">0 / 22 topics</div>
+  </div>
+
+  <div id="sidebar-nav"></div>
+</aside>
+
+<!-- Main Content -->
+<main id="main">
+
+  <!-- HOME / HERO -->
+  <div id="sec-home" class="topic-section">
+    <div class="hero-grad">
+      <div class="topic-badge">🎓 Premium Learning Platform</div>
+      <h1 class="page-title grad-text">Master Tailwind CSS<br>& React.js</h1>
+      <p class="lead" style="margin-top:.75rem;max-width:520px;">From zero to building real projects — step by step, with examples, code snippets, practice tasks, and interview prep. Designed for <strong>Dehradun's</strong> next-gen developers. 🚀</p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;">
+        <button onclick="scrollToTopic('sec-intro')" style="padding:.6rem 1.25rem;background:var(--accent);color:white;border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:.85rem;font-family:'Sora',sans-serif;">Start Learning →</button>
+        <button onclick="scrollToTopic('sec-cheatsheet')" style="padding:.6rem 1.25rem;background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;cursor:pointer;font-weight:700;font-size:.85rem;font-family:'Sora',sans-serif;">Cheat Sheet</button>
+      </div>
+      <div style="display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap;">
+        <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:800;color:var(--accent);">22+</div><div style="font-size:.72rem;color:var(--text-muted);">Topics</div></div>
+        <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:800;color:var(--accent);">100+</div><div style="font-size:.72rem;color:var(--text-muted);">Code Examples</div></div>
+        <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:800;color:var(--accent);">50+</div><div style="font-size:.72rem;color:var(--text-muted);">Interview Q&A</div></div>
+        <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:800;color:var(--accent);">Free</div><div style="font-size:.72rem;color:var(--text-muted);">Forever</div></div>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <h2 class="section-title">📍 Your Learning Roadmap</h2>
+    <div class="roadmap-item">
+      <div style="position:relative;"><div class="roadmap-icon">1</div><div class="roadmap-line"></div></div>
+      <div><div style="font-weight:700;font-size:.9rem;">Tailwind Introduction</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.2rem;">What is Tailwind? Why use it? Setup & Installation.</div></div>
+    </div>
+    <div class="roadmap-item">
+      <div style="position:relative;"><div class="roadmap-icon">2</div><div class="roadmap-line"></div></div>
+      <div><div style="font-weight:700;font-size:.9rem;">Core Fundamentals</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.2rem;">Width, height, flex, grid, typography, colors, spacing.</div></div>
+    </div>
+    <div class="roadmap-item">
+      <div style="position:relative;"><div class="roadmap-icon">3</div><div class="roadmap-line"></div></div>
+      <div><div style="font-weight:700;font-size:.9rem;">Advanced Styling</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.2rem;">Animations, transitions, transforms, responsive design.</div></div>
+    </div>
+    <div class="roadmap-item">
+      <div style="position:relative;"><div class="roadmap-icon">4</div><div style="position:absolute;left:15px;top:30px;bottom:-1.5rem;width:2px;background:linear-gradient(180deg,var(--accent),transparent);"></div></div>
+      <div><div style="font-weight:700;font-size:.9rem;">React + Tailwind Projects</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.2rem;">Build real-world UIs with React and Tailwind together.</div></div>
+    </div>
+    <div class="roadmap-item">
+      <div><div class="roadmap-icon">🏆</div></div>
+      <div><div style="font-weight:700;font-size:.9rem;">Job Ready!</div><div style="font-size:.82rem;color:var(--text-muted);margin-top:.2rem;">Interview prep, project portfolio, and beyond.</div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- INTRODUCTION -->
+  <div id="sec-intro" class="topic-section">
+    <div class="topic-badge">📘 Chapter 1</div>
+    <h1 class="page-title">What is Tailwind CSS?</h1>
+    <p class="lead">Tailwind CSS is a <span class="kw">utility-first CSS framework</span> that lets you style your website directly in HTML — no writing CSS files!</p>
+
+    <div class="info-card">
+      <strong>🤔 Real-World Analogy:</strong> Think of regular CSS like cooking from scratch — you write every recipe yourself. Tailwind CSS is like having a fully-stocked kitchen with ready-made ingredients (utility classes). You just pick what you need and combine them!
+    </div>
+
+    <h2 class="section-title">📌 Why Tailwind CSS?</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin:1rem 0;">
+      <div class="card" style="padding:1rem;">✅ <strong>No naming headache</strong><br><span style="font-size:.8rem;color:var(--text-muted);">No need to invent class names like .container-wrapper-inner</span></div>
+      <div class="card" style="padding:1rem;">✅ <strong>Super fast</strong><br><span style="font-size:.8rem;color:var(--text-muted);">Build beautiful UIs in minutes, not hours</span></div>
+      <div class="card" style="padding:1rem;">✅ <strong>Responsive built-in</strong><br><span style="font-size:.8rem;color:var(--text-muted);">Mobile-first design with simple prefixes</span></div>
+      <div class="card" style="padding:1rem;">✅ <strong>Consistent design</strong><br><span style="font-size:.8rem;color:var(--text-muted);">Uses a design system under the hood</span></div>
+    </div>
+
+    <h2 class="section-title">🔧 Setup — Install Tailwind CSS</h2>
+    <div class="step-box"><div class="step-num">1</div><div class="step-content"><strong>Using CDN (for quick practice)</strong><br><span style="font-size:.83rem;color:var(--text-muted);">Add this in your HTML &lt;head&gt;:</span></div></div>
+    <div class="code-wrap">
+      <div class="code-header"><span>HTML — CDN Setup</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre><code class="language-html">&lt;!-- Add inside &lt;head&gt; tag --&gt;
+&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</code></pre>
+    </div>
+
+    <div class="step-box"><div class="step-num">2</div><div class="step-content"><strong>Using npm (for real projects)</strong></div></div>
+    <div class="code-wrap">
+      <div class="code-header"><span>Terminal — Install via npm</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre><code class="language-bash"># Step 1: Create project folder
+mkdir my-project && cd my-project
+
+# Step 2: Initialize npm
+npm init -y
+
+# Step 3: Install Tailwind
+npm install -D tailwindcss
+
+# Step 4: Create config file
+npx tailwindcss init</code></pre>
+    </div>
+
+    <div class="step-box"><div class="step-num">3</div><div class="step-content"><strong>Configure tailwind.config.js</strong></div></div>
+    <div class="code-wrap">
+      <div class="code-header"><span>tailwind.config.js</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre><code class="language-js">/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{html,js,jsx,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}</code></pre>
+    </div>
+
+    <div class="step-box"><div class="step-num">4</div><div class="step-content"><strong>Add Tailwind directives to your CSS</strong></div></div>
+    <div class="code-wrap">
+      <div class="code-header"><span>input.css</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre>
+    </div>
+
+    <details class="card" style="padding:0;margin-top:1.25rem;">
+      <summary>🎯 5 Beginner Examples</summary>
+      <div class="details-body">
+        <p class="body-text"><strong>Example 1:</strong> A blue button</p>
+        <div class="code-wrap"><div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;button class="bg-blue-500 text-white px-4 py-2 rounded-lg"&gt;
+  Click Me
+&lt;/button&gt;</code></pre></div>
+        <p class="body-text"><strong>Example 2:</strong> Centered text card</p>
+        <div class="code-wrap"><div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="bg-white shadow-md rounded-xl p-6 text-center"&gt;
+  &lt;h2 class="text-2xl font-bold text-gray-800"&gt;Hello World&lt;/h2&gt;
+  &lt;p class="text-gray-500 mt-2"&gt;My first Tailwind card!&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="body-text"><strong>Example 3:</strong> Red alert message</p>
+        <div class="code-wrap"><div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded"&gt;
+  ⚠️ Something went wrong!
+&lt;/div&gt;</code></pre></div>
+        <p class="body-text"><strong>Example 4:</strong> Navigation bar</p>
+        <div class="code-wrap"><div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;nav class="bg-gray-900 text-white flex items-center justify-between px-6 py-4"&gt;
+  &lt;span class="font-bold text-xl"&gt;MyBrand&lt;/span&gt;
+  &lt;div class="flex gap-4"&gt;
+    &lt;a href="#" class="hover:text-blue-400"&gt;Home&lt;/a&gt;
+    &lt;a href="#" class="hover:text-blue-400"&gt;About&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre></div>
+        <p class="body-text"><strong>Example 5:</strong> Profile avatar</p>
+        <div class="code-wrap"><div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="flex items-center gap-3"&gt;
+  &lt;img class="w-10 h-10 rounded-full object-cover"
+       src="photo.jpg" alt="User"&gt;
+  &lt;span class="font-semibold"&gt;Rahul Sharma&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+      </div>
+    </details>
+
+    <details class="card" style="padding:0;margin-top:.75rem;">
+      <summary>🎤 Interview Questions — Introduction</summary>
+      <div class="details-body">
+        <div class="step-box"><div class="step-num">Q1</div><div class="step-content"><strong>What is Tailwind CSS?</strong><br><span style="font-size:.83rem;color:var(--text-muted);">Tailwind is a utility-first CSS framework that provides low-level utility classes to build custom designs without writing CSS.</span></div></div>
+        <div class="step-box"><div class="step-num">Q2</div><div class="step-content"><strong>Difference between Tailwind and Bootstrap?</strong><br><span style="font-size:.83rem;color:var(--text-muted);">Bootstrap gives you pre-built components (like modals, cards). Tailwind gives you raw utility classes — more flexible, less opinionated.</span></div></div>
+        <div class="step-box"><div class="step-num">Q3</div><div class="step-content"><strong>What is utility-first CSS?</strong><br><span style="font-size:.83rem;color:var(--text-muted);">Instead of writing custom CSS, you use small single-purpose classes like <code>flex</code>, <code>pt-4</code>, <code>text-center</code> directly in HTML.</span></div></div>
+      </div>
+    </details>
+  </div>
+
+  <hr class="divider">
+
+  <!-- WIDTH & HEIGHT -->
+  <div id="sec-width-height" class="topic-section">
+    <div class="topic-badge">📐 Fundamentals</div>
+    <h1 class="page-title">Width & Height</h1>
+    <p class="lead">Control how big or small an element is using Tailwind's width and height classes.</p>
+
+    <div class="info-card">
+      💡 <strong>Analogy:</strong> Width is like the left-right size of a box, height is top-bottom. Tailwind gives you sizes based on a <span class="kw">4px grid</span> — so <code>w-4</code> = 16px, <code>w-8</code> = 32px, etc.
+    </div>
+
+    <h2 class="section-title">📋 Width Classes</h2>
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>CSS Value</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><code>w-full</code></td><td>width: 100%</td><td>Takes full width of parent</td></tr>
+        <tr><td><code>w-1/2</code></td><td>width: 50%</td><td>Half the parent width</td></tr>
+        <tr><td><code>w-screen</code></td><td>width: 100vw</td><td>Full screen width</td></tr>
+        <tr><td><code>w-auto</code></td><td>width: auto</td><td>Browser decides width</td></tr>
+        <tr><td><code>w-64</code></td><td>width: 16rem (256px)</td><td>Fixed 256px width</td></tr>
+        <tr><td><code>min-w-0</code></td><td>min-width: 0</td><td>No minimum width</td></tr>
+        <tr><td><code>max-w-xl</code></td><td>max-width: 36rem</td><td>Max 576px wide</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">📋 Height Classes</h2>
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>CSS</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>h-full</code></td><td>height: 100%</td><td>Full height of parent</td></tr>
+        <tr><td><code>h-screen</code></td><td>height: 100vh</td><td>Full screen height</td></tr>
+        <tr><td><code>h-auto</code></td><td>height: auto</td><td>Content decides height</td></tr>
+        <tr><td><code>h-16</code></td><td>height: 4rem (64px)</td><td>Fixed 64px height</td></tr>
+        <tr><td><code>min-h-screen</code></td><td>min-height: 100vh</td><td>At least full screen tall</td></tr>
+      </tbody>
+    </table>
+
+    <details class="card" style="padding:0;margin-top:1rem;">
+      <summary>💻 5 Code Examples</summary>
+      <div class="details-body">
+        <div class="code-wrap"><div class="code-header"><span>Example 1 — Full width box</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="w-full bg-blue-200 p-4"&gt;I take full width&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 2 — Half width</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="w-1/2 bg-green-200 p-4"&gt;I am 50% wide&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 3 — Fixed size box (avatar)</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="w-20 h-20 bg-purple-400 rounded-full"&gt;&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 4 — Screen height hero</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;section class="w-full h-screen bg-gray-100 flex items-center justify-center"&gt;
+  &lt;h1 class="text-4xl font-bold"&gt;Welcome!&lt;/h1&gt;
+&lt;/section&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 5 — Max width container</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="max-w-2xl mx-auto p-6 bg-white shadow rounded-xl"&gt;
+  Content stays readable on large screens.
+&lt;/div&gt;</code></pre></div>
+      </div>
+    </details>
+
+    <div class="warn-card">⚠️ <strong>Common Mistake:</strong> Using <code>w-full</code> inside a flex container — it may not work as expected. Use <code>flex-1</code> instead to fill remaining space.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FLEXBOX -->
+  <div id="sec-flexbox" class="topic-section">
+    <div class="topic-badge">📦 Fundamentals</div>
+    <h1 class="page-title">Flexbox in Tailwind</h1>
+    <p class="lead">Flexbox lets you arrange items in a row or column, and control their alignment and spacing with ease.</p>
+
+    <div class="info-card">
+      🤔 <strong>Analogy:</strong> Think of flexbox like arranging students in a classroom. You decide if they sit in a row or column, if they're pushed to one side, centered, or spread out.
+    </div>
+
+    <h2 class="section-title">🎯 Key Flex Classes</h2>
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>CSS</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>flex</code></td><td>display: flex</td><td>Turns element into flex container</td></tr>
+        <tr><td><code>flex-row</code></td><td>flex-direction: row</td><td>Children in a horizontal line (default)</td></tr>
+        <tr><td><code>flex-col</code></td><td>flex-direction: column</td><td>Children stacked vertically</td></tr>
+        <tr><td><code>justify-center</code></td><td>justify-content: center</td><td>Center along main axis</td></tr>
+        <tr><td><code>justify-between</code></td><td>justify-content: space-between</td><td>Space between items</td></tr>
+        <tr><td><code>items-center</code></td><td>align-items: center</td><td>Center on cross axis</td></tr>
+        <tr><td><code>gap-4</code></td><td>gap: 1rem</td><td>Space between children</td></tr>
+        <tr><td><code>flex-wrap</code></td><td>flex-wrap: wrap</td><td>Items wrap to next line</td></tr>
+        <tr><td><code>flex-1</code></td><td>flex: 1 1 0%</td><td>Fill remaining space</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">👀 Visual Preview</h2>
+    <div class="preview-box">
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <div style="flex:1;background:#bfdbfe;border-radius:6px;padding:12px 8px;text-align:center;font-size:.75rem;font-weight:600;">Box 1</div>
+        <div style="flex:1;background:#bbf7d0;border-radius:6px;padding:12px 8px;text-align:center;font-size:.75rem;font-weight:600;">Box 2</div>
+        <div style="flex:1;background:#fde68a;border-radius:6px;padding:12px 8px;text-align:center;font-size:.75rem;font-weight:600;">Box 3</div>
+      </div>
+      <div style="font-size:.72rem;color:var(--text-muted);text-align:center;"><code>flex gap-2</code> — three boxes side by side</div>
+    </div>
+
+    <details class="card" style="padding:0;margin-top:1rem;">
+      <summary>💻 5 Flexbox Code Examples</summary>
+      <div class="details-body">
+        <div class="code-wrap"><div class="code-header"><span>Example 1 — Navbar Layout</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;nav class="flex items-center justify-between bg-white px-6 py-4 shadow"&gt;
+  &lt;span class="font-bold text-xl"&gt;Logo&lt;/span&gt;
+  &lt;div class="flex gap-4 text-sm"&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt;
+    &lt;a href="#"&gt;About&lt;/a&gt;
+    &lt;a href="#"&gt;Contact&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 2 — Centered Hero</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="flex flex-col items-center justify-center h-screen"&gt;
+  &lt;h1 class="text-4xl font-bold"&gt;Hello World&lt;/h1&gt;
+  &lt;p class="text-gray-500 mt-4"&gt;Welcome to my site&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 3 — Card Row</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="flex gap-4 flex-wrap"&gt;
+  &lt;div class="flex-1 min-w-[200px] bg-blue-50 p-4 rounded-xl"&gt;Card 1&lt;/div&gt;
+  &lt;div class="flex-1 min-w-[200px] bg-green-50 p-4 rounded-xl"&gt;Card 2&lt;/div&gt;
+  &lt;div class="flex-1 min-w-[200px] bg-yellow-50 p-4 rounded-xl"&gt;Card 3&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 4 — Icon + Text</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="flex items-center gap-2 text-green-600"&gt;
+  &lt;svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"&gt;...&lt;/svg&gt;
+  &lt;span class="font-medium"&gt;Success! Task completed.&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 5 — Sidebar Layout</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="flex h-screen"&gt;
+  &lt;aside class="w-64 bg-gray-900 text-white p-6"&gt;Sidebar&lt;/aside&gt;
+  &lt;main class="flex-1 p-8 bg-gray-50"&gt;Main Content&lt;/main&gt;
+&lt;/div&gt;</code></pre></div>
+      </div>
+    </details>
+  </div>
+
+  <hr class="divider">
+
+  <!-- GRID -->
+  <div id="sec-grid" class="topic-section">
+    <div class="topic-badge">🔲 Fundamentals</div>
+    <h1 class="page-title">Grid System</h1>
+    <p class="lead">CSS Grid lets you lay out elements in rows AND columns simultaneously — perfect for complex layouts.</p>
+
+    <div class="info-card">
+      🤔 <strong>Analogy:</strong> Grid is like a spreadsheet (Excel). You define how many columns you want, and your items automatically fill in the cells.
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>CSS</th><th>Use case</th></tr></thead>
+      <tbody>
+        <tr><td><code>grid</code></td><td>display: grid</td><td>Enable grid</td></tr>
+        <tr><td><code>grid-cols-3</code></td><td>grid-template-columns: repeat(3, 1fr)</td><td>3 equal columns</td></tr>
+        <tr><td><code>col-span-2</code></td><td>grid-column: span 2</td><td>Item spans 2 columns</td></tr>
+        <tr><td><code>gap-4</code></td><td>gap: 1rem</td><td>Space between cells</td></tr>
+        <tr><td><code>grid-rows-3</code></td><td>grid-template-rows: repeat(3, 1fr)</td><td>3 equal rows</td></tr>
+      </tbody>
+    </table>
+
+    <details class="card" style="padding:0;margin-top:1rem;">
+      <summary>💻 5 Grid Code Examples</summary>
+      <div class="details-body">
+        <div class="code-wrap"><div class="code-header"><span>Example 1 — 3-Column Product Grid</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="grid grid-cols-3 gap-4"&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Product 1&lt;/div&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Product 2&lt;/div&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Product 3&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 2 — Responsive Auto Grid</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"&gt;
+  &lt;div class="bg-blue-100 p-6 rounded-xl"&gt;Item&lt;/div&gt;
+  &lt;div class="bg-blue-100 p-6 rounded-xl"&gt;Item&lt;/div&gt;
+  &lt;div class="bg-blue-100 p-6 rounded-xl"&gt;Item&lt;/div&gt;
+  &lt;div class="bg-blue-100 p-6 rounded-xl"&gt;Item&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 3 — col-span Featured Card</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="grid grid-cols-3 gap-4"&gt;
+  &lt;div class="col-span-2 bg-blue-500 text-white p-6 rounded-xl"&gt;Featured&lt;/div&gt;
+  &lt;div class="bg-gray-100 p-6 rounded-xl"&gt;Side&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 4 — Dashboard Layout</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="grid grid-cols-4 grid-rows-3 gap-4 h-screen p-4"&gt;
+  &lt;div class="col-span-4 bg-blue-600 text-white p-4 rounded-xl"&gt;Header&lt;/div&gt;
+  &lt;div class="row-span-2 bg-gray-900 text-white p-4 rounded-xl"&gt;Sidebar&lt;/div&gt;
+  &lt;div class="col-span-3 row-span-2 bg-white p-4 rounded-xl shadow"&gt;Main&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 5 — Image Gallery</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;div class="grid grid-cols-3 gap-2"&gt;
+  &lt;img class="col-span-2 row-span-2 w-full object-cover rounded-xl" src="big.jpg"&gt;
+  &lt;img class="w-full object-cover rounded-xl" src="sm1.jpg"&gt;
+  &lt;img class="w-full object-cover rounded-xl" src="sm2.jpg"&gt;
+&lt;/div&gt;</code></pre></div>
+      </div>
+    </details>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TYPOGRAPHY -->
+  <div id="sec-typography" class="topic-section">
+    <div class="topic-badge">✍️ Fundamentals</div>
+    <h1 class="page-title">Typography</h1>
+    <p class="lead">Typography is all about text — its size, weight, color, alignment, spacing, and style.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>CSS</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>text-xs</code> → <code>text-9xl</code></td><td>font-size: ...</td><td>Different text sizes</td></tr>
+        <tr><td><code>font-thin</code> → <code>font-black</code></td><td>font-weight: ...</td><td>Thickness of text</td></tr>
+        <tr><td><code>text-center</code></td><td>text-align: center</td><td>Centered text</td></tr>
+        <tr><td><code>leading-loose</code></td><td>line-height: 2</td><td>More space between lines</td></tr>
+        <tr><td><code>tracking-wide</code></td><td>letter-spacing: 0.025em</td><td>Wider letter spacing</td></tr>
+        <tr><td><code>uppercase</code></td><td>text-transform: uppercase</td><td>ALL CAPS</td></tr>
+        <tr><td><code>truncate</code></td><td>overflow: hidden + ellipsis</td><td>Cuts text with ...</td></tr>
+        <tr><td><code>underline</code></td><td>text-decoration: underline</td><td>Underlined text</td></tr>
+      </tbody>
+    </table>
+
+    <details class="card" style="padding:0;margin-top:1rem;">
+      <summary>💻 Typography Examples</summary>
+      <div class="details-body">
+        <div class="code-wrap"><div class="code-header"><span>Example — Heading styles</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;h1 class="text-5xl font-extrabold tracking-tight text-gray-900"&gt;
+  Big Heading
+&lt;/h1&gt;
+&lt;h2 class="text-3xl font-bold text-gray-800 mt-4"&gt;
+  Section Title
+&lt;/h2&gt;
+&lt;p class="text-base text-gray-500 leading-relaxed mt-2"&gt;
+  This is comfortable body text with relaxed line height for better readability.
+&lt;/p&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example — Blog post typography</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;article class="max-w-2xl mx-auto"&gt;
+  &lt;span class="text-xs uppercase tracking-widest text-blue-500 font-bold"&gt;Tutorial&lt;/span&gt;
+  &lt;h1 class="text-4xl font-black mt-2 leading-tight"&gt;Learn Tailwind in 1 Hour&lt;/h1&gt;
+  &lt;p class="text-gray-600 text-lg mt-4 leading-8"&gt;
+    Tailwind CSS makes styling fast and fun.
+  &lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+      </div>
+    </details>
+  </div>
+
+  <hr class="divider">
+
+  <!-- RESPONSIVE -->
+  <div id="sec-responsive" class="topic-section">
+    <div class="topic-badge">📱 Responsive</div>
+    <h1 class="page-title">Responsive Design</h1>
+    <p class="lead">Tailwind is <span class="kw">mobile-first</span>. You write styles for small screens first, then add larger screen styles using breakpoint prefixes.</p>
+
+    <div class="info-card">
+      📱 <strong>Mobile-first means:</strong> The base class (no prefix) targets mobile. Adding <code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code> adds styles for bigger screens.
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Prefix</th><th>Min Width</th><th>Device</th></tr></thead>
+      <tbody>
+        <tr><td>(none)</td><td>0px</td><td>📱 All screens (mobile first)</td></tr>
+        <tr><td><code>sm:</code></td><td>640px</td><td>Small tablets</td></tr>
+        <tr><td><code>md:</code></td><td>768px</td><td>Tablets</td></tr>
+        <tr><td><code>lg:</code></td><td>1024px</td><td>Laptops</td></tr>
+        <tr><td><code>xl:</code></td><td>1280px</td><td>Desktops</td></tr>
+        <tr><td><code>2xl:</code></td><td>1536px</td><td>Large monitors</td></tr>
+      </tbody>
+    </table>
+
+    <details class="card" style="padding:0;margin-top:1rem;">
+      <summary>💻 Responsive Examples</summary>
+      <div class="details-body">
+        <div class="code-wrap"><div class="code-header"><span>Example 1 — Responsive Grid</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;!-- 1 col on mobile, 2 on tablet, 4 on desktop --&gt;
+&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Card&lt;/div&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Card&lt;/div&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Card&lt;/div&gt;
+  &lt;div class="bg-white p-4 rounded-xl shadow"&gt;Card&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 2 — Responsive Text Size</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;h1 class="text-2xl md:text-4xl lg:text-6xl font-bold"&gt;
+  Responsive Heading
+&lt;/h1&gt;</code></pre></div>
+        <div class="code-wrap"><div class="code-header"><span>Example 3 — Show/Hide Elements</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;!-- Hidden on mobile, shown on desktop --&gt;
+&lt;div class="hidden lg:block"&gt;Desktop Sidebar&lt;/div&gt;
+
+&lt;!-- Shown on mobile, hidden on desktop --&gt;
+&lt;div class="block lg:hidden"&gt;Mobile Menu Button&lt;/div&gt;</code></pre></div>
+      </div>
+    </details>
+  </div>
+
+  <hr class="divider">
+
+  <!-- HOVER -->
+  <div id="sec-hover" class="topic-section">
+    <div class="topic-badge">🖱️ Interactivity</div>
+    <h1 class="page-title">Hover Effects & Transitions</h1>
+    <p class="lead">Add interactivity and smooth animations when users hover, focus, or click on elements.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>What happens on hover</th></tr></thead>
+      <tbody>
+        <tr><td><code>hover:bg-blue-700</code></td><td>Background turns darker blue</td></tr>
+        <tr><td><code>hover:text-white</code></td><td>Text becomes white</td></tr>
+        <tr><td><code>hover:scale-105</code></td><td>Element grows 5%</td></tr>
+        <tr><td><code>hover:shadow-xl</code></td><td>Large shadow appears</td></tr>
+        <tr><td><code>hover:-translate-y-1</code></td><td>Element moves up 4px</td></tr>
+        <tr><td><code>transition</code></td><td>Enables smooth transitions</td></tr>
+        <tr><td><code>duration-300</code></td><td>Animation takes 300ms</td></tr>
+        <tr><td><code>ease-in-out</code></td><td>Smooth acceleration/deceleration</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-wrap"><div class="code-header"><span>Hover Button Example</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;button class="
+  bg-blue-500 text-white px-6 py-3 rounded-xl font-semibold
+  hover:bg-blue-700 hover:scale-105 hover:shadow-lg
+  transition-all duration-300 ease-in-out
+"&gt;
+  Hover Over Me! ✨
+&lt;/button&gt;</code></pre></div>
+
+    <div class="warn-card">⚠️ <strong>Always add <code>transition</code></strong> before hover effects — without it, changes happen instantly with no animation.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ANIMATIONS -->
+  <div id="sec-animations" class="topic-section">
+    <div class="topic-badge">✨ Animations</div>
+    <h1 class="page-title">Default Animations in Tailwind</h1>
+    <p class="lead">Tailwind comes with 4 built-in animations you can use without writing any CSS.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Class</th><th>What it does</th><th>Use case</th></tr></thead>
+      <tbody>
+        <tr><td><code>animate-spin</code></td><td>Rotates continuously</td><td>Loading spinners</td></tr>
+        <tr><td><code>animate-ping</code></td><td>Pulses outward and fades</td><td>Notification badges</td></tr>
+        <tr><td><code>animate-pulse</code></td><td>Fades in and out</td><td>Skeleton loaders</td></tr>
+        <tr><td><code>animate-bounce</code></td><td>Bounces up and down</td><td>Scroll indicators</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-wrap"><div class="code-header"><span>All 4 Animations Demo</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-html">&lt;!-- Spinner --&gt;
+&lt;div class="animate-spin w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full"&gt;&lt;/div&gt;
+
+&lt;!-- Ping badge --&gt;
+&lt;div class="relative inline-flex"&gt;
+  &lt;div class="w-3 h-3 bg-red-500 rounded-full"&gt;&lt;/div&gt;
+  &lt;div class="animate-ping absolute w-3 h-3 bg-red-400 rounded-full"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Skeleton loader --&gt;
+&lt;div class="animate-pulse space-y-2"&gt;
+  &lt;div class="h-4 bg-gray-200 rounded w-3/4"&gt;&lt;/div&gt;
+  &lt;div class="h-4 bg-gray-200 rounded w-1/2"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bounce scroll indicator --&gt;
+&lt;div class="animate-bounce text-2xl"&gt;👇&lt;/div&gt;</code></pre></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CUSTOMIZATION -->
+  <div id="sec-customization" class="topic-section">
+    <div class="topic-badge">⚙️ Advanced</div>
+    <h1 class="page-title">Customization</h1>
+    <p class="lead">Extend Tailwind with your own colors, fonts, spacing, and more in <code>tailwind.config.js</code>.</p>
+
+    <div class="code-wrap"><div class="code-header"><span>tailwind.config.js — Custom Theme</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-js">module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50:  '#eff6ff',
+          500: '#2563eb',
+          900: '#1e3a8a',
+        },
+        codeware: '#e63946',
+      },
+      fontFamily: {
+        sora: ['Sora', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      spacing: {
+        '18': '4.5rem',
+        '128': '32rem',
+      },
+      borderRadius: {
+        '4xl': '2rem',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.5s ease-out',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: 0, transform: 'translateY(10px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
+      },
+    },
+  },
+}</code></pre></div>
+
+    <div class="success-card">✅ Once added, use your custom values like regular Tailwind: <code class="tag">bg-brand-500</code> <code class="tag">font-sora</code> <code class="tag">mt-18</code> <code class="tag">animate-fade-in</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- REACT + TAILWIND SETUP -->
+  <div id="sec-react-setup" class="topic-section">
+    <div class="topic-badge">⚛️ React + Tailwind</div>
+    <h1 class="page-title">React + Tailwind Setup</h1>
+    <p class="lead">Set up a React project with Tailwind CSS from scratch.</p>
+
+    <div class="code-wrap"><div class="code-header"><span>Terminal — Create React App + Tailwind</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-bash"># Option 1: Vite (recommended - faster!)
+npm create vite@latest my-app -- --template react
+cd my-app
+npm install
+
+# Install Tailwind
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p</code></pre></div>
+
+    <div class="code-wrap"><div class="code-header"><span>tailwind.config.js</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-js">/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: { extend: {} },
+  plugins: [],
+}</code></pre></div>
+
+    <div class="code-wrap"><div class="code-header"><span>src/index.css — Add directives</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre></div>
+
+    <div class="code-wrap"><div class="code-header"><span>App.jsx — Your first component</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-jsx">function App() {
+  return (
+    &lt;div className="min-h-screen bg-gray-50 flex items-center justify-center"&gt;
+      &lt;div className="bg-white rounded-2xl shadow-lg p-10 text-center max-w-md"&gt;
+        &lt;h1 className="text-3xl font-bold text-blue-600"&gt;Hello Tailwind! 🎉&lt;/h1&gt;
+        &lt;p className="text-gray-500 mt-3"&gt;
+          React + Tailwind CSS is running!
+        &lt;/p&gt;
+        &lt;button className="mt-6 bg-blue-500 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition"&gt;
+          Get Started
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+export default App</code></pre></div>
+
+    <div class="success-card">🎉 Run <code>npm run dev</code> and open <strong>http://localhost:5173</strong> — you'll see your app!</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- NAVBAR COMPONENT -->
+  <div id="sec-navbar" class="topic-section">
+    <div class="topic-badge">🧩 Components</div>
+    <h1 class="page-title">Building a Navigation Bar</h1>
+    <p class="lead">A professional, responsive navbar using React + Tailwind with mobile menu toggle.</p>
+
+    <div class="code-wrap"><div class="code-header"><span>Navbar.jsx — Complete Component</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-jsx">import { useState } from 'react'
+
+function Navbar() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    &lt;nav className="bg-white border-b border-gray-200 sticky top-0 z-50"&gt;
+      &lt;div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16"&gt;
+
+        {/* Logo */}
+        &lt;div className="flex items-center gap-2"&gt;
+          &lt;div className="w-8 h-8 bg-blue-600 rounded-lg"&gt;&lt;/div&gt;
+          &lt;span className="font-bold text-lg text-gray-900"&gt;Codeware IT&lt;/span&gt;
+        &lt;/div&gt;
+
+        {/* Desktop Links */}
+        &lt;div className="hidden md:flex items-center gap-6 text-sm font-medium"&gt;
+          &lt;a href="#" className="text-gray-600 hover:text-blue-600 transition"&gt;Home&lt;/a&gt;
+          &lt;a href="#" className="text-gray-600 hover:text-blue-600 transition"&gt;Courses&lt;/a&gt;
+          &lt;a href="#" className="text-gray-600 hover:text-blue-600 transition"&gt;About&lt;/a&gt;
+          &lt;a href="#" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"&gt;
+            Enroll Free
+          &lt;/a&gt;
+        &lt;/div&gt;
+
+        {/* Hamburger */}
+        &lt;button
+          className="md:hidden p-2 rounded-lg hover:bg-gray-100"
+          onClick={() =&gt; setIsOpen(!isOpen)}
+        &gt;
+          ☰
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      {/* Mobile Menu */}
+      {isOpen &amp;&amp; (
+        &lt;div className="md:hidden px-4 pb-4 space-y-2"&gt;
+          &lt;a href="#" className="block py-2 text-gray-600 hover:text-blue-600"&gt;Home&lt;/a&gt;
+          &lt;a href="#" className="block py-2 text-gray-600 hover:text-blue-600"&gt;Courses&lt;/a&gt;
+          &lt;a href="#" className="block py-2 text-gray-600 hover:text-blue-600"&gt;About&lt;/a&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/nav&gt;
+  )
+}
+
+export default Navbar</code></pre></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SEARCH BAR COMPONENT -->
+  <div id="sec-searchbar" class="topic-section">
+    <div class="topic-badge">🔍 Components</div>
+    <h1 class="page-title">Top Search Bar</h1>
+    <p class="lead">Build a beautiful search bar with icon and keyboard shortcut indicator.</p>
+
+    <div class="code-wrap"><div class="code-header"><span>SearchBar.jsx</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-jsx">import { useState } from 'react'
+
+function SearchBar() {
+  const [query, setQuery] = useState('')
+
+  return (
+    &lt;div className="relative w-full max-w-xl mx-auto"&gt;
+      {/* Icon */}
+      &lt;svg
+        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"
+        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+      &gt;
+        &lt;circle cx="11" cy="11" r="8"/&gt;
+        &lt;path d="m21 21-4.35-4.35"/&gt;
+      &lt;/svg&gt;
+
+      {/* Input */}
+      &lt;input
+        type="text"
+        value={query}
+        onChange={e =&gt; setQuery(e.target.value)}
+        placeholder="Search topics..."
+        className="
+          w-full pl-10 pr-16 py-3
+          bg-white border border-gray-200 rounded-xl
+          text-sm focus:outline-none focus:ring-2 focus:ring-blue-500
+          transition shadow-sm
+        "
+      /&gt;
+
+      {/* Shortcut badge */}
+      &lt;span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs
+        bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5 text-gray-400"
+      &gt;⌘K&lt;/span&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default SearchBar</code></pre></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SUBSCRIPTION SECTION -->
+  <div id="sec-subscription" class="topic-section">
+    <div class="topic-badge">📧 Components</div>
+    <h1 class="page-title">Subscription & Footer Section</h1>
+
+    <div class="code-wrap"><div class="code-header"><span>Footer.jsx — Complete Component</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code class="language-jsx">function Footer() {
+  return (
+    &lt;footer&gt;
+      {/* Newsletter */}
+      &lt;div className="bg-blue-600 py-16 px-4"&gt;
+        &lt;div className="max-w-xl mx-auto text-center"&gt;
+          &lt;h2 className="text-white text-3xl font-bold"&gt;Stay Updated! 🚀&lt;/h2&gt;
+          &lt;p className="text-blue-100 mt-2"&gt;Get new tutorials and tips directly in your inbox.&lt;/p&gt;
+          &lt;div className="mt-6 flex gap-2 max-w-sm mx-auto"&gt;
+            &lt;input
+              type="email"
+              placeholder="your@email.com"
+              className="flex-1 px-4 py-3 rounded-xl text-sm outline-none"
+            /&gt;
+            &lt;button className="bg-white text-blue-600 font-bold px-5 py-3 rounded-xl hover:bg-blue-50 transition"&gt;
+              Subscribe
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Footer */}
+      &lt;div className="bg-gray-900 text-white py-12 px-6"&gt;
+        &lt;div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8"&gt;
+          &lt;div&gt;
+            &lt;h3 className="font-bold text-lg mb-3"&gt;Codeware IT Pvt. Ltd.&lt;/h3&gt;
+            &lt;p className="text-gray-400 text-sm"&gt;Empowering developers in Dehradun and beyond.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;h3 className="font-bold mb-3"&gt;Links&lt;/h3&gt;
+            &lt;ul className="space-y-2 text-sm text-gray-400"&gt;
+              &lt;li&gt;&lt;a href="https://codewareit.in" className="hover:text-white"&gt;codewareit.in&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;a href="https://codewareit.com" className="hover:text-white"&gt;codewareit.com&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;h3 className="font-bold mb-3"&gt;Follow Us&lt;/h3&gt;
+            &lt;div className="flex gap-3"&gt;
+              &lt;a href="#" className="w-9 h-9 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-blue-600 transition"&gt;in&lt;/a&gt;
+              &lt;a href="#" className="w-9 h-9 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-pink-600 transition"&gt;ig&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div className="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-500"&gt;
+          © 2025 Codeware IT Pvt. Ltd. All rights reserved.
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  )
+}
+
+export default Footer</code></pre></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CHEAT SHEET -->
+  <div id="sec-cheatsheet" class="topic-section">
+    <div class="topic-badge">📄 Reference</div>
+    <h1 class="page-title">Tailwind CSS Cheat Sheet</h1>
+    <p class="lead">Your quick reference for the most used Tailwind utility classes.</p>
+
+    <h2 class="section-title">Layout</h2>
+    <div class="cheat-grid">
+      <div class="cheat-item"><div class="cheat-class">flex</div><div class="cheat-desc">Enable flexbox</div></div>
+      <div class="cheat-item"><div class="cheat-class">grid</div><div class="cheat-desc">Enable CSS Grid</div></div>
+      <div class="cheat-item"><div class="cheat-class">hidden</div><div class="cheat-desc">display: none</div></div>
+      <div class="cheat-item"><div class="cheat-class">block</div><div class="cheat-desc">display: block</div></div>
+      <div class="cheat-item"><div class="cheat-class">container</div><div class="cheat-desc">Responsive container</div></div>
+      <div class="cheat-item"><div class="cheat-class">overflow-hidden</div><div class="cheat-desc">Clip overflow content</div></div>
+    </div>
+
+    <h2 class="section-title">Spacing</h2>
+    <div class="cheat-grid">
+      <div class="cheat-item"><div class="cheat-class">p-4</div><div class="cheat-desc">padding: 1rem (16px)</div></div>
+      <div class="cheat-item"><div class="cheat-class">px-6 py-3</div><div class="cheat-desc">Horizontal / vertical</div></div>
+      <div class="cheat-item"><div class="cheat-class">m-auto</div><div class="cheat-desc">margin: auto</div></div>
+      <div class="cheat-item"><div class="cheat-class">mx-auto</div><div class="cheat-desc">Center horizontally</div></div>
+      <div class="cheat-item"><div class="cheat-class">mt-4</div><div class="cheat-desc">margin-top: 1rem</div></div>
+      <div class="cheat-item"><div class="cheat-class">gap-4</div><div class="cheat-desc">Gap between flex/grid items</div></div>
+    </div>
+
+    <h2 class="section-title">Colors</h2>
+    <div class="cheat-grid">
+      <div class="cheat-item"><div class="cheat-class">bg-blue-500</div><div class="cheat-desc">Background blue</div></div>
+      <div class="cheat-item"><div class="cheat-class">text-gray-600</div><div class="cheat-desc">Gray text</div></div>
+      <div class="cheat-item"><div class="cheat-class">border-red-300</div><div class="cheat-desc">Light red border</div></div>
+      <div class="cheat-item"><div class="cheat-class">text-white</div><div class="cheat-desc">White text</div></div>
+      <div class="cheat-item"><div class="cheat-class">bg-transparent</div><div class="cheat-desc">No background</div></div>
+      <div class="cheat-item"><div class="cheat-class">divide-y</div><div class="cheat-desc">Border between children</div></div>
+    </div>
+
+    <h2 class="section-title">Sizing</h2>
+    <div class="cheat-grid">
+      <div class="cheat-item"><div class="cheat-class">w-full</div><div class="cheat-desc">width: 100%</div></div>
+      <div class="cheat-item"><div class="cheat-class">h-screen</div><div class="cheat-desc">height: 100vh</div></div>
+      <div class="cheat-item"><div class="cheat-class">max-w-xl</div><div class="cheat-desc">max-width: 36rem</div></div>
+      <div class="cheat-item"><div class="cheat-class">min-h-0</div><div class="cheat-desc">min-height: 0</div></div>
+      <div class="cheat-item"><div class="cheat-class">w-1/2</div><div class="cheat-desc">50% width</div></div>
+      <div class="cheat-item"><div class="cheat-class">aspect-square</div><div class="cheat-desc">1:1 aspect ratio</div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- QUIZ -->
+  <div id="sec-quiz" class="topic-section">
+    <div class="topic-badge">🎯 Practice</div>
+    <h1 class="page-title">Practice Quiz</h1>
+    <p class="lead">Test your Tailwind CSS knowledge with these quick questions!</p>
+
+    <div class="quiz-item">
+      <div class="quiz-q">Q1. Which class makes an element a flex container?</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, true)">A) <code>flex</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">B) <code>display-flex</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">C) <code>flexbox</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">D) <code>flex-container</code></div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">Q2. Which breakpoint prefix targets tablets (768px+)?</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">A) <code>sm:</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, true)">B) <code>md:</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">C) <code>lg:</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">D) <code>tab:</code></div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">Q3. What does <code>truncate</code> do to text?</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">A) Makes it bold</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">B) Centers it</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, true)">C) Cuts overflow with "..."</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">D) Underlines it</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">Q4. Which animation class creates a loading spinner?</div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">A) <code>animate-pulse</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, true)">B) <code>animate-spin</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">C) <code>animate-ping</code></div>
+      <div class="quiz-opt" onclick="quizAnswer(this, false)">D) <code>animate-bounce</code></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FAQ -->
+  <div id="sec-faq" class="topic-section">
+    <div class="topic-badge">❓ FAQ</div>
+    <h1 class="page-title">Frequently Asked Questions</h1>
+
+    <details class="card" style="padding:0;margin-bottom:.5rem;"><summary>Is Tailwind hard to learn for beginners?</summary><div class="details-body body-text">Not at all! If you know basic HTML, you can start using Tailwind in minutes. The class names are intuitive — <code>text-xl</code> means large text, <code>bg-red-500</code> means red background. You'll memorize the common ones quickly.</div></details>
+    <details class="card" style="padding:0;margin-bottom:.5rem;"><summary>Does Tailwind make my CSS file huge?</summary><div class="details-body body-text">No! Tailwind's <strong>PurgeCSS</strong> (built into v3) automatically removes unused classes when you build for production. Your final CSS file is typically under 10KB.</div></details>
+    <details class="card" style="padding:0;margin-bottom:.5rem;"><summary>Can I use Tailwind with React?</summary><div class="details-body body-text">Absolutely! Tailwind works perfectly with React. Just use <code>className</code> instead of <code>class</code>. It's one of the most popular React + Tailwind combinations in the industry.</div></details>
+    <details class="card" style="padding:0;margin-bottom:.5rem;"><summary>Should I use Bootstrap or Tailwind?</summary><div class="details-body body-text">For learning and custom designs → Tailwind. For quick prototypes with pre-built components → Bootstrap. Most modern companies prefer Tailwind for its flexibility.</div></details>
+    <details class="card" style="padding:0;"><summary>Where can I practice Tailwind online?</summary><div class="details-body body-text">Try <strong>play.tailwindcss.com</strong> — it's Tailwind's official online playground. No setup needed!</div></details>
+  </div>
+
+</main>
+
+<!-- Back to Top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- Footer -->
+<footer style="background:#0f172a;color:#94a3b8;text-align:center;padding:2.5rem 1rem;margin-left:280px;">
+  <div style="display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+    <a href="https://codewareit.in" target="_blank" style="color:#60a5fa;text-decoration:none;font-weight:600;font-size:.9rem;">codewareit.in</a>
+    <a href="https://codewareit.com" target="_blank" style="color:#60a5fa;text-decoration:none;font-weight:600;font-size:.9rem;">codewareit.com</a>
+  </div>
+  <div style="font-size:.8rem;">Made with ❤️ by <strong style="color:#e2e8f0;">Codeware IT Pvt. Ltd.</strong> · Dehradun, Uttarakhand</div>
+  <div style="font-size:.75rem;margin-top:.5rem;">© 2025 All rights reserved.</div>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────
+const TOPICS = [
+  { id:'sec-home', label:'🏠 Home', cat:'Getting Started' },
+  { id:'sec-intro', label:'📘 Introduction & Setup', cat:'Getting Started' },
+  { id:'sec-width-height', label:'📐 Width & Height', cat:'Fundamentals' },
+  { id:'sec-flexbox', label:'📦 Flexbox', cat:'Fundamentals' },
+  { id:'sec-grid', label:'🔲 Grid System', cat:'Fundamentals' },
+  { id:'sec-typography', label:'✍️ Typography', cat:'Fundamentals' },
+  { id:'sec-hover', label:'🖱️ Hover & Transitions', cat:'Interactivity' },
+  { id:'sec-animations', label:'✨ Animations', cat:'Interactivity' },
+  { id:'sec-responsive', label:'📱 Responsive Design', cat:'Interactivity' },
+  { id:'sec-customization', label:'⚙️ Customization', cat:'Advanced' },
+  { id:'sec-react-setup', label:'⚛️ React + Tailwind Setup', cat:'React Projects' },
+  { id:'sec-navbar', label:'🧭 Navigation Bar', cat:'React Projects' },
+  { id:'sec-searchbar', label:'🔍 Search Bar', cat:'React Projects' },
+  { id:'sec-subscription', label:'📧 Subscription & Footer', cat:'React Projects' },
+  { id:'sec-cheatsheet', label:'📄 Cheat Sheet', cat:'Reference' },
+  { id:'sec-quiz', label:'🎯 Practice Quiz', cat:'Reference' },
+  { id:'sec-faq', label:'❓ FAQ', cat:'Reference' },
+];
+
+const TOTAL = TOPICS.length;
+let visitedSections = new Set();
+
+// ─── BUILD SIDEBAR ───────────────────────────────────────
+function buildSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  let lastCat = '';
+  TOPICS.forEach(t => {
+    if (t.cat !== lastCat) {
+      const cat = document.createElement('div');
+      cat.className = 'nav-cat';
+      cat.textContent = t.cat;
+      nav.appendChild(cat);
+      lastCat = t.cat;
+    }
+    const btn = document.createElement('button');
+    btn.className = 'nav-item';
+    btn.id = 'nav-' + t.id;
+    btn.innerHTML = `<span class="dot"></span>${t.label}`;
+    btn.onclick = () => scrollToTopic(t.id);
+    nav.appendChild(btn);
+  });
+}
+
+function scrollToTopic(id) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (window.innerWidth < 900) toggleSidebar(false);
+}
+
+// ─── SCROLL LOGIC ────────────────────────────────────────
+function onScroll() {
+  const scrollY = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (scrollY / docH) * 100 : 0;
+  document.getElementById('scroll-progress').style.width = pct + '%';
+  document.getElementById('read-progress').textContent = Math.round(pct) + '%';
+
+  // Back to top
+  const bt = document.getElementById('back-top');
+  if (scrollY > 300) bt.classList.add('show'); else bt.classList.remove('show');
+
+  // Active section
+  let active = TOPICS[0].id;
+  TOPICS.forEach(t => {
+    const el = document.getElementById(t.id);
+    if (el && el.getBoundingClientRect().top < 120) {
+      active = t.id;
+      visitedSections.add(t.id);
+    }
+  });
+
+  // Highlight active
+  TOPICS.forEach(t => {
+    const btn = document.getElementById('nav-' + t.id);
+    if (btn) btn.classList.toggle('active', t.id === active);
+  });
+
+  // Progress
+  const done = visitedSections.size;
+  document.getElementById('sidebar-progress-bar').style.width = (done / TOTAL * 100) + '%';
+  document.getElementById('sidebar-progress-txt').textContent = done + ' / ' + TOTAL + ' topics';
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// ─── DARK MODE ────────────────────────────────────────────
+let dark = false;
+function toggleDark() {
+  dark = !dark;
+  document.body.classList.toggle('dark', dark);
+  document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+  // Update hljs theme
+  const link = document.getElementById('hljs-theme');
+  link.href = dark
+    ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css'
+    : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css';
+  // Footer margin
+  document.querySelector('footer').style.marginLeft = window.innerWidth < 900 ? '0' : '280px';
+}
+
+// ─── SIDEBAR MOBILE ───────────────────────────────────────
+function toggleSidebar(force) {
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('sidebar-overlay');
+  const open = force !== undefined ? force : !s.classList.contains('open');
+  s.classList.toggle('open', open);
+  o.classList.toggle('show', open);
+}
+
+// ─── COPY CODE ────────────────────────────────────────────
+function copyCode(btn) {
+  const code = btn.closest('.code-wrap').querySelector('code');
+  navigator.clipboard.writeText(code.innerText).then(() => {
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => btn.innerHTML = '📋 Copy', 2000);
+  });
+}
+
+// ─── SEARCH ───────────────────────────────────────────────
+function doSearch(q) {
+  const box = document.getElementById('search-results');
+  if (!q || q.length < 2) { box.style.display = 'none'; return; }
+  q = q.toLowerCase();
+  const matches = TOPICS.filter(t => t.label.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q));
+  if (!matches.length) { box.style.display = 'none'; return; }
+  box.innerHTML = matches.map(t =>
+    `<div onclick="scrollToTopic('${t.id}');document.getElementById('search-input').value='';document.getElementById('search-results').style.display='none';"
+      style="padding:.65rem 1rem;cursor:pointer;font-size:.83rem;border-bottom:1px solid var(--border);"
+      onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background=''"
+    ><strong>${t.label}</strong> <span style="font-size:.7rem;color:var(--text-muted);">${t.cat}</span></div>`
+  ).join('');
+  box.style.display = 'block';
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#search-input') && !e.target.closest('#search-results')) {
+    document.getElementById('search-results').style.display = 'none';
+  }
+});
+
+// ─── QUIZ ─────────────────────────────────────────────────
+function quizAnswer(el, correct) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.classList.remove('correct','wrong');
+    opt.style.pointerEvents = 'none';
+  });
+  el.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    parent.querySelectorAll('.quiz-opt').forEach((opt, i) => {
+      if (opt.onclick.toString().includes('true')) opt.classList.add('correct');
+    });
+  }
+}
+
+// ─── HIGHLIGHT.JS ─────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  hljs.highlightAll();
+  buildSidebar();
+  onScroll();
+  // Show "by Codeware" on larger screens
+  document.getElementById('by-codeware').style.display = window.innerWidth > 640 ? 'inline-block' : 'none';
+  // Mobile menu btn
+  const btn = document.getElementById('menu-btn');
+  if (window.innerWidth < 900) btn.style.display = 'flex';
+  // Footer margin
+  document.querySelector('footer').style.marginLeft = window.innerWidth < 900 ? '0' : '280px';
+});
+
+window.addEventListener('resize', () => {
+  document.querySelector('footer').style.marginLeft = window.innerWidth < 900 ? '0' : '280px';
+  document.getElementById('menu-btn').style.display = window.innerWidth < 900 ? 'flex' : 'none';
+});
+</script>
+</body>
+</html>

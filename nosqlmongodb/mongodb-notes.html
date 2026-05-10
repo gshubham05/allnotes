@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MongoDB Notes – Beginner Friendly</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ['Lora', 'serif'],
+        body: ['Nunito', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      colors: {
+        leaf: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534' },
+        amber: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+        rose: { 50: '#fff1f2', 100: '#ffe4e6', 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48' },
+        slate: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a' },
+        mongo: { DEFAULT: '#00ED64', dark: '#001E2B', mid: '#023430' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fafaf8;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Lora', serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #475569;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+  }
+
+  .nav-link:hover {
+    background: #f0fdf4;
+    color: #16a34a;
+  }
+
+  .nav-link.active {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .section {
+    scroll-margin-top: 20px;
+  }
+
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+  }
+
+  .code-block .code-header {
+    background: #1e293b;
+    padding: 8px 16px;
+    font-size: 11px;
+    color: #64748b;
+    font-family: 'Nunito';
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .code-block pre {
+    margin: 0;
+    padding: 16px;
+    font-size: 13px;
+    overflow-x: auto;
+  }
+
+  .code-block code {
+    background: transparent !important;
+    color: #e2e8f0;
+  }
+
+  .hljs {
+    background: transparent !important;
+  }
+
+  .tip-box,
+  .warn-box,
+  .error-box,
+  .info-box {
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+
+  .tip-box {
+    background: #f0fdf4;
+    border-left: 4px solid #22c55e;
+  }
+
+  .warn-box {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+  }
+
+  .error-box {
+    background: #fff1f2;
+    border-left: 4px solid #f43f5e;
+  }
+
+  .info-box {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+  }
+
+  .topic-tag {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-family: 'Nunito';
+    letter-spacing: 0.5px;
+  }
+
+  .example-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 14px 0;
+  }
+
+  .example-header {
+    background: #f8fafc;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Nunito';
+  }
+
+  .example-body {
+    padding: 14px 16px;
+  }
+
+  .interview-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #fafaf8 100%);
+    border: 1.5px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+
+  .practice-card {
+    background: #fffbeb;
+    border: 1.5px dashed #fbbf24;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+
+  .analogy-box {
+    background: linear-gradient(135deg, #fef3c7, #fde68a20);
+    border: 1.5px solid #fde68a;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  th {
+    background: #001E2B;
+    color: #00ED64;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Nunito';
+    font-weight: 700;
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  tr:hover td {
+    background: #f0fdf4;
+  }
+
+  .diagram {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    color: #334155;
+    line-height: 1.7;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    background: #22c55e;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+    font-family: 'Nunito';
+  }
+
+  .toc-section {
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 12px 4px;
+    font-family: 'Nunito';
+  }
+
+  .output-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
+
+  .output-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #16a34a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 2px dashed #e2e8f0;
+    margin: 32px 0;
+  }
+
+  .mongo-header {
+    background: linear-gradient(135deg, #001E2B 0%, #023430 60%, #00362b 100%);
+  }
+
+  footer {
+    margin-top: 40px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+  }
+
+  footer p {
+    text-align: center;
+    padding: 8px;
+  }
+
+  footer a {
+    color: #15803d;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    color: #16a34a;
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 768px) {
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .flex.max-w-6xl.mx-auto {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    .flex-1 {
+      width: 100%;
+      padding: 20px 14px;
+    }
+
+    h1 {
+      font-size: 28px !important;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 24px !important;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 19px !important;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .code-block pre {
+      font-size: 12px;
+      padding: 14px;
+    }
+
+    .diagram {
+      font-size: 11px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    .mongo-header {
+      padding: 28px 18px;
+    }
+
+    .mongo-header p {
+      font-size: 13px;
+    }
+
+    .example-card,
+    .interview-card,
+    .practice-card,
+    .analogy-box,
+    .tip-box,
+    .warn-box,
+    .error-box,
+    .info-box {
+      padding: 14px;
+    }
+
+    .badge {
+      font-size: 11px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+
+    img,
+    pre,
+    code,
+    table,
+    .diagram {
+      max-width: 100%;
+    }
+
+    footer p {
+      font-size: 12px;
+    }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- TOP HEADER -->
+<div class="mongo-header text-white px-6 py-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-center gap-3 mb-3">
+      <div style="width:42px;height:42px;background:#00ED64;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:22px;">🍃</span>
+      </div>
+      <div>
+        <div class="text-xs font-bold tracking-widest" style="color:#00ED64;font-family:'Nunito';">COMPLETE NOTES</div>
+        <h1 class="text-3xl font-bold" style="font-family:'Lora',serif;color:white;">MongoDB — From Zero to Hero</h1>
+      </div>
+    </div>
+    <p style="color:#94a3b8;font-family:'Nunito';font-size:14px;max-width:560px;">The friendliest MongoDB guide ever written. Perfect for school students, beginners & anyone who finds databases scary. 🎓</p>
+    <div class="flex gap-3 mt-4 flex-wrap">
+      <span class="badge" style="background:#00ED6415;border-color:#00ED6440;color:#00ED64;">🟢 Beginner Friendly</span>
+      <span class="badge" style="background:#00ED6415;border-color:#00ED6440;color:#00ED64;">📚 Examples Included</span>
+      <span class="badge" style="background:#00ED6415;border-color:#00ED6440;color:#00ED64;">🎯 Interview Q&amp;A</span>
+      <span class="badge" style="background:#00ED6415;border-color:#00ED6440;color:#00ED64;">💡 Mini Projects</span>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="flex max-w-6xl mx-auto">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar w-56 flex-shrink-0 border-r border-slate-200 py-6 px-2 bg-white">
+    <div class="toc-section">Contents</div>
+    <a class="nav-link" onclick="scrollTo('s1')">1. Intro to MongoDB</a>
+    <a class="nav-link" onclick="scrollTo('s2')">2. What is NoSQL</a>
+    <a class="nav-link" onclick="scrollTo('s3')">3. SQL vs MongoDB</a>
+    <a class="nav-link" onclick="scrollTo('s4')">4. Installation</a>
+    <a class="nav-link" onclick="scrollTo('s5')">5. MongoDB Compass</a>
+    <a class="nav-link" onclick="scrollTo('s6')">6. DB, Collection, Document</a>
+    <div class="toc-section mt-2">CRUD</div>
+    <a class="nav-link" onclick="scrollTo('s7')">7. Insert</a>
+    <a class="nav-link" onclick="scrollTo('s8')">8. Find</a>
+    <a class="nav-link" onclick="scrollTo('s9')">9. Update</a>
+    <a class="nav-link" onclick="scrollTo('s10')">10. Delete</a>
+    <div class="toc-section mt-2">Advanced</div>
+    <a class="nav-link" onclick="scrollTo('s11')">11. Query Operators</a>
+    <a class="nav-link" onclick="scrollTo('s12')">12. Sort & Limit</a>
+    <a class="nav-link" onclick="scrollTo('s13')">13. Schema & Validation</a>
+    <a class="nav-link" onclick="scrollTo('s14')">14. Relationships</a>
+    <a class="nav-link" onclick="scrollTo('s15')">15. Mongoose</a>
+    <a class="nav-link" onclick="scrollTo('s16')">16. MongoDB + Node.js</a>
+    <a class="nav-link" onclick="scrollTo('s17')">17. Real-world Examples</a>
+    <a class="nav-link" onclick="scrollTo('s18')">18. Mini Project</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 py-8 px-6 max-w-4xl">
+
+    <!-- ======================== SECTION 1 ======================== -->
+    <div class="section" id="s1">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🌱</span>
+        <div>
+          <span class="topic-tag">Section 1</span>
+          <h2 class="text-2xl font-bold mt-1">Introduction to MongoDB</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">🏪 Real-life Analogy</p>
+        <p class="text-sm text-slate-700">Think of MongoDB like a <strong>big filing cabinet</strong> in an office. Instead of keeping papers in strict rows & columns (like Excel), you keep documents (like folders) that can have different information in each one. Some folders might have 3 pages, some might have 10 — and that's totally fine!</p>
+      </div>
+
+      <p class="text-slate-700 leading-relaxed mb-4">MongoDB is a <strong>database</strong> — a place where we store data (information). It was created in 2007 by a company called <strong>10gen</strong> (now called MongoDB Inc.). The name "MongoDB" comes from the word <em>"humongous"</em> — meaning very very big! 🐘</p>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-1">✅ What MongoDB Does</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Stores data in a format called <strong>JSON</strong> (looks like a dictionary)</li>
+          <li>Very fast and easy to use</li>
+          <li>Used by big companies: Google, Facebook, eBay, Adobe</li>
+          <li>Free and open source</li>
+          <li>Works perfectly with Node.js (JavaScript backend)</li>
+        </ul>
+      </div>
+
+      <h3 class="font-bold text-lg mt-5 mb-3">🔑 Key Features of MongoDB</h3>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="border border-slate-200 rounded-xl p-3 bg-white">
+          <div class="text-xl mb-1">📄</div>
+          <div class="font-bold text-sm">Document-Based</div>
+          <div class="text-xs text-slate-500">Stores data as JSON-like documents</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-3 bg-white">
+          <div class="text-xl mb-1">⚡</div>
+          <div class="font-bold text-sm">Very Fast</div>
+          <div class="text-xs text-slate-500">Can handle millions of records easily</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-3 bg-white">
+          <div class="text-xl mb-1">🔓</div>
+          <div class="font-bold text-sm">Schema-less</div>
+          <div class="text-xs text-slate-500">No fixed structure required</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-3 bg-white">
+          <div class="text-xl mb-1">🌐</div>
+          <div class="font-bold text-sm">Scalable</div>
+          <div class="text-xs text-slate-500">Grows with your application</div>
+        </div>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Introduction</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is MongoDB?</div><div class="interview-a">MongoDB is a NoSQL database that stores data in JSON-like documents instead of rows and columns.</div></div>
+          <div><div class="interview-q">Q2. Why is it called MongoDB?</div><div class="interview-a">It comes from "humongous," meaning extremely large — because it can store a huge amount of data.</div></div>
+          <div><div class="interview-q">Q3. Name 3 companies using MongoDB.</div><div class="interview-a">Google, Facebook, and Adobe use MongoDB in their systems.</div></div>
+          <div><div class="interview-q">Q4. What language does MongoDB use to store data?</div><div class="interview-a">MongoDB uses BSON (Binary JSON) internally, but we interact with it using JSON format.</div></div>
+        </div>
+      </div>
+
+      <div class="practice-card">
+        <p class="font-bold text-amber-700 mb-2">📝 Mini Practice Task</p>
+        <p class="text-sm text-slate-700">Think of 3 real-life apps on your phone (e.g., Zomato, Instagram, WhatsApp). Write down what kind of data each app would need to store in a database.</p>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 2 ======================== -->
+    <div class="section" id="s2">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🗄️</span>
+        <div>
+          <span class="topic-tag">Section 2</span>
+          <h2 class="text-2xl font-bold mt-1">What is NoSQL?</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">📦 Analogy</p>
+        <p class="text-sm text-slate-700"><strong>SQL Database</strong> = A school register. Every student must have: Name, Roll No, Class, Marks. All columns are fixed.<br/><br/><strong>NoSQL Database</strong> = A WhatsApp chat. One message has text, another has a photo, another has a video + caption. Each message can be different!</p>
+      </div>
+
+      <p class="text-slate-700 leading-relaxed mb-4"><strong>NoSQL</strong> stands for <em>"Not Only SQL"</em>. It's a type of database that does <strong>NOT use tables, rows, and columns</strong> like traditional databases (MySQL, PostgreSQL).</p>
+
+      <h3 class="font-bold text-lg mb-3">📊 Types of NoSQL Databases</h3>
+      <table class="mb-4 rounded-xl overflow-hidden">
+        <thead><tr><th>Type</th><th>Example</th><th>Stores data as...</th></tr></thead>
+        <tbody>
+          <tr><td>📄 Document Store</td><td>MongoDB</td><td>JSON Documents</td></tr>
+          <tr><td>🔑 Key-Value Store</td><td>Redis</td><td>Key → Value pairs</td></tr>
+          <tr><td>📊 Column-Family</td><td>Cassandra</td><td>Columns grouped together</td></tr>
+          <tr><td>🕸️ Graph DB</td><td>Neo4j</td><td>Nodes &amp; Edges (like a map)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="font-bold text-lg mb-3">✅ When to Use NoSQL?</h3>
+      <ul class="text-slate-700 space-y-2 mb-4 list-none">
+        <li class="flex gap-2"><span>📌</span> When your data doesn't have a fixed structure</li>
+        <li class="flex gap-2"><span>📌</span> When you need to store large amounts of data quickly</li>
+        <li class="flex gap-2"><span>📌</span> When data changes frequently (like social media posts)</li>
+        <li class="flex gap-2"><span>📌</span> When building apps with Node.js or Python</li>
+      </ul>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — NoSQL</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What does NoSQL mean?</div><div class="interview-a">NoSQL means "Not Only SQL" — databases that don't use traditional table-based storage.</div></div>
+          <div><div class="interview-q">Q2. Name 4 types of NoSQL databases.</div><div class="interview-a">Document Store, Key-Value Store, Column-Family Store, and Graph Database.</div></div>
+          <div><div class="interview-q">Q3. Is MongoDB SQL or NoSQL?</div><div class="interview-a">MongoDB is a NoSQL database — specifically a Document Store.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 3 ======================== -->
+    <div class="section" id="s3">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">⚖️</span>
+        <div>
+          <span class="topic-tag">Section 3</span>
+          <h2 class="text-2xl font-bold mt-1">SQL vs MongoDB — Side by Side</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed">Let's compare a <strong>traditional SQL database (like MySQL)</strong> with <strong>MongoDB</strong> so you can see the difference clearly.</p>
+
+      <table class="mb-5 rounded-xl overflow-hidden">
+        <thead><tr><th>Concept</th><th>SQL (MySQL)</th><th>MongoDB</th></tr></thead>
+        <tbody>
+          <tr><td>📦 Data Container</td><td>Database</td><td>Database</td></tr>
+          <tr><td>📁 Group of Data</td><td>Table</td><td>Collection</td></tr>
+          <tr><td>📄 Single Entry</td><td>Row / Record</td><td>Document</td></tr>
+          <tr><td>🏷️ Column Name</td><td>Column / Field</td><td>Field / Key</td></tr>
+          <tr><td>🔗 Relationships</td><td>JOIN tables</td><td>Embedded docs / $lookup</td></tr>
+          <tr><td>📐 Schema</td><td>Fixed (strict)</td><td>Flexible (optional)</td></tr>
+          <tr><td>🌐 Query Language</td><td>SQL</td><td>MongoDB Query Language (MQL)</td></tr>
+          <tr><td>🔑 Unique ID</td><td>PRIMARY KEY (id)</td><td>_id (ObjectId)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="diagram mb-4">
+SQL Table (Students):
++----+--------+-----+-------+
+| id | name   | age | grade |
++----+--------+-----+-------+
+|  1 | Rahul  | 18  | A     |
+|  2 | Priya  | 17  | B     |
++----+--------+-----+-------+
+
+MongoDB Collection (students):
+[
+  { _id: ObjectId("..."), name: "Rahul", age: 18, grade: "A" },
+  { _id: ObjectId("..."), name: "Priya", age: 17, grade: "B" }
+]
+      </div>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-1">🧠 Simple Rule to Remember</p>
+        <p class="text-sm text-slate-700">SQL: <strong>Table → Row → Column</strong><br/>MongoDB: <strong>Collection → Document → Field</strong></p>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — SQL vs MongoDB</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is equivalent to a "Table" in MongoDB?</div><div class="interview-a">In MongoDB, a "Collection" is the equivalent of a "Table" in SQL.</div></div>
+          <div><div class="interview-q">Q2. What is the equivalent of a "Row" in MongoDB?</div><div class="interview-a">A "Document" in MongoDB is equivalent to a "Row" in SQL.</div></div>
+          <div><div class="interview-q">Q3. Does MongoDB support JOIN operations like SQL?</div><div class="interview-a">MongoDB doesn't have traditional JOINs, but uses $lookup aggregation or embedded documents for relationships.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 4 ======================== -->
+    <div class="section" id="s4">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">⬇️</span>
+        <div>
+          <span class="topic-tag">Section 4</span>
+          <h2 class="text-2xl font-bold mt-1">MongoDB Installation Steps</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4">Let's install MongoDB on your computer step by step. Don't worry — it's easier than installing a game! 🎮</p>
+
+      <h3 class="font-bold text-lg mb-3">🪟 Windows Installation</h3>
+      <div class="space-y-3 mb-5">
+        <div class="flex gap-3 items-start"><div class="step-num">1</div><div class="text-sm text-slate-700">Go to <strong>mongodb.com/try/download/community</strong></div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">2</div><div class="text-sm text-slate-700">Select: <strong>Version → Current</strong>, OS → Windows, Package → MSI</div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">3</div><div class="text-sm text-slate-700">Click Download and run the <strong>.msi</strong> file</div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">4</div><div class="text-sm text-slate-700">During install: check ✅ <em>"Install MongoDB as a Service"</em></div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">5</div><div class="text-sm text-slate-700">Also install <strong>MongoDB Compass</strong> (the GUI tool) — check the box</div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">6</div><div class="text-sm text-slate-700">Click <strong>Install</strong> and wait. Done! ✅</div></div>
+      </div>
+
+      <h3 class="font-bold text-lg mb-3">🍎 Mac Installation (using Homebrew)</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Terminal</div>
+        <pre><code class="language-bash"># Step 1: Install Homebrew (if not installed)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Step 2: Add MongoDB tap
+brew tap mongodb/brew
+
+# Step 3: Install MongoDB
+brew install mongodb-community
+
+# Step 4: Start MongoDB
+brew services start mongodb-community
+
+# Step 5: Open MongoDB shell
+mongosh</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-3">🐧 Linux (Ubuntu)</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Terminal</div>
+        <pre><code class="language-bash"># Update system
+sudo apt-get update
+
+# Install MongoDB
+sudo apt-get install -y mongodb
+
+# Start MongoDB
+sudo systemctl start mongodb
+
+# Check if running
+sudo systemctl status mongodb</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-3">✅ Verify Installation</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Terminal / Command Prompt</div>
+        <pre><code class="language-bash">mongosh
+# You should see MongoDB shell open — looks like this:
+# Current Mongosh Log ID: ...
+# Connecting to: mongodb://127.0.0.1:27017
+# test></code></pre>
+      </div>
+
+      <div class="output-box"><div class="output-label">✅ Expected Output</div><p class="text-sm text-slate-700">If you see <code class="bg-green-100 text-green-800 px-1 rounded">test&gt;</code> prompt, MongoDB is working perfectly! 🎉</p></div>
+
+      <div class="warn-box mt-3">
+        <p class="font-bold text-amber-700 mb-1">⚠️ Common Mistakes</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Not adding MongoDB to PATH (you won't be able to type <code>mongosh</code>)</li>
+          <li>MongoDB service not running — start it with <code>net start MongoDB</code> (Windows)</li>
+          <li>Port 27017 blocked by firewall</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 5 ======================== -->
+    <div class="section" id="s5">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🧭</span>
+        <div>
+          <span class="topic-tag">Section 5</span>
+          <h2 class="text-2xl font-bold mt-1">MongoDB Compass — The Visual Tool</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">🎮 Analogy</p>
+        <p class="text-sm text-slate-700">If MongoDB is like a huge warehouse full of boxes, then <strong>MongoDB Compass</strong> is like a <em>forklift + camera system</em> that lets you see inside every box without typing any commands. You can click and see data visually!</p>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed"><strong>MongoDB Compass</strong> is a free GUI (Graphical User Interface) tool for MongoDB. Instead of typing commands in the terminal, you can click, drag, and view your data visually.</p>
+
+      <h3 class="font-bold text-lg mb-3">🔧 How to Connect Compass</h3>
+      <div class="space-y-3 mb-4">
+        <div class="flex gap-3 items-start"><div class="step-num">1</div><div class="text-sm text-slate-700">Open MongoDB Compass</div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">2</div><div class="text-sm text-slate-700">In the connection string box, type: <code class="bg-slate-100 px-2 py-0.5 rounded text-green-700">mongodb://localhost:27017</code></div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">3</div><div class="text-sm text-slate-700">Click <strong>Connect</strong></div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">4</div><div class="text-sm text-slate-700">You'll see all your databases in the sidebar</div></div>
+        <div class="flex gap-3 items-start"><div class="step-num">5</div><div class="text-sm text-slate-700">Click any database → Collection → see documents!</div></div>
+      </div>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-1">🌟 What You Can Do in Compass</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>View all databases and collections</li>
+          <li>Add, edit, delete documents with clicks</li>
+          <li>Run queries visually (no typing needed)</li>
+          <li>See charts and statistics about your data</li>
+          <li>Export data to JSON or CSV</li>
+        </ul>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Compass</p>
+        <div class="space-y-2">
+          <div><div class="interview-q">Q1. What is MongoDB Compass?</div><div class="interview-a">MongoDB Compass is a GUI tool that lets you visually interact with your MongoDB database without writing commands.</div></div>
+          <div><div class="interview-q">Q2. What is the default connection string for local MongoDB?</div><div class="interview-a"><code>mongodb://localhost:27017</code></div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 6 ======================== -->
+    <div class="section" id="s6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🏗️</span>
+        <div>
+          <span class="topic-tag">Section 6</span>
+          <h2 class="text-2xl font-bold mt-1">Database, Collection & Document</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">🏫 School Analogy</p>
+        <p class="text-sm text-slate-700">
+          🏫 <strong>School = Database</strong> (the whole building)<br/>
+          📚 <strong>Class = Collection</strong> (a group of similar things)<br/>
+          👤 <strong>Student = Document</strong> (one individual entry)
+        </p>
+      </div>
+
+      <div class="diagram mb-4">
+MongoDB
+└── 📦 Database: "school"
+    ├── 📁 Collection: "students"
+    │   ├── 📄 Document: { name: "Rahul", age: 18, grade: "A" }
+    │   ├── 📄 Document: { name: "Priya", age: 17, grade: "B" }
+    │   └── 📄 Document: { name: "Amit", age: 19, subjects: ["Math","Science"] }
+    └── 📁 Collection: "teachers"
+        ├── 📄 Document: { name: "Mr. Sharma", subject: "Math" }
+        └── 📄 Document: { name: "Mrs. Gupta", subject: "English" }
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">📦 Database</h3>
+      <p class="text-slate-700 text-sm mb-3">A <strong>Database</strong> is the top-level container. Like a school building that holds everything inside it.</p>
+      <div class="code-block">
+        <div class="code-header">🖥️ mongosh</div>
+        <pre><code class="language-javascript">// Show all databases
+show dbs
+
+// Create or switch to a database
+use school
+
+// Check current database
+db</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">📁 Collection</h3>
+      <p class="text-slate-700 text-sm mb-3">A <strong>Collection</strong> is a group of related documents. Like a class in school — all students are in one class.</p>
+      <div class="code-block">
+        <div class="code-header">🖥️ mongosh</div>
+        <pre><code class="language-javascript">// Show all collections in current db
+show collections
+
+// Create a collection manually
+db.createCollection("students")
+
+// Collections are also created automatically when you insert data</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">📄 Document</h3>
+      <p class="text-slate-700 text-sm mb-3">A <strong>Document</strong> is one single record. It looks like a JSON object with key-value pairs.</p>
+      <div class="code-block">
+        <div class="code-header">📄 Sample Document</div>
+        <pre><code class="language-json">{
+  "_id": ObjectId("64c7a9b5e23d4f1a2b3c4d5e"),
+  "name": "Rahul Kumar",
+  "age": 18,
+  "grade": "A",
+  "subjects": ["Math", "Science", "English"],
+  "address": {
+    "city": "Delhi",
+    "pincode": "110001"
+  }
+}</code></pre>
+      </div>
+
+      <div class="info-box">
+        <p class="font-bold text-blue-700 mb-1">ℹ️ What is _id?</p>
+        <p class="text-sm text-slate-700">Every document in MongoDB automatically gets a unique <code>_id</code> field. It's like a roll number — no two documents have the same <code>_id</code>. You don't need to create it yourself!</p>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is a Collection in MongoDB?</div><div class="interview-a">A Collection is a group of related documents, similar to a Table in SQL.</div></div>
+          <div><div class="interview-q">Q2. What is _id in MongoDB?</div><div class="interview-a">_id is a unique identifier automatically assigned to every document. It is of type ObjectId by default.</div></div>
+          <div><div class="interview-q">Q3. Can two documents in the same collection have different fields?</div><div class="interview-a">Yes! MongoDB is schema-less, so each document can have different fields.</div></div>
+          <div><div class="interview-q">Q4. How do you switch to a database in mongosh?</div><div class="interview-a">Using the command: <code>use databaseName</code></div></div>
+        </div>
+      </div>
+
+      <div class="practice-card">
+        <p class="font-bold text-amber-700 mb-2">📝 Practice Task</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Open mongosh and type <code>show dbs</code></li>
+          <li>Create a database called <code>myshop</code></li>
+          <li>Create a collection called <code>products</code></li>
+          <li>Draw a diagram of your database structure</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 7 — INSERT ======================== -->
+    <div class="section" id="s7">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">➕</span>
+        <div>
+          <span class="topic-tag">CRUD — Create</span>
+          <h2 class="text-2xl font-bold mt-1">Insert — Adding Data</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed">Inserting data means <strong>adding new documents</strong> to a collection. MongoDB gives us two main ways to insert:</p>
+
+      <div class="grid grid-cols-2 gap-4 mb-5">
+        <div class="border-2 border-green-200 rounded-xl p-4 bg-green-50">
+          <div class="font-bold text-green-700 mb-1">insertOne()</div>
+          <div class="text-sm text-slate-600">Add ONE document at a time</div>
+        </div>
+        <div class="border-2 border-blue-200 rounded-xl p-4 bg-blue-50">
+          <div class="font-bold text-blue-700 mb-1">insertMany()</div>
+          <div class="text-sm text-slate-600">Add MULTIPLE documents at once</div>
+        </div>
+      </div>
+
+      <!-- insertOne -->
+      <h3 class="font-bold text-lg mb-2">📌 insertOne()</h3>
+      <p class="text-sm text-slate-600 mb-2"><strong>Definition:</strong> Adds exactly one document into a collection.</p>
+      <p class="text-sm text-slate-600 mb-3"><strong>Syntax:</strong> <code class="bg-slate-100 px-2 py-0.5 rounded text-green-700">db.collectionName.insertOne({ key: value })</code></p>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example 1 — Easy</div>
+        <div class="example-body">
+          <div class="code-block"><div class="code-header">🖥️ mongosh</div><pre><code class="language-javascript">db.students.insertOne({ name: "Rahul", age: 18 })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2 space-y-1">
+            <p>• <code>students</code> → collection name</p>
+            <p>• <code>name</code> → field (like a column name)</p>
+            <p>• <code>"Rahul"</code> → value of name field</p>
+            <p>• <code>age</code> → another field</p>
+            <p>• <code>18</code> → value of age</p>
+          </div>
+          <div class="output-box mt-2"><div class="output-label">Output</div><p class="text-xs text-slate-700 font-mono">{ acknowledged: true, insertedId: ObjectId("64c...") }</p></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Example 2 — With more fields</div>
+        <div class="example-body">
+          <div class="code-block"><div class="code-header">🖥️ mongosh</div><pre><code class="language-javascript">db.students.insertOne({
+  name: "Priya",
+  age: 17,
+  grade: "A",
+  city: "Mumbai"
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Adds a student with 4 fields. Each field goes on its own line for readability.</div>
+          <div class="output-box mt-2"><div class="output-label">Output</div><p class="text-xs text-slate-700 font-mono">{ acknowledged: true, insertedId: ObjectId("64d...") }</p></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-orange-500">●</span> Example 3 — Nested object (address inside)</div>
+        <div class="example-body">
+          <div class="code-block"><div class="code-header">🖥️ mongosh</div><pre><code class="language-javascript">db.students.insertOne({
+  name: "Amit",
+  age: 20,
+  address: {
+    city: "Delhi",
+    pincode: "110001"
+  }
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Here <code>address</code> is an embedded document — a document inside a document! This is one of MongoDB's superpowers 💪</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-red-500">●</span> Example 4 — Array field</div>
+        <div class="example-body">
+          <div class="code-block"><div class="code-header">🖥️ mongosh</div><pre><code class="language-javascript">db.students.insertOne({
+  name: "Sneha",
+  subjects: ["Math", "Science", "English"],
+  isActive: true,
+  fees: 15000
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2"><code>subjects</code> is an array (list). <code>isActive</code> is a boolean. <code>fees</code> is a number. MongoDB handles all data types!</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-purple-500">●</span> Example 5 — Advanced: Custom _id</div>
+        <div class="example-body">
+          <div class="code-block"><div class="code-header">🖥️ mongosh</div><pre><code class="language-javascript">db.students.insertOne({
+  _id: "STUD001",
+  name: "Vikram",
+  age: 21,
+  courses: [
+    { name: "Web Dev", duration: "3 months" },
+    { name: "Python", duration: "2 months" }
+  ]
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Here we set a custom <code>_id</code> instead of auto-generated one. <code>courses</code> is an array of embedded objects.</div>
+        </div>
+      </div>
+
+      <!-- insertMany -->
+      <h3 class="font-bold text-lg mb-2 mt-5">📌 insertMany()</h3>
+      <p class="text-sm text-slate-600 mb-2"><strong>Definition:</strong> Adds multiple documents at once using an array.</p>
+      <p class="text-sm text-slate-600 mb-3"><strong>Syntax:</strong> <code class="bg-slate-100 px-2 py-0.5 rounded text-green-700">db.collectionName.insertMany([{...}, {...}, {...}])</code></p>
+
+      <div class="code-block">
+        <div class="code-header">🖥️ mongosh — insertMany Example</div>
+        <pre><code class="language-javascript">db.students.insertMany([
+  { name: "Raj", age: 18, grade: "A" },
+  { name: "Sita", age: 19, grade: "B" },
+  { name: "Geeta", age: 20, grade: "A+" }
+])</code></pre>
+      </div>
+      <div class="output-box mt-1 mb-3"><div class="output-label">Output</div><p class="text-xs font-mono text-slate-700">{ acknowledged: true, insertedIds: { '0': ObjectId(...), '1': ObjectId(...), '2': ObjectId(...) } }</p></div>
+
+      <div class="error-box">
+        <p class="font-bold text-rose-700 mb-1">❌ Common Mistakes</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Forgetting the <code>[]</code> brackets in <code>insertMany()</code></li>
+          <li>Using single quotes for key names (use double quotes in JSON format)</li>
+          <li>Forgetting a comma between two documents</li>
+          <li>Duplicate <code>_id</code> will throw an error</li>
+        </ul>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Insert</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is the difference between insertOne() and insertMany()?</div><div class="interview-a">insertOne() adds a single document, while insertMany() adds multiple documents at once using an array.</div></div>
+          <div><div class="interview-q">Q2. Does MongoDB auto-generate _id?</div><div class="interview-a">Yes! If you don't provide _id, MongoDB automatically generates a unique ObjectId for each document.</div></div>
+          <div><div class="interview-q">Q3. Can a MongoDB document contain an array?</div><div class="interview-a">Yes, MongoDB documents can contain arrays and even nested objects (embedded documents).</div></div>
+          <div><div class="interview-q">Q4. What happens if you insertMany() with a duplicate _id?</div><div class="interview-a">MongoDB throws a "duplicate key" error and stops inserting. Documents before the error are inserted, after are not (unless ordered: false is set).</div></div>
+        </div>
+      </div>
+
+      <div class="practice-card">
+        <p class="font-bold text-amber-700 mb-2">📝 Practice Tasks</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Insert 1 student with name, age, and class fields</li>
+          <li>Insert 3 products at once using insertMany() with fields: name, price, category</li>
+          <li>Insert a document with an array field (e.g., hobbies)</li>
+          <li>Insert a document with an embedded address object</li>
+          <li>Try inserting with a custom _id like "P001"</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 8 — FIND ======================== -->
+    <div class="section" id="s8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🔍</span>
+        <div>
+          <span class="topic-tag">CRUD — Read</span>
+          <h2 class="text-2xl font-bold mt-1">Find — Reading Data</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed">Finding data means <strong>searching and reading documents</strong> from a collection. We use <code>find()</code> and <code>findOne()</code>.</p>
+
+      <h3 class="font-bold text-lg mb-2">📌 find() — Get all / filtered documents</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Syntax</div>
+        <pre><code class="language-javascript">db.collectionName.find()              // Get ALL documents
+db.collectionName.find({ key: val })  // Filter by condition</code></pre>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example 1 — Get all students</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find()</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Returns every document in the students collection.</div>
+          <div class="output-box mt-2"><div class="output-label">Output</div><p class="text-xs font-mono text-slate-700">[{ _id: ObjectId("..."), name: "Rahul", age: 18 }, { _id: ObjectId("..."), name: "Priya", age: 17 }, ...]</p></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Example 2 — Find by name</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find({ name: "Rahul" })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Only returns documents where name is exactly "Rahul".</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-orange-500">●</span> Example 3 — Find with multiple conditions</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find({ grade: "A", city: "Delhi" })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Finds students who have grade "A" AND city "Delhi". Multiple conditions = AND by default.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-red-500">●</span> Example 4 — Projection (show only specific fields)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Show only name and grade, hide _id
+db.students.find({}, { name: 1, grade: 1, _id: 0 })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">
+            Second <code>{}</code> is the projection object.<br/>
+            • <code>1</code> = show this field<br/>
+            • <code>0</code> = hide this field<br/>
+            First <code>{}</code> means "no filter" (get all)
+          </div>
+          <div class="output-box mt-2"><div class="output-label">Output</div><p class="text-xs font-mono text-slate-700">[{ name: "Rahul", grade: "A" }, { name: "Priya", grade: "B" }]</p></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-purple-500">●</span> Example 5 — findOne()</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.findOne({ name: "Rahul" })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Returns only the FIRST matching document. Great when you know there's only one result or you just need one.</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-1">💡 Pretty Printing</p>
+        <p class="text-sm text-slate-700">Use <code>.pretty()</code> to format output nicely (older MongoDB versions). In newer versions, mongosh already formats nicely by default.</p>
+      </div>
+
+      <div class="error-box">
+        <p class="font-bold text-rose-700 mb-1">❌ Common Mistakes</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Using <code>find(name: "Rahul")</code> — missing curly braces <code>{ }</code></li>
+          <li>Case-sensitive: "rahul" ≠ "Rahul"</li>
+          <li>Mixing <code>0</code> and <code>1</code> in projection (only _id can be mixed)</li>
+        </ul>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Find</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is the difference between find() and findOne()?</div><div class="interview-a">find() returns all matching documents (as a cursor/array), while findOne() returns only the first match.</div></div>
+          <div><div class="interview-q">Q2. How do you show only specific fields in find()?</div><div class="interview-a">Using projection: the second argument to find(). Use 1 to include and 0 to exclude fields.</div></div>
+          <div><div class="interview-q">Q3. How do you get all documents in a collection?</div><div class="interview-a"><code>db.collectionName.find()</code> — with an empty filter object.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 9 — UPDATE ======================== -->
+    <div class="section" id="s9">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">✏️</span>
+        <div>
+          <span class="topic-tag">CRUD — Update</span>
+          <h2 class="text-2xl font-bold mt-1">Update — Modifying Data</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4">Update operations <strong>change existing data</strong> in documents. MongoDB provides these methods:</p>
+
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <div class="border border-slate-200 rounded-xl p-3 bg-white text-center">
+          <div class="font-bold text-sm text-green-700">updateOne()</div>
+          <div class="text-xs text-slate-500 mt-1">Update first match</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-3 bg-white text-center">
+          <div class="font-bold text-sm text-blue-700">updateMany()</div>
+          <div class="text-xs text-slate-500 mt-1">Update all matches</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-3 bg-white text-center">
+          <div class="font-bold text-sm text-purple-700">replaceOne()</div>
+          <div class="text-xs text-slate-500 mt-1">Replace entire doc</div>
+        </div>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">📌 $set — The most important update operator</h3>
+      <p class="text-sm text-slate-600 mb-3"><code>$set</code> changes or adds a specific field <strong>without touching the rest of the document</strong>.</p>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example 1 — Update one field</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.updateOne(
+  { name: "Rahul" },     // FILTER: find this document
+  { $set: { age: 19 } } // UPDATE: change age to 19
+)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">
+            • First argument: <em>who to update?</em> (filter)<br/>
+            • Second argument: <em>what to change?</em> ($set)<br/>
+            • Only the age changes, everything else stays the same
+          </div>
+          <div class="output-box mt-2"><div class="output-label">Output</div><p class="text-xs font-mono text-slate-700">{ acknowledged: true, matchedCount: 1, modifiedCount: 1 }</p></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Example 2 — Add a new field</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.updateOne(
+  { name: "Priya" },
+  { $set: { email: "priya@school.com", phone: "9876543210" } }
+)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Adding new fields that didn't exist before. MongoDB just adds them to the document!</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-orange-500">●</span> Example 3 — Update many documents</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.updateMany(
+  { grade: "A" },
+  { $set: { scholarship: true } }
+)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Adds <code>scholarship: true</code> to ALL students who have grade "A".</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-red-500">●</span> Example 4 — $inc (increment a number)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Increase age by 1
+db.students.updateOne(
+  { name: "Rahul" },
+  { $inc: { age: 1 } }
+)
+
+// Decrease fees by 500
+db.students.updateOne(
+  { name: "Priya" },
+  { $inc: { fees: -500 } }
+)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2"><code>$inc</code> adds the number to the current value. Use negative numbers to decrease.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-purple-500">●</span> Example 5 — $unset (remove a field)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.updateOne(
+  { name: "Rahul" },
+  { $unset: { phone: "" } }
+)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2"><code>$unset</code> completely removes the specified field from the document.</div>
+        </div>
+      </div>
+
+      <div class="error-box">
+        <p class="font-bold text-rose-700 mb-1">❌ Common Mistakes</p>
+        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+          <li>Forgetting <code>$set</code> — <code>updateOne({}, { age: 20 })</code> will <strong>replace</strong> the whole document!</li>
+          <li>Using <code>updateOne</code> when you meant <code>updateMany</code></li>
+          <li>Filter that matches nothing — no error, just modifiedCount: 0</li>
+        </ul>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Update</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is $set in MongoDB?</div><div class="interview-a">$set is an update operator that changes or adds specific fields without affecting other fields in the document.</div></div>
+          <div><div class="interview-q">Q2. What is the difference between $set and $inc?</div><div class="interview-a">$set sets a field to an exact value, while $inc adds/subtracts a number from the current value.</div></div>
+          <div><div class="interview-q">Q3. What happens if you update without $set?</div><div class="interview-a">Without $set, the entire document gets replaced with only the new fields you specified — you lose all old data!</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 10 — DELETE ======================== -->
+    <div class="section" id="s10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🗑️</span>
+        <div>
+          <span class="topic-tag">CRUD — Delete</span>
+          <h2 class="text-2xl font-bold mt-1">Delete — Removing Data</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4">Delete operations <strong>permanently remove</strong> documents from a collection. Be careful — there's no undo!</p>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example 1 — deleteOne()</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.deleteOne({ name: "Rahul" })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Deletes the FIRST document where name is "Rahul". If 3 Rahuls exist, only the first gets deleted.</div>
+          <div class="output-box mt-2"><div class="output-label">Output</div><p class="text-xs font-mono text-slate-700">{ acknowledged: true, deletedCount: 1 }</p></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Example 2 — deleteMany()</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Delete all students in Grade C
+db.students.deleteMany({ grade: "C" })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Deletes ALL documents matching the filter. Use with caution!</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-red-500">●</span> Example 3 — Delete ALL documents (⚠️ Danger!)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Delete ALL documents in collection
+db.students.deleteMany({})
+
+// Drop entire collection (removes collection too)
+db.students.drop()</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Empty filter <code>{}</code> matches everything — this deletes ALL documents. <code>drop()</code> removes the entire collection!</div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <p class="font-bold text-amber-700 mb-1">⚠️ Safety Tip</p>
+        <p class="text-sm text-slate-700">Before deleting, always run a <code>find()</code> with the same filter to see what will be deleted. This saves you from accidental mass deletion!</p>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Delete</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is the difference between deleteOne() and deleteMany()?</div><div class="interview-a">deleteOne() removes only the first matching document, while deleteMany() removes all matching documents.</div></div>
+          <div><div class="interview-q">Q2. What does db.collection.drop() do?</div><div class="interview-a">It completely removes the entire collection and all its documents from the database.</div></div>
+          <div><div class="interview-q">Q3. How do you delete all documents in a collection?</div><div class="interview-a"><code>db.collectionName.deleteMany({})</code> — empty filter matches everything.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 11 — QUERY OPERATORS ======================== -->
+    <div class="section" id="s11">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🔎</span>
+        <div>
+          <span class="topic-tag">Section 11</span>
+          <h2 class="text-2xl font-bold mt-1">Query Operators</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">🎯 Analogy</p>
+        <p class="text-sm text-slate-700">Query operators are like <strong>Instagram filters</strong> for your data. Instead of filtering photos, you filter documents using conditions like: "age more than 18", "grade is A or B", etc.</p>
+      </div>
+
+      <!-- $gt and $lt -->
+      <h3 class="font-bold text-lg mb-2">📌 $gt and $lt — Greater Than / Less Than</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Syntax</div>
+        <pre><code class="language-javascript">{ field: { $gt: value } }   // greater than
+{ field: { $lt: value } }   // less than
+{ field: { $gte: value } }  // greater than or equal
+{ field: { $lte: value } }  // less than or equal
+{ field: { $ne: value } }   // not equal</code></pre>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example 1 — Find students older than 18</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find({ age: { $gt: 18 } })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Returns all documents where age is greater than 18 (19, 20, 21...). Age 18 itself is NOT included.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Example 2 — Find students between ages 15 and 20</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find({
+  age: { $gte: 15, $lte: 20 }
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">You can combine operators in one field! This finds ages 15, 16, 17, 18, 19, 20.</div>
+        </div>
+      </div>
+
+      <!-- $in -->
+      <h3 class="font-bold text-lg mb-2 mt-5">📌 $in — Match Any Value in a List</h3>
+      <p class="text-sm text-slate-600 mb-3">Like asking: "Give me students in Grade A <strong>OR</strong> Grade B <strong>OR</strong> Grade A+"</p>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example — $in operator</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Find students in specific grades
+db.students.find({ grade: { $in: ["A", "A+", "B"] } })
+
+// Find students in specific cities
+db.students.find({ city: { $in: ["Delhi", "Mumbai", "Pune"] } })</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2"><code>$in</code> checks if the field value is ANY ONE of the values in the array. Opposite is <code>$nin</code> (not in).</div>
+        </div>
+      </div>
+
+      <!-- $or and $and -->
+      <h3 class="font-bold text-lg mb-2 mt-5">📌 $or and $and — Logical Operators</h3>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Example 1 — $or (either condition)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Find students who are either in Grade A OR from Delhi
+db.students.find({
+  $or: [
+    { grade: "A" },
+    { city: "Delhi" }
+  ]
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2"><code>$or</code> takes an array of conditions. Returns docs where ANY ONE condition is true.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Example 2 — $and (all conditions)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Find students who are BOTH Grade A AND from Delhi
+db.students.find({
+  $and: [
+    { grade: "A" },
+    { city: "Delhi" }
+  ]
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Note: You can also write this as <code>find({grade:"A", city:"Delhi"})</code> — the comma acts as AND!</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-orange-500">●</span> Example 3 — Complex query combining operators</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Students who are (Grade A+ OR scholarship holder)
+// AND are older than 17
+db.students.find({
+  $and: [
+    {
+      $or: [
+        { grade: "A+" },
+        { scholarship: true }
+      ]
+    },
+    { age: { $gt: 17 } }
+  ]
+})</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Combining $and, $or, and $gt together for complex filtering!</div>
+        </div>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Operators</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What does $gt mean in MongoDB?</div><div class="interview-a">$gt means "greater than" — it filters documents where the field value is greater than the given number.</div></div>
+          <div><div class="interview-q">Q2. What is the difference between $in and $or?</div><div class="interview-a">$in checks one field against multiple values. $or checks multiple different conditions (can be different fields).</div></div>
+          <div><div class="interview-q">Q3. How do you find documents where age is between 18 and 25?</div><div class="interview-a"><code>find({ age: { $gte: 18, $lte: 25 } })</code></div></div>
+          <div><div class="interview-q">Q4. What is $ne?</div><div class="interview-a">$ne means "not equal" — it returns documents where the field does NOT match the given value.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 12 — SORT & LIMIT ======================== -->
+    <div class="section" id="s12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">📶</span>
+        <div>
+          <span class="topic-tag">Section 12</span>
+          <h2 class="text-2xl font-bold mt-1">Sorting and Limiting Data</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">🏆 Analogy</p>
+        <p class="text-sm text-slate-700"><strong>sort()</strong> = Arranging students by marks (highest first)<br/><strong>limit()</strong> = Showing only Top 10 students<br/><strong>skip()</strong> = Skipping first 10 (like page 2 of results)</p>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">📌 sort()</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Syntax</div>
+        <pre><code class="language-javascript">db.collection.find().sort({ field: 1 })   // 1 = Ascending (A→Z, 0→9)
+db.collection.find().sort({ field: -1 })  // -1 = Descending (Z→A, 9→0)</code></pre>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-green-500">●</span> Sort by age (youngest first)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find().sort({ age: 1 })</code></pre></div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-yellow-500">●</span> Sort by name alphabetically (Z to A)</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find().sort({ name: -1 })</code></pre></div>
+        </div>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">📌 limit() and skip()</h3>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-orange-500">●</span> Get top 5 students by age</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">db.students.find().sort({ age: -1 }).limit(5)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">Sort by age descending, then take only first 5 results.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header"><span class="text-red-500">●</span> Pagination with skip() and limit()</div>
+        <div class="example-body">
+          <div class="code-block"><pre><code class="language-javascript">// Page 1: first 10 results
+db.students.find().skip(0).limit(10)
+
+// Page 2: skip first 10, get next 10
+db.students.find().skip(10).limit(10)
+
+// Page 3: skip 20, get next 10
+db.students.find().skip(20).limit(10)</code></pre></div>
+          <div class="text-xs text-slate-500 mt-2">This is how website pagination works! Each "next page" click runs skip() with a higher number.</div>
+        </div>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What does sort({ age: 1 }) mean?</div><div class="interview-a">It sorts documents in ascending order by the age field (youngest to oldest).</div></div>
+          <div><div class="interview-q">Q2. How does pagination work in MongoDB?</div><div class="interview-a">Using skip() to skip previous page results and limit() to get only the current page's count. Example: Page 3 with 10 per page: skip(20).limit(10).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 13 — SCHEMA ======================== -->
+    <div class="section" id="s13">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">📐</span>
+        <div>
+          <span class="topic-tag">Section 13</span>
+          <h2 class="text-2xl font-bold mt-1">Schema and Validation</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed">MongoDB is <strong>schema-less</strong> by default — meaning you can insert any document with any fields. But in real projects, we often want to enforce rules. That's where <strong>Schema Validation</strong> comes in.</p>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">📋 Analogy</p>
+        <p class="text-sm text-slate-700">Imagine an online form that says: "Name is required, Age must be a number, Email must be valid." That's validation! MongoDB can do the same thing for documents.</p>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">Creating a Collection with Validation Rules</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ mongosh</div>
+        <pre><code class="language-javascript">db.createCollection("students", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "age", "email"],  // These fields must exist
+      properties: {
+        name: {
+          bsonType: "string",           // Must be text
+          description: "Name is required and must be a string"
+        },
+        age: {
+          bsonType: "int",              // Must be a whole number
+          minimum: 5,
+          maximum: 100,
+          description: "Age must be between 5 and 100"
+        },
+        email: {
+          bsonType: "string",
+          pattern: "^[a-zA-Z0-9]+@[a-zA-Z]+\\.com$",
+          description: "Must be a valid email"
+        }
+      }
+    }
+  }
+})</code></pre>
+      </div>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-1">💡 bsonType Values</p>
+        <ul class="text-sm text-slate-700 space-y-1 grid grid-cols-2">
+          <li>• <code>string</code> — text</li>
+          <li>• <code>int</code> — whole number</li>
+          <li>• <code>double</code> — decimal number</li>
+          <li>• <code>bool</code> — true/false</li>
+          <li>• <code>array</code> — list</li>
+          <li>• <code>object</code> — nested document</li>
+          <li>• <code>date</code> — date value</li>
+          <li>• <code>objectId</code> — MongoDB ID</li>
+        </ul>
+      </div>
+
+      <div class="error-box">
+        <p class="font-bold text-rose-700 mb-1">What happens when validation fails?</p>
+        <p class="text-sm text-slate-700 font-mono">MongoServerError: Document failed validation</p>
+        <p class="text-sm text-slate-700 mt-1">MongoDB rejects the document and gives an error. The document is NOT inserted.</p>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Schema</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. Is MongoDB truly schema-less?</div><div class="interview-a">By default yes, but you can add schema validation using $jsonSchema to enforce rules on documents.</div></div>
+          <div><div class="interview-q">Q2. What does "required" mean in schema validation?</div><div class="interview-a">It means those fields MUST be present in every document — if they're missing, MongoDB rejects the insert.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 14 — RELATIONSHIPS ======================== -->
+    <div class="section" id="s14">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🔗</span>
+        <div>
+          <span class="topic-tag">Section 14</span>
+          <h2 class="text-2xl font-bold mt-1">Relationships in MongoDB</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed">In real apps, data is connected. A user has posts. A post has comments. A student has courses. MongoDB handles these relationships in <strong>two ways</strong>:</p>
+
+      <div class="grid grid-cols-2 gap-4 mb-5">
+        <div class="border-2 border-green-200 rounded-xl p-4 bg-green-50">
+          <div class="font-bold text-green-700 mb-1">🪆 Embedded (Denormalized)</div>
+          <div class="text-xs text-slate-600">Store related data INSIDE the same document</div>
+          <div class="text-xs text-slate-500 mt-2">✅ Fast reads<br/>❌ Data duplication</div>
+        </div>
+        <div class="border-2 border-blue-200 rounded-xl p-4 bg-blue-50">
+          <div class="font-bold text-blue-700 mb-1">🔗 Referenced (Normalized)</div>
+          <div class="text-xs text-slate-600">Store ID of related document in another collection</div>
+          <div class="text-xs text-slate-500 mt-2">✅ No duplication<br/>❌ Need $lookup</div>
+        </div>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">Method 1: Embedded Documents</h3>
+      <div class="code-block">
+        <div class="code-header">📄 Student with embedded address</div>
+        <pre><code class="language-javascript">{
+  _id: ObjectId("001"),
+  name: "Rahul",
+  age: 18,
+  address: {            // ← Embedded document
+    street: "123 MG Road",
+    city: "Delhi",
+    pincode: "110001"
+  },
+  courses: [            // ← Embedded array of objects
+    { name: "Math", teacher: "Mr. Sharma" },
+    { name: "English", teacher: "Mrs. Gupta" }
+  ]
+}</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">Method 2: Referenced Documents</h3>
+      <div class="code-block">
+        <div class="code-header">📄 User document stores post IDs</div>
+        <pre><code class="language-javascript">// users collection
+{
+  _id: ObjectId("u001"),
+  name: "Rahul",
+  postIds: [ObjectId("p001"), ObjectId("p002")]  // ← References
+}
+
+// posts collection
+{
+  _id: ObjectId("p001"),
+  title: "My First Blog",
+  content: "Hello world!",
+  authorId: ObjectId("u001")  // ← Reference back to user
+}</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">$lookup — Like a SQL JOIN</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ $lookup Example</div>
+        <pre><code class="language-javascript">db.students.aggregate([
+  {
+    $lookup: {
+      from: "courses",          // Collection to join with
+      localField: "courseId",   // Field in students
+      foreignField: "_id",      // Field in courses
+      as: "courseDetails"       // Name for the result
+    }
+  }
+])</code></pre>
+      </div>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-1">🧠 When to use which?</p>
+        <ul class="text-sm text-slate-700 space-y-1">
+          <li>• Use <strong>Embedded</strong> when: data is always read together (user + address)</li>
+          <li>• Use <strong>Referenced</strong> when: data is shared across many docs (categories, tags)</li>
+        </ul>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What are the two ways to model relationships in MongoDB?</div><div class="interview-a">Embedding (storing related data inside the document) and Referencing (storing the _id of the related document).</div></div>
+          <div><div class="interview-q">Q2. What is $lookup in MongoDB?</div><div class="interview-a">$lookup is an aggregation stage that performs a JOIN between two collections, similar to SQL JOIN.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 15 — MONGOOSE ======================== -->
+    <div class="section" id="s15">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🦦</span>
+        <div>
+          <span class="topic-tag">Section 15</span>
+          <h2 class="text-2xl font-bold mt-1">Mongoose Introduction</h2>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <p class="font-bold text-amber-700 mb-1">🌉 Analogy</p>
+        <p class="text-sm text-slate-700">If MongoDB is a raw <strong>power socket</strong>, Mongoose is the <strong>adapter + surge protector</strong>. It makes using MongoDB in Node.js safer, easier, and more structured!</p>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed"><strong>Mongoose</strong> is an ODM (Object Data Modeling) library for MongoDB and Node.js. It lets you define <strong>schemas</strong> and <strong>models</strong> for your data and provides many helpful methods.</p>
+
+      <h3 class="font-bold text-lg mb-2">📦 Install Mongoose</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Terminal</div>
+        <pre><code class="language-bash">npm install mongoose</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">🔌 Connect to MongoDB</h3>
+      <div class="code-block">
+        <div class="code-header">📄 app.js</div>
+        <pre><code class="language-javascript">const mongoose = require('mongoose');
+
+mongoose.connect('mongodb://localhost:27017/school')
+  .then(() => console.log('✅ MongoDB Connected!'))
+  .catch((err) => console.log('❌ Error:', err));</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">📐 Define a Schema</h3>
+      <div class="code-block">
+        <div class="code-header">📄 studentSchema.js</div>
+        <pre><code class="language-javascript">const mongoose = require('mongoose');
+
+// Define the structure (schema)
+const studentSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,       // Field is mandatory
+    trim: true            // Remove extra spaces
+  },
+  age: {
+    type: Number,
+    min: 5,
+    max: 100
+  },
+  email: {
+    type: String,
+    unique: true,         // No two students can have same email
+    lowercase: true
+  },
+  grade: {
+    type: String,
+    enum: ["A", "B", "C", "F"]  // Only these values allowed
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now     // Auto-set to current time
+  }
+});
+
+// Create a model from the schema
+const Student = mongoose.model('Student', studentSchema);
+
+module.exports = Student;</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">🚀 CRUD with Mongoose</h3>
+      <div class="code-block">
+        <div class="code-header">📄 operations.js</div>
+        <pre><code class="language-javascript">const Student = require('./studentSchema');
+
+// CREATE — Add a student
+const newStudent = new Student({
+  name: "Rahul Kumar",
+  age: 18,
+  email: "rahul@school.com",
+  grade: "A"
+});
+await newStudent.save();
+
+// READ — Find all students
+const allStudents = await Student.find();
+
+// READ — Find with filter
+const gradeA = await Student.find({ grade: "A" });
+
+// UPDATE — Update a student
+await Student.updateOne({ name: "Rahul" }, { $set: { age: 19 } });
+
+// DELETE — Remove a student
+await Student.deleteOne({ name: "Rahul" });
+
+// USEFUL METHODS
+await Student.findById("64c...");                    // Find by _id
+await Student.findByIdAndUpdate("64c...", {...});    // Update by _id
+await Student.findByIdAndDelete("64c...");           // Delete by _id</code></pre>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Mongoose</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What is Mongoose and why do we use it?</div><div class="interview-a">Mongoose is an ODM library that provides schema validation, model-based CRUD, and middleware support for MongoDB in Node.js.</div></div>
+          <div><div class="interview-q">Q2. What is the difference between a Schema and a Model in Mongoose?</div><div class="interview-a">A Schema defines the structure and rules. A Model is a constructor built from the Schema that lets you create, read, update, delete documents.</div></div>
+          <div><div class="interview-q">Q3. What does required: true do in Mongoose?</div><div class="interview-a">It makes the field mandatory. If you try to save a document without it, Mongoose throws a ValidationError.</div></div>
+          <div><div class="interview-q">Q4. What is enum in Mongoose?</div><div class="interview-a">enum restricts a field to only specific allowed values. If you try to set another value, validation fails.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 16 — NODE.JS ======================== -->
+    <div class="section" id="s16">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">⚙️</span>
+        <div>
+          <span class="topic-tag">Section 16</span>
+          <h2 class="text-2xl font-bold mt-1">MongoDB with Node.js</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4 leading-relaxed">Let's build a complete mini REST API using <strong>Node.js + Express + MongoDB + Mongoose</strong>. This is exactly how real-world backend apps are built!</p>
+
+      <h3 class="font-bold text-lg mb-2">🛠️ Setup the Project</h3>
+      <div class="code-block">
+        <div class="code-header">🖥️ Terminal</div>
+        <pre><code class="language-bash">mkdir student-api
+cd student-api
+npm init -y
+npm install express mongoose</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">📁 Project Structure</h3>
+      <div class="diagram mb-4">
+student-api/
+├── 📄 index.js         ← Main entry point
+├── 📄 models/
+│   └── Student.js      ← Mongoose model
+├── 📄 routes/
+│   └── students.js     ← API routes
+└── 📄 package.json
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">📄 Student Model</h3>
+      <div class="code-block">
+        <div class="code-header">📄 models/Student.js</div>
+        <pre><code class="language-javascript">const mongoose = require('mongoose');
+
+const studentSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  age:  { type: Number, required: true },
+  grade: String,
+  email: { type: String, unique: true }
+}, { timestamps: true });
+
+module.exports = mongoose.model('Student', studentSchema);</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-2 mt-4">📄 Main Server File</h3>
+      <div class="code-block">
+        <div class="code-header">📄 index.js</div>
+        <pre><code class="language-javascript">const express = require('express');
+const mongoose = require('mongoose');
+const Student = require('./models/Student');
+
+const app = express();
+app.use(express.json());  // Parse JSON body
+
+// Connect to MongoDB
+mongoose.connect('mongodb://localhost:27017/school')
+  .then(() => console.log('✅ Connected to MongoDB'))
+  .catch(err => console.error('Error:', err));
+
+// ---- API ROUTES ----
+
+// GET all students
+app.get('/students', async (req, res) => {
+  const students = await Student.find();
+  res.json(students);
+});
+
+// GET one student by ID
+app.get('/students/:id', async (req, res) => {
+  const student = await Student.findById(req.params.id);
+  if (!student) return res.status(404).json({ msg: 'Not found' });
+  res.json(student);
+});
+
+// POST - create a student
+app.post('/students', async (req, res) => {
+  const student = new Student(req.body);
+  await student.save();
+  res.status(201).json(student);
+});
+
+// PUT - update a student
+app.put('/students/:id', async (req, res) => {
+  const student = await Student.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    { new: true }    // Return updated document
+  );
+  res.json(student);
+});
+
+// DELETE - remove a student
+app.delete('/students/:id', async (req, res) => {
+  await Student.findByIdAndDelete(req.params.id);
+  res.json({ msg: 'Student deleted' });
+});
+
+// Start server
+app.listen(3000, () => console.log('🚀 Server running on port 3000'));</code></pre>
+      </div>
+
+      <div class="tip-box">
+        <p class="font-bold text-green-700 mb-2">🧪 Test with these API calls</p>
+        <div class="text-xs text-slate-700 space-y-1 font-mono">
+          <p>GET  http://localhost:3000/students</p>
+          <p>POST http://localhost:3000/students → body: {"{"}name:"Rahul", age:18{"}"}</p>
+          <p>PUT  http://localhost:3000/students/ID → body: {"{"}grade:"A+"{"}"}</p>
+          <p>DELETE http://localhost:3000/students/ID</p>
+        </div>
+      </div>
+
+      <div class="interview-card">
+        <p class="font-bold text-green-700 mb-3">🎤 Interview Questions — Node.js + MongoDB</p>
+        <div class="space-y-3">
+          <div><div class="interview-q">Q1. What does express.json() do?</div><div class="interview-a">It's middleware that parses incoming requests with JSON payloads, making req.body available.</div></div>
+          <div><div class="interview-q">Q2. What does { new: true } do in findByIdAndUpdate?</div><div class="interview-a">By default, findByIdAndUpdate returns the OLD document. Setting new: true returns the updated document instead.</div></div>
+          <div><div class="interview-q">Q3. What are HTTP methods used in REST APIs?</div><div class="interview-a">GET (read), POST (create), PUT/PATCH (update), DELETE (delete).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 17 — REAL WORLD ======================== -->
+    <div class="section" id="s17">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🌍</span>
+        <div>
+          <span class="topic-tag">Section 17</span>
+          <h2 class="text-2xl font-bold mt-1">Real-World Examples</h2>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-5">Let's see how MongoDB is used to build real apps you use every day!</p>
+
+      <!-- E-commerce -->
+      <h3 class="font-bold text-lg mb-2">🛒 1. E-Commerce App (like Flipkart)</h3>
+      <div class="code-block">
+        <div class="code-header">📄 Product Schema</div>
+        <pre><code class="language-javascript">// Product document
+{
+  _id: ObjectId("..."),
+  name: "Nike Air Max 270",
+  brand: "Nike",
+  price: 12999,
+  discount: 15,            // 15% off
+  category: "Shoes",
+  tags: ["sports", "running", "men"],
+  sizes: ["7", "8", "9", "10"],
+  stock: { "7": 5, "8": 12, "9": 3 },
+  images: ["shoe1.jpg", "shoe2.jpg"],
+  ratings: { average: 4.5, count: 1230 },
+  reviews: [
+    { user: "Rahul", rating: 5, comment: "Great shoes!" },
+    { user: "Priya", rating: 4, comment: "Good but pricey" }
+  ]
+}</code></pre>
+      </div>
+
+      <!-- Social Media -->
+      <h3 class="font-bold text-lg mb-2 mt-4">📱 2. Social Media App (like Instagram)</h3>
+      <div class="code-block">
+        <div class="code-header">📄 Post Schema</div>
+        <pre><code class="language-javascript">// Post document
+{
+  _id: ObjectId("..."),
+  userId: ObjectId("user123"),
+  caption: "Sunset at Manali 🌅",
+  imageUrl: "https://cdn.example.com/photo.jpg",
+  likes: [ObjectId("u1"), ObjectId("u2"), ObjectId("u3")],
+  comments: [
+    {
+      userId: ObjectId("u4"),
+      text: "Beautiful!",
+      timestamp: ISODate("2024-01-15T10:30:00Z")
+    }
+  ],
+  hashtags: ["#manali", "#travel", "#sunset"],
+  location: { type: "Point", coordinates: [77.19, 32.23] },
+  createdAt: ISODate("2024-01-15T08:00:00Z")
+}</code></pre>
+      </div>
+
+      <!-- Food delivery -->
+      <h3 class="font-bold text-lg mb-2 mt-4">🍕 3. Food Delivery App (like Zomato)</h3>
+      <div class="code-block">
+        <div class="code-header">📄 Order Schema</div>
+        <pre><code class="language-javascript">{
+  _id: ObjectId("..."),
+  orderId: "ZOM2024011501",
+  customer: { name: "Rahul", phone: "9876543210" },
+  restaurant: { name: "Pizza Palace", address: "MG Road" },
+  items: [
+    { name: "Margherita Pizza", qty: 2, price: 299 },
+    { name: "Garlic Bread", qty: 1, price: 89 }
+  ],
+  totalAmount: 687,
+  status: "out_for_delivery",  // pending → confirmed → preparing → out_for_delivery → delivered
+  deliveryAgent: { name: "Ramesh", phone: "9111111111" },
+  estimatedTime: 30,
+  placedAt: ISODate("2024-01-15T12:30:00Z")
+}</code></pre>
+      </div>
+
+      <div class="practice-card">
+        <p class="font-bold text-amber-700 mb-2">📝 Practice Task</p>
+        <p class="text-sm text-slate-700">Design a MongoDB document structure for a <strong>hospital management system</strong>. Include: patient details, doctor info, appointments, and medical history. Draw the diagram and write sample documents.</p>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ======================== SECTION 18 — MINI PROJECT ======================== -->
+    <div class="section" id="s18">
+      <div style="background:linear-gradient(135deg,#001E2B,#023430);border-radius:16px;padding:24px;margin-bottom:24px;color:white;">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-3xl">🏗️</span>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#00ED64;letter-spacing:2px;font-family:'Nunito';">MINI PROJECT</div>
+            <h2 class="text-2xl font-bold" style="font-family:'Lora',serif;">Student Management System</h2>
+          </div>
+        </div>
+        <p style="color:#94a3b8;font-size:14px;font-family:'Nunito';">Build a complete backend API to manage students in a school. Perfect for beginners! 🎓</p>
+      </div>
+
+      <h3 class="font-bold text-lg mb-3">🎯 Project Features</h3>
+      <ul class="text-slate-700 space-y-2 mb-5">
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Add new students (with name, age, grade, email)</li>
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> View all students</li>
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Search student by name or ID</li>
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Update student grade or details</li>
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Delete a student</li>
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Get top 5 students by marks</li>
+        <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Filter students by grade (A, B, C)</li>
+      </ul>
+
+      <h3 class="font-bold text-lg mb-3">📁 Project Structure</h3>
+      <div class="diagram mb-4">
+student-management/
+├── index.js           ← Express server
+├── models/
+│   └── Student.js     ← Mongoose schema
+├── routes/
+│   └── students.js    ← All routes
+├── .env               ← DB connection string
+└── package.json
+      </div>
+
+      <h3 class="font-bold text-lg mb-2">📄 Complete Implementation</h3>
+      <div class="code-block">
+        <div class="code-header">📄 models/Student.js</div>
+        <pre><code class="language-javascript">const mongoose = require('mongoose');
+
+const studentSchema = new mongoose.Schema({
+  name:    { type: String, required: true, trim: true },
+  age:     { type: Number, required: true, min: 5, max: 30 },
+  email:   { type: String, required: true, unique: true, lowercase: true },
+  grade:   { type: String, enum: ['A+', 'A', 'B', 'C', 'F'], default: 'C' },
+  marks:   { type: Number, min: 0, max: 100 },
+  city:    String,
+  isActive: { type: Boolean, default: true }
+}, { timestamps: true });
+
+module.exports = mongoose.model('Student', studentSchema);</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">📄 routes/students.js</div>
+        <pre><code class="language-javascript">const express = require('express');
+const router = express.Router();
+const Student = require('../models/Student');
+
+// 1. GET all active students
+router.get('/', async (req, res) => {
+  const students = await Student.find({ isActive: true }).sort({ name: 1 });
+  res.json({ count: students.length, students });
+});
+
+// 2. GET student by ID
+router.get('/:id', async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
+    if (!student) return res.status(404).json({ msg: 'Student not found' });
+    res.json(student);
+  } catch(err) {
+    res.status(400).json({ msg: 'Invalid ID' });
+  }
+});
+
+// 3. GET students by grade (filter)
+router.get('/grade/:grade', async (req, res) => {
+  const students = await Student.find({ grade: req.params.grade });
+  res.json(students);
+});
+
+// 4. GET top 5 students by marks
+router.get('/top/five', async (req, res) => {
+  const students = await Student.find().sort({ marks: -1 }).limit(5);
+  res.json(students);
+});
+
+// 5. POST - create student
+router.post('/', async (req, res) => {
+  try {
+    const student = new Student(req.body);
+    await student.save();
+    res.status(201).json({ msg: 'Student added!', student });
+  } catch(err) {
+    res.status(400).json({ msg: err.message });
+  }
+});
+
+// 6. PUT - update student
+router.put('/:id', async (req, res) => {
+  const student = await Student.findByIdAndUpdate(
+    req.params.id, req.body, { new: true, runValidators: true }
+  );
+  res.json({ msg: 'Updated!', student });
+});
+
+// 7. DELETE - soft delete (set isActive to false)
+router.delete('/:id', async (req, res) => {
+  await Student.findByIdAndUpdate(req.params.id, { isActive: false });
+  res.json({ msg: 'Student deactivated' });
+});
+
+module.exports = router;</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">📄 index.js — Main Server</div>
+        <pre><code class="language-javascript">const express = require('express');
+const mongoose = require('mongoose');
+const studentRoutes = require('./routes/students');
+
+const app = express();
+app.use(express.json());
+
+// Connect to DB
+mongoose.connect('mongodb://localhost:27017/school')
+  .then(() => console.log('✅ DB Connected'))
+  .catch(err => console.error(err));
+
+// Use routes
+app.use('/api/students', studentRoutes);
+
+// Home route
+app.get('/', (req, res) => {
+  res.json({ msg: 'Welcome to Student API 🎓' });
+});
+
+app.listen(3000, () => console.log('🚀 Server on http://localhost:3000'));</code></pre>
+      </div>
+
+      <h3 class="font-bold text-lg mb-3 mt-4">🧪 Test Your API</h3>
+      <table class="rounded-xl overflow-hidden">
+        <thead><tr><th>Method</th><th>URL</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge bg-green-100 text-green-700 border-green-200">GET</span></td><td>/api/students</td><td>Get all students</td></tr>
+          <tr><td><span class="badge bg-green-100 text-green-700 border-green-200">GET</span></td><td>/api/students/:id</td><td>Get one student</td></tr>
+          <tr><td><span class="badge bg-green-100 text-green-700 border-green-200">GET</span></td><td>/api/students/grade/A</td><td>Grade A students</td></tr>
+          <tr><td><span class="badge bg-green-100 text-green-700 border-green-200">GET</span></td><td>/api/students/top/five</td><td>Top 5 by marks</td></tr>
+          <tr><td><span class="badge bg-blue-100 text-blue-700 border-blue-200">POST</span></td><td>/api/students</td><td>Add student</td></tr>
+          <tr><td><span class="badge bg-amber-100 text-amber-700 border-amber-200">PUT</span></td><td>/api/students/:id</td><td>Update student</td></tr>
+          <tr><td><span class="badge bg-red-100 text-red-700 border-red-200">DELETE</span></td><td>/api/students/:id</td><td>Remove student</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mt-6 p-5 rounded-2xl border-2 border-green-300 bg-green-50">
+        <p class="font-bold text-green-800 text-lg mb-2">🎉 Congratulations!</p>
+        <p class="text-sm text-slate-700 leading-relaxed">You've completed the MongoDB beginner guide! You now know how to:</p>
+        <ul class="text-sm text-slate-700 mt-2 space-y-1">
+          <li>✅ Understand NoSQL and MongoDB fundamentals</li>
+          <li>✅ Perform CRUD operations</li>
+          <li>✅ Use query operators ($gt, $lt, $in, $or, $and)</li>
+          <li>✅ Sort, limit, and paginate data</li>
+          <li>✅ Design schemas with Mongoose</li>
+          <li>✅ Build REST APIs with Node.js + MongoDB</li>
+          <li>✅ Model real-world data relationships</li>
+        </ul>
+        <p class="text-sm text-green-700 font-bold mt-3">🚀 Next Steps: Learn MongoDB Aggregation Pipeline, Indexes, and Atlas (Cloud MongoDB)!</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({
+      behavior: 'smooth'
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+    });
+
+    const activeLink = document.querySelector(
+      `.nav-link[onclick="scrollTo('${id}')"]`
+    );
+
+    if (activeLink) {
+      activeLink.classList.add('active');
+    }
+  }
+
+  // Active sidebar on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 80) {
+        current = section.id;
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+
+      if (
+        link.getAttribute('onclick') &&
+        link.getAttribute('onclick').includes(current)
+      ) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Highlight.js init
+  document.addEventListener('DOMContentLoaded', () => {
+    hljs.highlightAll();
+  });
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="max-w-6xl mx-auto px-6 py-6">
+    <p class="text-sm text-slate-500 font-semibold">
+      Designed by
+      <a href="https://www.codewareit.in" target="_blank">
+        CodewareIT Pvt. Ltd.
+      </a>
+    </p>
+
+    <p class="text-xs text-slate-400">
+      © 2026 All Rights Reserved
+    </p>
+  </div>
+</footer>
+</body>
+</html>
